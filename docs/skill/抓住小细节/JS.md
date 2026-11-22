@@ -420,7 +420,7 @@ for..of是ES6新增的遍历方式，允许遍历一个含有iterator接口的�
 
 ### localStorage、sessionStorage、cookie区别+
 
-[session、token、cookie的区别 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/sessionTokenCookie)
+[session、token、cookie的区别](/sessionTokenCookie)
 
 
 
@@ -474,7 +474,7 @@ for..of是ES6新增的遍历方式，允许遍历一个含有iterator接口的�
 
 ### 图片懒加载的实现+
 
-[前端一次渲染10万条数据的常见方法 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/rendering#懒加载)
+[前端一次渲染10万条数据的常见方法](/rendering#懒加载)
 
 
 
@@ -572,19 +572,19 @@ for..of是ES6新增的遍历方式，允许遍历一个含有iterator接口的�
 
 ### 闭包+
 
-[了解闭包与内存泄漏以及垃圾回收机制 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/closure)
+[了解闭包与内存泄漏以及垃圾回收机制](/docs/javascript/closure)
 
 
 
 ### 作用域与作用域链+
 
-[了解作用域与作用域链 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/scope)
+[了解作用域与作用域链](/docs/javascript/scope)
 
 
 
 ### 执行上下文
 
-[js运行原理 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/jsRunPrinciple)
+[js运行原理](/docs/javascript/jsRunPrinciple)
 
 
 
@@ -702,43 +702,43 @@ async 函数返回一个Promise对象，当函数执行的时候，一旦遇到 
 
 ### 垃圾回收和内存泄漏+
 
-[了解闭包与内存泄漏以及垃圾回收机制 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/closure)
+[了解闭包与内存泄漏以及垃圾回收机制](/docs/javascript/closure)
 
 
 
 ### 深浅拷贝+
 
-[深拷贝与浅拷贝 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/lightDeppCopy)
+[深拷贝与浅拷贝](/docs/javascript/lightDeppCopy)
 
 
 
 ### 回流和重绘+
 
-[浏览器输入url会发生什么 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/network/inputUrlHappen#其他相关概念)
+[浏览器输入url会发生什么](/docs/network/inputUrlHappen#其他相关概念)
 
 
 
 ### js引擎—v8引擎的执行原理+
 
-[js运行原理 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/jsRunPrinciple#v8引擎执行原理)
+[js运行原理](/docs/javascript/jsRunPrinciple#v8引擎执行原理)
 
 
 
 ### js执行原理+
 
-[js运行原理 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/jsRunPrinciple/)
+[js运行原理](/docs/javascript/jsRunPrinciple/)
 
 
 
 ### js循环机制+
 
-[了解宏任务和微任务谁先执行 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/eventLoop)
+[了解宏任务和微任务谁先执行](/docs/javascript/eventLoop)
 
 
 
 ### js宏任务和微任务+
 
-[了解宏任务和微任务谁先执行 - 鲸落 (xiaojunnan.cn)](http://www.xiaojunnan.cn/docs/javascript/eventLoop)
+[了解宏任务和微任务谁先执行](/docs/javascript/eventLoop)
 
 
 
