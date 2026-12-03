@@ -29,6 +29,15 @@ keywords: [知识点, js ]
 
 ## OpenSpec
 
+### 使用
+
+1. 安装：`npm install -g @fission-ai/openspec@latest`
+2. 检查版本：`openspec --version`
+3. `cd your-project`
+4. `openspec init`
+
+
+
 ### 常见Skill
 
 #### 汇总
