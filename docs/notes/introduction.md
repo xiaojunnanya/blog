@@ -1,6 +1,6 @@
 ---
 id: introduction
-slug: /skill
+slug: /notes
 title: 学习笔记简介
 keywords:
   - HTML

@@ -71,11 +71,11 @@ const config = {
           items: [
             {
               label: '笔记',
-              to: 'docs/skill',
+              to: 'docs/notes',
             },
             {
-              label: '思考',
-              to: 'docs/thing',
+              label: '探究',
+              to: 'docs/explore',
             },
             {
               label: '使用',
@@ -138,7 +138,7 @@ const config = {
             },
             {
               label: '学习笔记',
-              to: 'docs/skill',
+              to: 'docs/notes',
             },
             {
               label: '实战项目',
