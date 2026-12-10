@@ -285,9 +285,19 @@ html[data-theme='dark'] .bloghome__intro > p {
 
 
 
-video{
-  width: 100%;
+.videoFrame {
   padding: 15px;
+}
+
+.videoPlayer {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: calc(100vh - 180px);
+  max-height: calc(100dvh - 180px);
+  object-fit: contain;
+  background: #000;
 }
 .videoShow{
   position: absolute;
@@ -300,6 +310,12 @@ video{
   right: 0;
   margin: 30px auto;
   border: 1px solid #ccc;
+}
+
+@media (max-width: 1000px) {
+  .videoShow {
+    width: calc(100% - 32px);
+  }
 }
 
 .showTitle{

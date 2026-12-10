@@ -13,17 +13,13 @@ import BackToTopButton from '@theme/BackToTopButton'
 import type { Props } from '@theme/BlogListPage'
 import BlogListPaginator from '@theme/BlogListPaginator'
 import type { Props as BlogPostItemsProps } from '@theme/BlogPostItems'
-import BlogPostItems from '@theme/BlogPostItems'
 import Layout from '@theme/Layout'
 import SearchMetadata from '@theme/SearchMetadata'
 
 import useGlobalData from '@docusaurus/useGlobalData'
-import BlogInfo from '@site/src/components/BlogInfo'
 import Hero from '@site/src/components/Hero'
 import { BlogPost } from '@site/src/plugin/plugin-content-blog/src/types'
-import { useViewType } from './useViewType'
 import Translate from '@docusaurus/Translate'
-import { Icon } from '@iconify/react'
 import { Fade } from 'react-awesome-reveal'
 
 function BlogListPageMetadata(props: Props): JSX.Element {
@@ -40,37 +36,6 @@ function BlogListPageMetadata(props: Props): JSX.Element {
       <PageMetadata title={title} description={blogDescription} />
       <SearchMetadata tag="blog_posts_list" />
     </>
-  )
-}
-
-function ViewTypeSwitch({ viewType, toggleViewType }: any): JSX.Element {
-  // console.log('viewType', viewType);
-  // console.log('toggleViewType', toggleViewType);
-  
-  return (
-    <div className="bloghome__swith-view">
-      <Icon
-        icon="ph:list"
-        width="24"
-        height="24"
-        onClick={() => toggleViewType('list')}
-        color={viewType === 'list' ? 'var(--ifm-color-primary)' : '#ccc'}
-      />
-      <Icon
-        icon="ph:grid-four"
-        width="24"
-        height="24"
-        onClick={() => toggleViewType('grid')}
-        color={viewType === 'grid' ? 'var(--ifm-color-primary)' : '#ccc'}
-      />
-      <Icon
-        icon="ph:columns"
-        width="24"
-        height="24"
-        onClick={() => toggleViewType('card')}
-        color={viewType === 'card' ? 'var(--ifm-color-primary)' : '#ccc'}
-      />
-    </div>
   )
 }
 
@@ -117,13 +82,7 @@ function BlogPostGridItems({ items }: BlogPostItemsProps): JSX.Element {
   )
 }
 
-function BlogRecommend({
-  isPaginated,
-  isCardView,
-}: {
-  isPaginated: boolean
-  isCardView: boolean
-}): JSX.Element {
+function BlogRecommend({ isPaginated }: { isPaginated: boolean }): JSX.Element {
   const globalData = useGlobalData()
   const blogPluginData = globalData?.['docusaurus-plugin-content-blog']?.[
     'default'
@@ -148,7 +107,7 @@ function BlogRecommend({
       <div className="container-wrapper">
         <div
           className="container padding-vert--sm transition"
-          style={!isCardView ? { maxWidth: 1200 } : {}}
+          style={{ maxWidth: 1200 }}
         >
           {!isPaginated && (
             <h2 className="blog__section-title">
@@ -196,12 +155,6 @@ function BlogListPageContent(props: Props) {
   const isBlogOnlyMode = !metadata.permalink.includes('page')
   const isPaginated = metadata.page > 1
 
-  const { viewType, toggleViewType } = useViewType()
-
-  const isCardView = viewType === 'card'
-  const isListView = viewType === 'list'
-  const isGridView = viewType === 'grid'
-
   return (
     <Layout wrapperClassName="blog=-list__page">
       {!isPaginated && isBlogOnlyMode && <Hero />}
@@ -209,48 +162,26 @@ function BlogListPageContent(props: Props) {
 
       {/* 推荐阅读 */}
       {!isPaginated && isBlogOnlyMode && (
-        <BlogRecommend isPaginated={isPaginated} isCardView={isCardView} />
+        <BlogRecommend isPaginated={isPaginated} />
       )}
 
       {/* 最新博客 */}
       <div className="container-wrapper">
-        <div
-          className="container padding-vert--sm"
-          style={!isCardView ? { maxWidth: 1200 } : {}}
-        >
+        <div className="container padding-vert--sm" style={{ maxWidth: 1200 }}>
           {!isPaginated && (
             <h2 className="blog__section-title">
               <Translate id="theme.blog.title.new">最新博客</Translate>
             </h2>
           )}
           <div className="row">
-            <div className={'col col--12'}>
-              <ViewTypeSwitch
-                viewType={viewType}
-                toggleViewType={toggleViewType}
-              />
-            </div>
-          </div>
-          <div className="row">
-            <div
-              className={isCardView ? 'col col--9' : 'col col--12'}
-              style={{ transition: 'all 0.3s ease' }}
-            >
+            <div className="col col--12">
               <div className="bloghome__posts">
-                {(isListView || isCardView) && (
-                  <div className="bloghome__posts-list">
-                    <BlogPostItems items={items} />
-                  </div>
-                )}
-                {isGridView && (
-                  <div className="bloghome__posts-grid">
-                    <BlogPostGridItems items={items} />
-                  </div>
-                )}
+                <div className="bloghome__posts-grid">
+                  <BlogPostGridItems items={items} />
+                </div>
                 <BlogListPaginator metadata={metadata} />
               </div>
             </div>
-            {isCardView && <BlogInfo />}
           </div>
         </div>
       </div>

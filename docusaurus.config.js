@@ -1,9 +1,24 @@
 const path = require('path')
+const { themes: prismThemes } = require('prism-react-renderer')
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   onBrokenLinks: 'ignore',
+  future: {
+    faster: {
+      rspackBundler: true,
+      rspackPersistentCache: true,
+      mdxCrossCompilerCache: true,
+      swcJsMinimizer: true,
+      swcHtmlMinimizer: true,
+      lightningCssMinimizer: true,
+      // Keep Babel for the project's Emotion preset and plugin.
+      swcJsLoader: false,
+    },
+  },
   markdown: {
+    // Keep Markdown articles as CommonMark; reserve JSX syntax for .mdx files.
+    format: 'detect',
     mermaid: true,
   },
   title: '鲸落',
@@ -56,11 +71,11 @@ const config = {
           items: [
             {
               label: '笔记',
-              to: 'docs/skill',
+              to: 'docs/notes',
             },
             {
-              label: '思考',
-              to: 'docs/thing',
+              label: '探究',
+              to: 'docs/explore',
             },
             {
               label: '使用',
@@ -76,10 +91,6 @@ const config = {
           label: '生活',
           position: 'right',
           items: [
-            {
-              label: '爱好',
-              to: 'docs/hobby',
-            },
             {
               label: '总结',
               to: 'docs/summarize',
@@ -127,7 +138,7 @@ const config = {
             },
             {
               label: '学习笔记',
-              to: 'docs/skill',
+              to: 'docs/notes',
             },
             {
               label: '实战项目',
@@ -180,8 +191,8 @@ const config = {
       copyright:  `Copyright © ${new Date().getFullYear()} 鲸落<p><a href="https://beian.miit.gov.cn" class="footer_lin">皖ICP备2023012012号</a></p>`,
     },
     prism: {
-      theme: require('prism-react-renderer/themes/vsLight'),
-      darkTheme: require('prism-react-renderer/themes/vsDark'),
+      theme: prismThemes.vsLight,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ['java', 'php', 'rust', 'toml'],
       defaultLanguage: 'javascript',
       magicComments: [
@@ -199,11 +210,6 @@ const config = {
     tableOfContents: {
       minHeadingLevel: 2,
       maxHeadingLevel: 4,
-    },
-    algolia: {
-      appId: 'ZF8TVRGS0J',
-      apiKey: '9abbde9e40e52c07bad13af881ad09d2',
-      indexName: 'xiaojunnan'
     },
     zoom: {
       selector: '.markdown :not(em) > img',
@@ -274,11 +280,37 @@ const config = {
       }),
     ],
   ],
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      path.resolve(__dirname, './src/plugin/plugin-search-local'),
+      {
+        hashed: 'filename',
+        language: ['en', 'zh'],
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: true,
+        docsRouteBasePath: '/docs',
+        blogRouteBasePath: '/',
+        ignoreFiles: [
+          /^page\/\d+$/,
+          /^archive$/,
+          /^(?:tags|authors)(?:\/|$)/,
+        ],
+        highlightSearchTermsOnTargetPage: true,
+      },
+    ],
+  ],
   plugins: [
     'docusaurus-plugin-matomo',
     'docusaurus-plugin-image-zoom',
-    'docusaurus-plugin-sass',
+    [
+      'docusaurus-plugin-sass',
+      {
+        // Avoid embedded BOMs breaking selectors when Rspack concatenates CSS.
+        sassOptions: { charset: false },
+      },
+    ],
     path.resolve(__dirname, './src/plugin/plugin-baidu-tongji'),
     path.resolve(__dirname, './src/plugin/plugin-baidu-push'),
     [

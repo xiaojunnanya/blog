@@ -1,8 +1,8 @@
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 
 const sidebars = {
-  skill: [
-    'skill/introduction',
+  notes: [
+    'notes/introduction',
     {
       label: 'HTML与CSS',
       type: 'category',
@@ -10,11 +10,11 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/HTML与CSS/html',
-        'skill/HTML与CSS/css',
-        'skill/HTML与CSS/screen',
-        'skill/HTML与CSS/skill',
-        'skill/HTML与CSS/canvas',
+        'notes/HTML与CSS/html',
+        'notes/HTML与CSS/css',
+        'notes/HTML与CSS/screen',
+        'notes/HTML与CSS/skill',
+        'notes/HTML与CSS/canvas',
       ],
     },
     {
@@ -24,11 +24,11 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/JavaScript/javascript1',
-        'skill/JavaScript/javascript2',
-        'skill/JavaScript/javascript3',
-        'skill/JavaScript/javascript4',
-        'skill/JavaScript/javascripttip',
+        'notes/JavaScript/javascript1',
+        'notes/JavaScript/javascript2',
+        'notes/JavaScript/javascript3',
+        'notes/JavaScript/javascript4',
+        'notes/JavaScript/javascripttip',
       ],
     },
     {
@@ -37,7 +37,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/TypeScript/typescript'],
+      items: ['notes/TypeScript/typescript'],
     },
     {
       label: 'React',
@@ -46,11 +46,11 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/React/react',
-        'skill/React/reacthooks',
-        'skill/React/reactwebsite',
-        'skill/React/tsreact',
-        'skill/React/reactuse',
+        'notes/React/react',
+        'notes/React/reacthooks',
+        'notes/React/reactwebsite',
+        'notes/React/tsreact',
+        'notes/React/reactuse',
       ],
     },
     {
@@ -60,12 +60,12 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/NextJS/nextjs01',
-        'skill/NextJS/nextjs02',
-        'skill/NextJS/nextjs03',
-        'skill/NextJS/nextjs04',
-        'skill/NextJS/nextjs05',
-        'skill/NextJS/nextjs06',
+        'notes/NextJS/nextjs01',
+        'notes/NextJS/nextjs02',
+        'notes/NextJS/nextjs03',
+        'notes/NextJS/nextjs04',
+        'notes/NextJS/nextjs05',
+        'notes/NextJS/nextjs06',
       ],
     },
     {
@@ -74,7 +74,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/Node/node', 'skill/Node/nodeuse'],
+      items: ['notes/Node/node', 'notes/Node/nodeuse'],
     },
     {
       label: 'NestJS',
@@ -82,7 +82,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/NestJS/nestjs', 'skill/NestJS/nestuse'],
+      items: ['notes/NestJS/nestjs', 'notes/NestJS/nestuse'],
     },
     {
       label: '前端工程化',
@@ -91,12 +91,12 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/前端工程化/frontendEngineering',
-        'skill/前端工程化/vite',
-        'skill/前端工程化/webpack',
-        'skill/前端工程化/gitgithub',
-        'skill/前端工程化/usegit',
-        'skill/前端工程化/gitcommit',
+        'notes/前端工程化/frontendEngineering',
+        'notes/前端工程化/vite',
+        'notes/前端工程化/webpack',
+        'notes/前端工程化/gitgithub',
+        'notes/前端工程化/usegit',
+        'notes/前端工程化/gitcommit',
       ],
     },
     {
@@ -105,7 +105,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/AI/aboutaiconcept', 'skill/AI/mcpdev'],
+      items: ['notes/AI/aboutaiconcept', 'notes/AI/mcpdev'],
     },
     {
       label: 'React Native',
@@ -113,7 +113,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/ReactNative/reactnative'],
+      items: ['notes/ReactNative/reactnative'],
     },
     {
       label: '数据结构与算法',
@@ -121,7 +121,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/数据结构与算法/build', 'skill/数据结构与算法/count'],
+      items: ['notes/数据结构与算法/build', 'notes/数据结构与算法/count'],
     },
     {
       label: '数据库',
@@ -129,7 +129,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/数据库/nodesql', 'skill/数据库/redis'],
+      items: ['notes/数据库/nodesql', 'notes/数据库/redis'],
     },
     {
       label: 'Vue',
@@ -137,7 +137,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/Vue/vue2'],
+      items: ['notes/Vue/vue2'],
     },
     {
       label: 'Uniapp',
@@ -145,7 +145,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['skill/Uniapp/uniapp'],
+      items: ['notes/Uniapp/uniapp'],
     },
     {
       label: '微信小程序',
@@ -154,9 +154,9 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/微信小程序/wechat1',
-        'skill/微信小程序/wechat2',
-        'skill/微信小程序/wechat3',
+        'notes/微信小程序/wechat1',
+        'notes/微信小程序/wechat2',
+        'notes/微信小程序/wechat3',
       ],
     },
     {
@@ -166,29 +166,29 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'skill/抓住小细节/wait',
-        'skill/抓住小细节/detail',
-        'skill/抓住小细节/detailhtmlcss',
-        'skill/抓住小细节/detailjs',
-        'skill/抓住小细节/detailreact',
-        'skill/抓住小细节/detailvue',
-        'skill/抓住小细节/detailnode',
-        'skill/抓住小细节/detailts',
-        'skill/抓住小细节/detailllqyl',
-        'skill/抓住小细节/detailwl',
-        'skill/抓住小细节/detailbc',
+        'notes/抓住小细节/wait',
+        'notes/抓住小细节/detail',
+        'notes/抓住小细节/detailhtmlcss',
+        'notes/抓住小细节/detailjs',
+        'notes/抓住小细节/detailreact',
+        'notes/抓住小细节/detailvue',
+        'notes/抓住小细节/detailnode',
+        'notes/抓住小细节/detailts',
+        'notes/抓住小细节/detailllqyl',
+        'notes/抓住小细节/detailwl',
+        'notes/抓住小细节/detailbc',
       ],
     },
   ],
-  thing: [
-    'thing/introduction',
+  explore: [
+    'explore/introduction',
     {
       label: 'HTML与CSS',
       type: 'category',
       link: {
         type: 'generated-index',
       },
-      items: ['thing/HTML与CSS/threecolumn'],
+      items: ['explore/HTML与CSS/threecolumn'],
     },
     {
       label: 'JavaScript',
@@ -197,16 +197,16 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'thing/JavaScript/console',
-        'thing/JavaScript/eventLoop',
-        'thing/JavaScript/lightDeppCopy',
-        'thing/JavaScript/jsRunPrinciple',
-        'thing/JavaScript/scope',
-        'thing/JavaScript/closure',
-        'thing/JavaScript/setTimeout',
-        'thing/JavaScript/noconsole',
-        'thing/JavaScript/sessionStorage',
-        'thing/JavaScript/jslanguagedesign',
+        'explore/JavaScript/console',
+        'explore/JavaScript/eventLoop',
+        'explore/JavaScript/lightDeppCopy',
+        'explore/JavaScript/jsRunPrinciple',
+        'explore/JavaScript/scope',
+        'explore/JavaScript/closure',
+        'explore/JavaScript/setTimeout',
+        'explore/JavaScript/noconsole',
+        'explore/JavaScript/sessionStorage',
+        'explore/JavaScript/jslanguagedesign',
       ],
     },
     {
@@ -216,10 +216,10 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'thing/React/reactstate',
-        'thing/React/setreact',
-        'thing/React/removeeffect',
-        'thing/React/build-your-own-react',
+        'explore/React/reactstate',
+        'explore/React/setreact',
+        'explore/React/removeeffect',
+        'explore/React/build-your-own-react',
       ],
     },
     {
@@ -228,7 +228,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['thing/Node/commonjsnode'],
+      items: ['explore/Node/commonjsnode'],
     },
     {
       label: '前端工程化',
@@ -236,7 +236,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['thing/前端工程化/dependencies'],
+      items: ['explore/前端工程化/dependencies'],
     },
     {
       label: '网络',
@@ -245,12 +245,12 @@ const sidebars = {
         type: 'generated-index',
       },
       items: [
-        'thing/网络/inputUrlHappen',
-        'thing/网络/inputUrlHappenAdd',
-        'thing/网络/websocket',
-        'thing/网络/networkModel',
-        'thing/网络/httpsencryption',
-        'thing/网络/websafe',
+        'explore/网络/inputUrlHappen',
+        'explore/网络/inputUrlHappenAdd',
+        'explore/网络/websocket',
+        'explore/网络/networkModel',
+        'explore/网络/httpsencryption',
+        'explore/网络/websafe',
       ],
     },
     {
@@ -259,7 +259,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['thing/技术方案/problem1'],
+      items: ['explore/技术方案/problem1'],
     },
   ],
   use: [
@@ -559,25 +559,6 @@ const sidebars = {
         'series/前端转AI_Agent全栈/aiagent98',
         'series/前端转AI_Agent全栈/aiagent99',
       ],
-    },
-  ],
-  hobby: [
-    'hobby/introduction',
-    {
-      label: '摄影',
-      type: 'category',
-      link: {
-        type: 'generated-index',
-      },
-      items: ['hobby/摄影/studyphotography', 'hobby/摄影/studyphoto'],
-    },
-    {
-      label: '旅行',
-      type: 'category',
-      link: {
-        type: 'generated-index',
-      },
-      items: ['hobby/旅行/travelsummary', 'hobby/旅行/traveltips'],
     },
   ],
   summarize: [

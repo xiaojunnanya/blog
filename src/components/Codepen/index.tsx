@@ -8,10 +8,9 @@ function Codepen({ height = 300, title, hash, theme = 'dark', ...rest }) {
       scrolling="no"
       title={title}
       src={`https://codepen.io/zxuqian/embed/${hash}?height=${height}&theme-id=${theme}&default-tab=css,result`}
-      frameborder="no"
+      frameBorder="0"
       loading="lazy"
-      allowtransparency="true"
-      allowfullscreen="true"
+      allowFullScreen
     >
       See the Pen <a href={`https://codepen.io/zxuqian/pen/${hash}`}>{title}</a>{' '}
       by Xuqian Zhang (<a href="https://codepen.io/zxuqian">@zxuqian</a>) on{' '}

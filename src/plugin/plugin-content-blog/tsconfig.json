@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "es2016",
+    "target": "es2022",
     "module": "commonjs",
     "skipLibCheck": true,
     "noEmit": false,
-    "incremental": true,
+    "incremental": false,
     "rootDir": "src",
     "outDir": "lib",
     "declaration": false

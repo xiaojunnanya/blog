@@ -8,8 +8,8 @@ import React, {
 } from 'react'
 import { useHistory, useLocation } from '@docusaurus/router'
 import { toggleListItem } from '@site/src/utils/jsUtils'
-import { prepareUserState } from '../../index.tsx'
-import type { TagType } from '@site/data/users'
+import { prepareUserState } from '../../index'
+import type { TagType } from '@site/data/project'
 
 import styles from './styles.module.css'
 
