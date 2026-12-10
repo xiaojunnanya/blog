@@ -111,6 +111,11 @@ const config = {
           position: 'right',
           to: 'archive',
         },
+        {
+          label: '统计',
+          position: 'right',
+          to: 'statistics',
+        },
         // {
         //   type: 'localeDropdown',//中文英文
         //   position: 'right',
@@ -288,6 +293,7 @@ const config = {
     ],
   ],
   plugins: [
+    path.resolve(__dirname, './src/plugin/plugin-content-statistics'),
     'docusaurus-plugin-matomo',
     'docusaurus-plugin-image-zoom',
     [
