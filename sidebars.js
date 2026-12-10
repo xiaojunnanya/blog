@@ -561,25 +561,6 @@ const sidebars = {
       ],
     },
   ],
-  hobby: [
-    'hobby/introduction',
-    {
-      label: '摄影',
-      type: 'category',
-      link: {
-        type: 'generated-index',
-      },
-      items: ['hobby/摄影/studyphotography', 'hobby/摄影/studyphoto'],
-    },
-    {
-      label: '旅行',
-      type: 'category',
-      link: {
-        type: 'generated-index',
-      },
-      items: ['hobby/旅行/travelsummary', 'hobby/旅行/traveltips'],
-    },
-  ],
   summarize: [
     'summarize/introduction',
     {
