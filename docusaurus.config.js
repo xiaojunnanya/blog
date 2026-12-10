@@ -215,11 +215,6 @@ const config = {
       minHeadingLevel: 2,
       maxHeadingLevel: 4,
     },
-    algolia: {
-      appId: 'ZF8TVRGS0J',
-      apiKey: '9abbde9e40e52c07bad13af881ad09d2',
-      indexName: 'xiaojunnan'
-    },
     zoom: {
       selector: '.markdown :not(em) > img',
       background: {
@@ -289,7 +284,27 @@ const config = {
       }),
     ],
   ],
-  themes: ['@docusaurus/theme-mermaid'],
+  themes: [
+    '@docusaurus/theme-mermaid',
+    [
+      path.resolve(__dirname, './src/plugin/plugin-search-local'),
+      {
+        hashed: 'filename',
+        language: ['en', 'zh'],
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: true,
+        docsRouteBasePath: '/docs',
+        blogRouteBasePath: '/',
+        ignoreFiles: [
+          /^page\/\d+$/,
+          /^archive$/,
+          /^(?:tags|authors)(?:\/|$)/,
+        ],
+        highlightSearchTermsOnTargetPage: true,
+      },
+    ],
+  ],
   plugins: [
     'docusaurus-plugin-matomo',
     'docusaurus-plugin-image-zoom',

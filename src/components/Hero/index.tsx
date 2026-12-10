@@ -136,8 +136,15 @@ function Hero() {
               <div onClick={noShow} className={styles.cursor}>×</div>
             </div>
             <div className={styles.line}></div>
-            <div>
-              <video src={video} controls></video>
+            <div className={styles.videoFrame}>
+              <video
+                className={styles.videoPlayer}
+                src={video}
+                width={1920}
+                height={1080}
+                preload="metadata"
+                controls
+              ></video>
             </div>
 
           </div>
