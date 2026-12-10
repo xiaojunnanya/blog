@@ -16,7 +16,7 @@ import type { Props as BlogPostItemsProps } from '@theme/BlogPostItems'
 import Layout from '@theme/Layout'
 import SearchMetadata from '@theme/SearchMetadata'
 
-import useGlobalData from '@docusaurus/useGlobalData'
+import useGlobalData, { usePluginData } from '@docusaurus/useGlobalData'
 import Hero from '@site/src/components/Hero'
 import { BlogPost } from '@site/src/plugin/plugin-content-blog/src/types'
 import Translate from '@docusaurus/Translate'
@@ -40,12 +40,16 @@ function BlogListPageMetadata(props: Props): JSX.Element {
 }
 
 function BlogPostGridItems({ items }: BlogPostItemsProps): JSX.Element {
+  const { previews } = usePluginData('docusaurus-plugin-content-blog') as {
+    previews: Record<string, string>
+  }
+
   return (
     <>
-      {items.map(({ content: BlogPostContent }, index) => {
-        const { metadata: blogMetaData, frontMatter } = BlogPostContent
-        const { title } = frontMatter
-        const { permalink, date, tags } = blogMetaData
+      {items.map(({ content: BlogPostContent }) => {
+        const { metadata: blogMetaData } = BlogPostContent
+        const { title, permalink, date, description } = blogMetaData
+        const preview = previews[permalink] || description
         const dateObj = new Date(date)
         const dateString = `${dateObj.getFullYear()}-${(
           '0' +
@@ -57,24 +61,12 @@ function BlogPostGridItems({ items }: BlogPostItemsProps): JSX.Element {
             <Link to={permalink} className="post__list-title">
               {title}
             </Link>
-            <div className="post__list-tags">
-              {tags.length > 0 &&
-                tags
-                  .slice(0, 2)
-                  .map(({ label, permalink: tagPermalink }, index) => (
-                    <Link
-                      key={tagPermalink}
-                      className={`post__tags ${
-                        index < tags.length ? 'margin-right--sm' : ''
-                      }`}
-                      to={tagPermalink}
-                      style={{ fontSize: '0.75em', fontWeight: 500 }}
-                    >
-                      {label}
-                    </Link>
-                  ))}
+            <div className="post__list-description" title={preview}>
+              {preview}
             </div>
-            <div className="post__list-date">{dateString}</div>
+            <time className="post__list-date" dateTime={date}>
+              {dateString}
+            </time>
           </div>
         )
       })}

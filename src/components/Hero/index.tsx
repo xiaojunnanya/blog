@@ -99,19 +99,9 @@ function Hero() {
                   <Translate id="hompage.hero.project">实战项目</Translate>
                 </Link>
               ),
-              link: (
-                <Link to="/resource">
-                  <Translate id="hompage.hero.link">资源导航</Translate>
-                </Link>
-              ),
-              idea: (
-                <Link to="/tags/随笔">
-                  <Translate id="hompage.hero.idea">想法感悟</Translate>
-                </Link>
-              ),
             }}
           >
-            {`你可以随处逛逛，查看{note}、{project}、{link}。`}
+            {`你可以随处逛逛，查看{note}、{project}。`}
           </Translate>
         </animated.p>
         <SocialLinks style={trails[2]} />

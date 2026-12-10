@@ -21,7 +21,7 @@
     "description": "hero text"
   },
   "homepage.hero.look":{
-    "message": "你可以随处逛逛，查看{note}、{project}、{link}、以及我的{idea}。",
+    "message": "你可以随处逛逛，查看{note}、{project}。",
     "description": "hero look"
   },
   "hompage.hero.note": {
@@ -31,10 +31,6 @@
   "hompage.hero.project": {
     "message": "实战项目",
     "description": "Project link label"
-  },
-  "hompage.hero.link": {
-    "message": "网址导航",
-    "description": "Link link label"
   },
   "hompage.hero.idea": {
     "message": "想法感悟",

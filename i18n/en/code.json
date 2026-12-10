@@ -12,7 +12,7 @@
     "description": "hero text"
   },
   "homepage.hero.look": {
-    "message": "You can take a look at it casually and check {note}, {project}, {link}. I will also share {idea} for programming learning",
+    "message": "Feel free to look around and explore {note} and {project}.",
     "description": "hero need"
   },
   "hompage.hero.note": {
@@ -20,9 +20,6 @@
   },
   "hompage.hero.project": {
     "message": "Project"
-  },
-  "hompage.hero.link": {
-    "message": "Link"
   },
   "hompage.hero.idea": {
     "message": "Idea"

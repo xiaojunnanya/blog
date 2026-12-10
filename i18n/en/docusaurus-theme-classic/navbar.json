@@ -11,10 +11,6 @@
     "message": "Tools",
     "description": "Navbar item with label 工具"
   },
-  "item.label.导航": {
-    "message": "Links",
-    "description": "Navbar item with label 导航"
-  },
   "item.label.项目": {
     "message": "Projects",
     "description": "Navbar item with label 项目"

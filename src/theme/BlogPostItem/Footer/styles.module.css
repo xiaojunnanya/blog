@@ -12,16 +12,6 @@
   color: rgb(156 163 175);
 }
 
-.blogPostInfoTags {
-  display: flex;
-  gap: 4px;
-}
-
-.blogPostInfoTags > a {
-  font-size: 0.8em;
-  padding: 1px 5px;
-}
-
 .blogPostAuthor {
   display: inline-block;
   margin: 0 2px;

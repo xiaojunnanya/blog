@@ -101,11 +101,6 @@ const config = {
             // },
           ],
         },
-        // {
-        //   label: '导航',
-        //   position: 'right',
-        //   to: 'resource',
-        // },
         {
           label: '项目',
           position: 'right',
@@ -128,10 +123,6 @@ const config = {
         {
           title: '学习',
           items: [
-            {
-              label: '标签',
-              to: 'tags',
-            },
             {
               label: '归档',
               to: 'archive',
@@ -174,11 +165,6 @@ const config = {
               label: '友链',
               position: 'right',
               to: 'friends',
-            },
-            {
-              label: '导航',
-              position: 'right',
-              to: 'resource',
             },
             {
               label: 'Docusaurus',
