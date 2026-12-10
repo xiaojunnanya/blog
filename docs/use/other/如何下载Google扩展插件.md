@@ -25,7 +25,7 @@ Google Chrome 扩展插件主要通过Chrome Web Store分发，但Google并没�
 
 首先，访问Chrome Web Store，找到你想要的插件页面。插件的ID通常位于页面的URL中，格式如：`https://chrome.google.com/webstore/detail/[插件名]/[插件ID]`。复制这个ID备用。
 
-![img](如何下载Google扩展插件.assets/c056122b03aa45ef9598a65a958244ff.png)
+![img](https://img.xiaojunnan.cn/c056122b03aa45ef9598a65a958244ff.png)
 
 
 
@@ -45,7 +45,7 @@ https://clients2.google.com/service/update2/crx?response=redirect&os=win&arch=x6
 
 在Chrome浏览器中，进入扩展程序页面：`chrome://extensions/`，并开启页面右上角的“开发者模式”。将下载的CRX文件拖放到这个页面中，Chrome会提示你确认安装。
 
-![img](如何下载Google扩展插件.assets/0b02d0ee7e3d431d891a24efcb935f77.png)
+![img](https://img.xiaojunnan.cn/0b02d0ee7e3d431d891a24efcb935f77.png)
 
 
 

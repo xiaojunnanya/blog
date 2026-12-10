@@ -67,7 +67,9 @@ a.b.d = 20;
 console.log("第二次",a); // 期望值是a.b.c = 10, a.b.d = 20
 ```
 
-我们可以看控制台：![image-20230706165821086](console.log.assets/image-20230706165821086.png)
+我们可以看控制台：
+
+![image-20230706165821086](https://img.xiaojunnan.cn/image-20230706165821086.png)
 
 **可以看出控制台输出的引用地址对象信息在第一次，第二次的结果一样，和我们想要的期望值不一致**
 
@@ -90,7 +92,9 @@ a.b.d = 20;
 console.log("第二次",JSON.stringify(a)); // 期望值是a.b.c = 10, a.b.d = 20
 ```
 
-我们看控制台：![image-20230706165829265](console.log.assets/image-20230706165829265.png)
+我们看控制台：
+
+![image-20230706165829265](https://img.xiaojunnan.cn/image-20230706165829265.png)
 
 **可以看出控制台输出使用`JSON.stringify`在第一次，第二次的结果输出和我们想要的期望值一致**
 
@@ -102,7 +106,7 @@ console.log("第二次",JSON.stringify(a)); // 期望值是a.b.c = 10, a.b.d = 2
 
 这里我们可以看MDN中的解释：[console.log - Web API 接口参考 | MDN (mozilla.org)](https://developer.mozilla.org/zh-CN/docs/Web/API/console/log#参数)
 
-![image-20230706170147149](console.log.assets/image-20230706170147149.png)
+![image-20230706170147149](https://img.xiaojunnan.cn/image-20230706170147149.png)
 
 当引用中的值改变了，在控制台也会随即改变，console.log显示就会有出入，解决方法是确保始终记录对象的**序列化快照**，字符串用(JSON.stringify)，例如使用console.log(JSON.stringify(obj))来解决输出不准问题。
 

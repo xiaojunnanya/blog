@@ -52,14 +52,14 @@ keywords: [Vue2]
 
 ### MVVM模型
 
-![image-20221024222829075](img/image-20221024222829075.png)
+![image-20221024222829075](https://img.xiaojunnan.cn/image-20221024222829075.png)
 
-![image-20221024223103390](img/image-20221024223103390.png)
+![image-20221024223103390](https://img.xiaojunnan.cn/image-20221024223103390.png)
 
 1. data中所有的属性,最后都出现在了vm身上。【const vm = new Vue()，还有vm_data】
 2. vm身上所有的属性及 Vue原型上所有属性，在Vue模板中都可以直接使用。
 
-![image-20221024223159682](img/image-20221024223159682.png)
+![image-20221024223159682](https://img.xiaojunnan.cn/image-20221024223159682.png)
 
 
 
@@ -1067,19 +1067,19 @@ v-pre指令:
 
 #### 完成流程图
 
-![生命周期](img/image-20221030204227463.jpg)
+![生命周期](https://img.xiaojunnan.cn/image-20221030204227463.jpg)
 
 #### 细分析
 
-![image-20221030204227464](img/image-20221030204227464.png)
+![image-20221030204227464](https://img.xiaojunnan.cn/image-20221030204227464.png)
 
-![image-20221030204925960](img/image-20221030204925960.png)
+![image-20221030204925960](https://img.xiaojunnan.cn/image-20221030204925960.png)
 
 #### 总结
 
 注意：beforeCreated() 表示创建之前，是在数据监测和数据代理创建之前，不是vm创建之前
 
-![image-20221030210416573](img/image-20221030210416573.png)
+![image-20221030210416573](https://img.xiaojunnan.cn/image-20221030210416573.png)
 
 常用的生命周期钩子:
 
@@ -1591,13 +1591,13 @@ export default {
 
 #### 任意组件间通信：全局事件总线
 
-![image-20221102155057436](img/image-20221102155057436.png)
+![image-20221102155057436](https://img.xiaojunnan.cn/image-20221102155057436.png)
 
 
 
 #### 任意组件间通信：消息订阅与发布
 
-![image-20221102155556153](img/image-20221102155556153.png)
+![image-20221102155556153](https://img.xiaojunnan.cn/image-20221102155556153.png)
 
 原生的js无法事件该操作，所以我们借用第三方库，推荐：pubsub-js：`npm i pubsub-js`
 
@@ -1733,8 +1733,14 @@ v-enter-to：进去的终点
 #### 总结
 
 1. 作用：在插入、更新或移除DOM元素时，在合适的时候给元素添加样式类名。
-2. 图示：![image-20221103102353426](img/image-20221103102353426.png)
-3. 写法![image-20221103102458622](img/image-20221103102458622.png)
+
+2. 图示：
+
+   ![image-20221103102353426](https://img.xiaojunnan.cn/image-20221103102353426.png)
+
+3. 写法
+
+   ![image-20221103102458622](https://img.xiaojunnan.cn/image-20221103102458622.png)
 
 
 
@@ -1764,7 +1770,7 @@ devServer:{
 	}
 ```
 
-![image-20221103105654094](img/image-20221103105654094.png)
+![image-20221103105654094](https://img.xiaojunnan.cn/image-20221103105654094.png)
 
 
 
@@ -1853,11 +1859,17 @@ devServer:{
 
 2. 分类：默认插槽、具名插槽、作用域插槽
 
-3. 默认插槽：![image-20221103182402575](img/image-20221103182402575.png)
+3. 默认插槽：
 
-4. 具名插槽：![image-20221103182424215](img/image-20221103182424215.png)
+   ![image-20221103182402575](https://img.xiaojunnan.cn/image-20221103182402575.png)
 
-5. 作用域插槽：![image-20221103182502183](img/image-20221103182502183.png)
+4. 具名插槽：
+
+   ![image-20221103182424215](https://img.xiaojunnan.cn/image-20221103182424215.png)
+
+5. 作用域插槽：
+
+   ![image-20221103182502183](https://img.xiaojunnan.cn/image-20221103182502183.png)
 
    ![image-20221103182522240](img/image-20221103182522240.png)
 
@@ -1869,11 +1881,11 @@ devServer:{
 
 ### 工作原理图
 
-![image-20221104120219856](img/image-20221104120219856.png)
+![image-20221104120219856](https://img.xiaojunnan.cn/image-20221104120219856.png)
 
 ### 解析管理图
 
-![image-20221104150526653](img/image-20221104150526653.png)
+![image-20221104150526653](https://img.xiaojunnan.cn/image-20221104150526653.png)
 
 1. actions、mutation、state都是对象 {}
 2. 最图中虽然没有store，但它确实最核心的，他是管理这几个东西的管理者
@@ -1987,9 +1999,9 @@ devServer:{
       }).$mount('#app')
       ```
    
-      ![image-20221104190544512](img/image-20221104190544512.png)
+      ![image-20221104190544512](https://img.xiaojunnan.cn/image-20221104190544512.png)
    
-      ![image-20221104190557196](img/image-20221104190557196.png)
+      ![image-20221104190557196](https://img.xiaojunnan.cn/image-20221104190557196.png)
    
    4. 在组件中打印`console.log(this)`，就可以看到$store这个实例对象了。
 
@@ -2173,7 +2185,7 @@ const getters = {
    //mapGetters同理
    ```
 
-   ![image-20221105143606030](img/image-20221105143606030.png)
+   ![image-20221105143606030](https://img.xiaojunnan.cn/image-20221105143606030.png)
 
 
 
@@ -2181,7 +2193,7 @@ const getters = {
 
 注意：mapActions与mapMutations使用时，若需要传递参数需要:在模板中绑定事件时传递好参数，否则参数是事件对象。
 
-![image-20221105210134403](img/image-20221105210134403.png)
+![image-20221105210134403](https://img.xiaojunnan.cn/image-20221105210134403.png)
 
 
 
@@ -2189,9 +2201,9 @@ const getters = {
 
 目的：让代码更好的维护，让多种数据分类更加明确
 
-![image-20221106150959628](img/image-20221106150959628.png)
+![image-20221106150959628](https://img.xiaojunnan.cn/image-20221106150959628.png)
 
-![image-20221106151019955](img/image-20221106151019955.png)
+![image-20221106151019955](https://img.xiaojunnan.cn/image-20221106151019955.png)
 
 
 
@@ -2335,13 +2347,13 @@ export default new VueRouter({
 
 #### query参数
 
-![image-20221106225445155](img/image-20221106225445155.png)
+![image-20221106225445155](https://img.xiaojunnan.cn/image-20221106225445155.png)
 
 #### params参数
 
-![image-20221106230134193](img/image-20221106230134193.png)
+![image-20221106230134193](https://img.xiaojunnan.cn/image-20221106230134193.png)
 
-![image-20221106230144748](img/image-20221106230144748.png)
+![image-20221106230144748](https://img.xiaojunnan.cn/image-20221106230144748.png)
 
 特别注意：路由携带params参数时，若使用to的对象写法，则不能使用path配置项，必须使用name配置
 
@@ -2366,7 +2378,7 @@ export default new VueRouter({
 
 #### 路由的props
 
-![image-20221106231325017](img/image-20221106231325017.png)
+![image-20221106231325017](https://img.xiaojunnan.cn/image-20221106231325017.png)
 
 
 
@@ -2382,7 +2394,7 @@ export default new VueRouter({
 4. forward()//前进一步
 5. go()//里面放到是数字，正数代表前进，负数代表后退
 
-![image-20221107082818444](img/image-20221107082818444.png)
+![image-20221107082818444](https://img.xiaojunnan.cn/image-20221107082818444.png)
 
 ### 缓存路由组件
 
@@ -2529,7 +2541,7 @@ beforeRouteLeave(to,from,next){}//【注意这个离开也有next()放行】
 
 #### 总结
 
-![image-20221107092403993](img/image-20221107092403993.png)
+![image-20221107092403993](https://img.xiaojunnan.cn/image-20221107092403993.png)
 
 
 

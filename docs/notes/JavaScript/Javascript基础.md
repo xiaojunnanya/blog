@@ -729,7 +729,7 @@ for (var key in info) {
 原始类型的保存方式：在变量中保存的是值本身，所以原始类型也被称之为值类型
 对象类型的保存方式：在变量中保存的是对象的“引用”，所以对象类型也被称之为引用类型
 
-![image-20230223094321462](Javascript基础.assets/image-20230223094321462.png)
+![image-20230223094321462](https://img.xiaojunnan.cn/image-20230223094321462.png)
 
 **javascript中一些内存的现象**
 
@@ -1380,7 +1380,7 @@ console.log(time(new Date(),"-",":"));
 - 简称BOM，由浏览器提供的用于处理文档(document)之外的所有内容的其他对象
 - 比如navigator、location、history等对象
 
-![image-20230223230224768](Javascript基础.assets/image-20230223230224768.png)
+![image-20230223230224768](https://img.xiaojunnan.cn/image-20230223230224768.png)
 
 
 
@@ -1405,7 +1405,7 @@ console.log(time(new Date(),"-",":"));
 - 在html结构中，最终会形成一个树结构
 - 在抽象成DOM对象的时候，它们也会形成一个树结构，我们称之为DOM Tree
 
-![image-20230223231259785](Javascript基础.assets/image-20230223231259785.png)
+![image-20230223231259785](https://img.xiaojunnan.cn/image-20230223231259785.png)
 
 
 
@@ -1415,7 +1415,7 @@ DOM相当于是JavaScript和HTML、CSS之间的桥梁。通过浏览器提供给
 
 类型之间有如下的继承关系：
 
-![image-20230224084838786](Javascript基础.assets/image-20230224084838786.png)
+![image-20230224084838786](https://img.xiaojunnan.cn/image-20230224084838786.png)
 
 
 
@@ -1447,7 +1447,7 @@ DOM相当于是JavaScript和HTML、CSS之间的桥梁。通过浏览器提供给
   - 第一个子节点：firstChild
   - 第二个子节点：lastChild
 
-![image-20230224090320618](Javascript基础.assets/image-20230224090320618.png)
+![image-20230224090320618](https://img.xiaojunnan.cn/image-20230224090320618.png)
 
 
 
@@ -1462,7 +1462,7 @@ DOM相当于是JavaScript和HTML、CSS之间的桥梁。通过浏览器提供给
   - 第一个子节点：firstElementChild
   - 第二个子节点：lastElementChild
 
-![image-20230224090415595](Javascript基础.assets/image-20230224090415595.png)
+![image-20230224090415595](https://img.xiaojunnan.cn/image-20230224090415595.png)
 
 ### DOM获取元素
 
@@ -1672,7 +1672,7 @@ innerHTML和textContent区别：
     - node.before( ...nodes or strings)：在node 前面插入节点或字符串
     - node.after(. ..nodes or strings)：在node后面插入节点或字符串
     - node.replacewith(...nodes or strings)：将node替换为给定的节点或字符串
-    - ![image-20230224170752167](Javascript基础.assets/image-20230224170752167.png)
+    - ![image-20230224170752167](https://img.xiaojunnan.cn/image-20230224170752167.png)
 
 
 
@@ -1698,7 +1698,7 @@ innerHTML和textContent区别：
 - scrollHeight:整个可滚动的区域高度
 - scrollTop:滚动部分的高度
 
-![image-20230224172700827](Javascript基础.assets/image-20230224172700827.png)
+![image-20230224172700827](https://img.xiaojunnan.cn/image-20230224172700827.png)
 
 
 
@@ -1781,7 +1781,7 @@ innerHTML和textContent区别：
 - 事实上，还有另外一种监听事件流的方式就是从外层到内层(body -> span)，这种称之为事件捕获(Event Capture)【了解】
 - 所以先执行捕获，在执行冒泡
 
-![image-20230224185747162](Javascript基础.assets/image-20230224185747162.png)
+![image-20230224185747162](https://img.xiaojunnan.cn/image-20230224185747162.png)
 
 ```js
 //事件冒泡：

@@ -68,7 +68,7 @@ keywords: [前端工程化, git, github]
 
 ### Git操作流程图
 
-![image-20230917225605129](git命令与Github的使用.assets/image-20230917225605129.png)
+![image-20230917225605129](https://img.xiaojunnan.cn/image-20230917225605129.png)
 
 
 

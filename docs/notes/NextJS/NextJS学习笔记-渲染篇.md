@@ -424,7 +424,7 @@ Suspense 是 Next.js 项目中常用的一个组件，了解其原理和背景�
 
 :::
 
-![image.png](NextJS学习笔记-渲染篇.assets/&b=161616.png)
+![image.png](https://img.xiaojunnan.cn/%26b%3D161616.png)
 
 这些步骤是连续的、阻塞的。这意味着服务端只能在获取所有数据后渲染 HTML，React 只能在下载了所有组件代码后才能进行水合：
 
@@ -450,7 +450,7 @@ Suspense 是 Next.js 项目中常用的一个组件，了解其原理和背景�
 
 查看 dashboard 请求的响应头：
 
-![截屏2024-03-04 22.47.51.png](NextJS学习笔记-渲染篇.assets/&b=292929.png)
+![截屏2024-03-04 22.47.51.png](https://img.xiaojunnan.cn/%26b%3D292929.png)
 
 `Transfer-Encoding` 标头的值为 `chunked`，表示数据将以一系列分块的形式进行发送。
 
@@ -568,17 +568,17 @@ Suspense 背后的这种技术称之为 Streaming。将页面的 HTML 拆分成�
 
 这样就可以更快的展现出页面的某些内容，而无需在渲染 UI 之前等待加载所有数据。提前发送的组件可以提前开始水合，这样当其他部分还在加载的时候，用户可以和已完成水合的组件进行交互，有效改善用户体验。
 
-![image.png](NextJS学习笔记-渲染篇.assets/&b=161616-17538667348487.png)
+![image.png](https://img.xiaojunnan.cn/%26b%3D161616-17538667348487.png)
 
 Streaming 可以有效的阻止耗时长的数据请求阻塞整个页面加载的情况。它还可以减少加载[第一个字节所需时间（TTFB）](https://web.dev/articles/ttfb?hl=zh-cn)和[首次内容绘制（FCP）](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/)，有助于缩短[可交互时间（TTI）](https://developer.chrome.com/en/docs/lighthouse/performance/interactive/)，尤其在速度慢的设备上。
 
 传统 SSR：
 
-![image.png](NextJS学习笔记-渲染篇.assets/&b=161616-175386674967410.png)
+![image.png](https://img.xiaojunnan.cn/%26b%3D161616-175386674967410.png)
 
 使用 Streaming 后：
 
-![image.png](NextJS学习笔记-渲染篇.assets/&b=171717.png)
+![image.png](https://img.xiaojunnan.cn/%26b%3D171717.png)
 
 
 
@@ -614,7 +614,7 @@ Suspense 和 Streaming 确实很好，将原本只能先获取数据、再渲染
 
 为了解决这些问题，目前的最终方案就是上一篇介绍的 RSC：
 
-![image-20250730171538210](NextJS学习笔记-渲染篇.assets/image-20250730171538210.png)
+![image-20250730171538210](https://img.xiaojunnan.cn/image-20250730171538210.png)
 
 当然这并不是说 RSC 可以替代 Suspense，实际上两者可以组合使用，带来更好的性能体验。
 
@@ -645,7 +645,7 @@ export default async function Page() {
 }
 ```
 
-![截屏2024-03-05 15.59.27.png](NextJS学习笔记-渲染篇.assets/&b=fefefe.png)
+![截屏2024-03-05 15.59.27.png](https://img.xiaojunnan.cn/%26b%3Dfefefe.png)
 
 因为在服务端执行，`console` 打印的结果也只可能会出现在命令行中，而非客户端浏览器中。
 
@@ -797,7 +797,7 @@ export default function Page() {
 
 答案是无论客户端组件还是服务端组件，都会打印：
 
-![截屏2024-03-05 21.46.46.png](NextJS学习笔记-渲染篇.assets/&b=070314.png)
+![截屏2024-03-05 21.46.46.png](https://img.xiaojunnan.cn/%26b%3D070314.png)
 
 而且根据输出的结果，无论是 `/client`还是 `/server`走的都是静态渲染。
 
@@ -805,15 +805,15 @@ export default function Page() {
 
 答案是命令行中并不会有输出，访问 `/client`的时候，浏览器会有打印：
 
-![image.png](NextJS学习笔记-渲染篇.assets/&b=1a1a1a-175386894586817.png)
+![image.png](https://img.xiaojunnan.cn/%26b%3D1a1a1a-175386894586817.png)
 
 访问 `/server`的时候，浏览器不会有任何打印：
 
-![image.png](NextJS学习笔记-渲染篇.assets/&b=1c1c1c.png)
+![image.png](https://img.xiaojunnan.cn/%26b%3D1c1c1c.png)
 
 客户端组件在浏览器中打印，这可以理解，毕竟它是客户端组件，当然要在客户端运行。可是客户端组件为什么在编译的时候会运行一次呢？让我们看下 `/client` 的返回：
 
-![截屏2024-03-05 22.00.58.png](NextJS学习笔记-渲染篇.assets/&b=1d1d1d.png)
+![截屏2024-03-05 22.00.58.png](https://img.xiaojunnan.cn/%26b%3D1d1d1d.png)
 
 你会发现 `init text`其实是来自于 useState 中的值，但是却依然输出在 HTML 中。这就是编译客户端组件的作用，为了第一次加载的时候能更快的展示出内容。
 
@@ -848,7 +848,7 @@ export default function Page() {
 2.  RSC Payload 会被用于协调（reconcile）客户端和服务端组件树，并更新 DOM
 3.  JavaScript 代码被用于水合客户端组件，使应用程序具有交互性（Interactive UI）
 
-![image-20250730175119928](NextJS学习笔记-渲染篇.assets/image-20250730175119928.png)
+![image-20250730175119928](https://img.xiaojunnan.cn/image-20250730175119928.png)
 
 注意：上图描述的是页面初始加载的过程。其中 SC 表示 Server Components 服务端组件，CC 表示 Client Components 客户端组件。
 
@@ -857,7 +857,7 @@ export default function Page() {
 1.  客户端组件完全在客户端进行渲染
 2.  React 使用 RSC Payload 来协调客户端和服务端组件树，并更新 DOM
 
-![image-20250730175204041](NextJS学习笔记-渲染篇.assets/image-20250730175204041.png)
+![image-20250730175204041](https://img.xiaojunnan.cn/image-20250730175204041.png)
 
 
 
@@ -1117,7 +1117,7 @@ export default async function Page() {
 
 这是为什么呢？让我们看下构建时的输出结果：
 
-![截屏2024-03-06 18.18.43.png](NextJS学习笔记-渲染篇.assets/&b=070212.png)
+![截屏2024-03-06 18.18.43.png](https://img.xiaojunnan.cn/%26b%3D070212.png)
 
 `/server` 被标记为 `Static`，表示被预渲染为静态内容。也就是说，`/server`的返回内容其实在构建的时候就已经决定了。页面返回的图片正是构建时调用猫猫接口返回的那张图片。
 
@@ -1220,7 +1220,7 @@ export default async function Page() {
 
 运行 `npm run build && npm run start`，此时 `/server`显示为动态渲染：
 
-![截屏2024-03-06 19.09.30.png](NextJS学习笔记-渲染篇.assets/&b=070212-17539318324373.png)
+![截屏2024-03-06 19.09.30.png](https://img.xiaojunnan.cn/%26b%3D070212-17539318324373.png)
 
 第二个例子，使用 searchParams，修改 `app/server/page.js`，代码如下：
 
@@ -1239,7 +1239,7 @@ export default async function Page({ searchParams }) {
 
 运行 `npm run build && npm run start`，此时 `/server`显示为动态渲染：
 
-![截屏2024-03-06 19.09.30.png](NextJS学习笔记-渲染篇.assets/&b=070212-17539318324373.png)
+![截屏2024-03-06 19.09.30.png](https://img.xiaojunnan.cn/%26b%3D070212-17539318324373.png)
 
 但是图片却没有在页面刷新的时候改变（此时又是一只 emo 的猫猫）
 
@@ -1320,7 +1320,7 @@ export default async function Page() {
 
 局部渲染指的是仅在客户端重新渲染导航时更改的路由段，共享段的内容的继续保留。举个例子，当在两个相邻的路由间导航的时候, `/dashboard/settings` 和 `/dashboard/analytics`，`settings` 和 `analytics` 页面会重新渲染，共享的 `dashboard` 布局会保留。
 
-![image-20250731112206932](NextJS学习笔记-渲染篇.assets/image-20250731112206932.png)
+![image-20250731112206932](https://img.xiaojunnan.cn/image-20250731112206932.png)
 
 局部渲染的目的也是为了减少路由切换时的传输数据量和执行时间，从而提高性能。
 

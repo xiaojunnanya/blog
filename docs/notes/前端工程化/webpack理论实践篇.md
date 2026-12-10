@@ -16,7 +16,7 @@ keywords: [前端工程化, webpack]
 - webpack 扩展性强，插件机制完善，开发者可自定义插件、loader
 - webpack 社区庞大，更新速度快，轮子丰富
 
-![image-20231110145550332](webpack理论实践篇.assets/image-20231110145550332.png)
+![image-20231110145550332](https://img.xiaojunnan.cn/image-20231110145550332.png)
 
 
 
@@ -855,7 +855,7 @@ module.exports = {
 
 
 
-![image-20231110164714471](webpack理论实践篇.assets/image-20231110164714471.png)
+![image-20231110164714471](https://img.xiaojunnan.cn/image-20231110164714471.png)
 
 
 
@@ -875,7 +875,9 @@ module.exports = smp.wrap({
 })
 ```
 
-效果：![image-20231110165521536](webpack理论实践篇.assets/image-20231110165521536.png)
+效果：
+
+![image-20231110165521536](https://img.xiaojunnan.cn/image-20231110165521536.png)
 
 
 
@@ -1320,7 +1322,7 @@ webpack 在执行npx webpack进行打包后，都干了什么事情?
 
 ### webpack打包原理
 
-![image-20231110174851412](webpack理论实践篇.assets/image-20231110174851412.png)
+![image-20231110174851412](https://img.xiaojunnan.cn/image-20231110174851412.png)
 
 
 

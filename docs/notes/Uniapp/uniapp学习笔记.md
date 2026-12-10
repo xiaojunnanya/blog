@@ -24,7 +24,7 @@ keywords: [uniapp]
 
 ### uniapp架构图
 
-![image-20240515203050135](uniapp学习笔记.assets/image-20240515203050135.png)
+![image-20240515203050135](https://img.xiaojunnan.cn/image-20240515203050135.png)
 
 
 

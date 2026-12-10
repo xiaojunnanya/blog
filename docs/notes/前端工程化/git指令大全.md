@@ -14,7 +14,7 @@ keywords: [前端工程化, git]
 
 ### Git 分区概念
 
-![image-20250122211223466](git指令大全.assets/image-20250122211223466.png)
+![image-20250122211223466](https://img.xiaojunnan.cn/image-20250122211223466.png)
 
 
 
@@ -22,7 +22,7 @@ keywords: [前端工程化, git]
 
 git的通用操作流程：
 
-![](./git指令大全.assets/1.jpg)
+![](https://img.xiaojunnan.cn/1.jpg)
 
 
 
@@ -40,7 +40,7 @@ git的通用操作流程：
 
 更细节的来看：
 
-![image-20231009163200517](./git指令大全.assets/image-20231009163200517.png)
+![image-20231009163200517](https://img.xiaojunnan.cn/image-20231009163200517.png)
 
 日常开发时代码实际上放置在工作区中，也就是本地的XXX.jsx这些文件，通过add等这些命令将代码文教提交给暂存区（Index/Stage），也就意味着代码全权交给了git进行管理，之后通过commit等命令将暂存区提交到分支上，也就是意味打了一个版本，也可以说代码提交到了本地仓库中。另外，团队协作过程中自然而然还涉及到与远程仓库的交互。
 

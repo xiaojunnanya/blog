@@ -19,7 +19,7 @@ keywords: [前端工程化, git]
 
 ## type模式
 
-![image-20240310152611105](git提交规范.assets/image-20240310152611105.png)
+![image-20240310152611105](https://img.xiaojunnan.cn/image-20240310152611105.png)
 
 
 
@@ -53,7 +53,7 @@ git commit -m "feat: first commit"
 
 如图
 
-![image-20240310150220322](git提交规范.assets/snapshot.png)
+![image-20240310150220322](https://img.xiaojunnan.cn/snapshot.png)
 
 
 

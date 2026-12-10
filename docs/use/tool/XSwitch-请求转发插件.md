@@ -21,10 +21,12 @@ XSwitch 是一款简单的 Chrome 插件，可以把线上或者日常环境的 
 
 使用 XSwitch 之前：
 
-![image-20240118163734298](XSwitch-请求转发插件.assets/image-20240118163734298.png)
+![image-20240118163734298](https://img.xiaojunnan.cn/image-20240118163734298.png)
 
 使用 XSwitch 之后：
-![image-20240118163802463](XSwitch-请求转发插件.assets/image-20240118163802463.png)
+![](https://img.xiaojunnan.cn/image-20240118163802463.png)
+
+
 
 可以看到，通过 XSwitch 可以很方便的将我们的接口调用劫持到我们本地启动的后端环境上面。
 
@@ -34,7 +36,7 @@ XSwitch 是一款简单的 Chrome 插件，可以把线上或者日常环境的 
 
 首先去 Chrome 应用商店安装该插件，在安装完成后你可以在扩展栏中开到该扩展的图标，点击图标可以获取到一个选项卡：
 
-![image-20240118163911237](XSwitch-请求转发插件.assets/image-20240118163911237.png)
+![image-20240118163911237](https://img.xiaojunnan.cn/image-20240118163911237.png)
 
 
 

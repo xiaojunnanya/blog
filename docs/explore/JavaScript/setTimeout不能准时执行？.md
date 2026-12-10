@@ -31,7 +31,7 @@ for (let i = 0; i < 90000000; i++) { }
 
 但是结果远远出乎我的意料，当我把这段代码放到浏览器控制台上面执行的时候，结果是下面这样子的：
 
-![image-20230824224148784](setTimeout不能准时执行？.assets/image-20230824224148784.png)
+![image-20230824224148784](https://img.xiaojunnan.cn/image-20230824224148784.png)
 
 `console.log()` 打印的结果是 `52`，这跟我给 `setTimeout` 定下的 `20ms` 后执行的时间相差得也太多了吧，难怪都说定时器 `setTimeout` 不能够准时执行。
 
@@ -53,7 +53,7 @@ setTimeout(function() {
 }, 1000)
 ```
 
-![image-20230824224402931](setTimeout不能准时执行？.assets/image-20230824224402931.png)
+![image-20230824224402931](https://img.xiaojunnan.cn/image-20230824224402931.png)
 
 
 
@@ -108,7 +108,7 @@ for (var i = 0; i < 5; i++) {
 }
 ```
 
-![image-20230824224713670](setTimeout不能准时执行？.assets/image-20230824224713670.png)
+![image-20230824224713670](https://img.xiaojunnan.cn/image-20230824224713670.png)
 
 
 
@@ -130,7 +130,7 @@ user.showName()
 setTimeout(user.showName, 1000);
 ```
 
-![image-20230824224848574](setTimeout不能准时执行？.assets/image-20230824224848574.png)
+![image-20230824224848574](https://img.xiaojunnan.cn/image-20230824224848574.png)
 
 这里在setTimeout中输出的是 `我是全局的变量`，因为这段代码在编译的时候，执行上下文中的 `this` 会被设置为全局 `window`，如果是严格模式或node中，会被设置为 `undefined`。
 
@@ -164,7 +164,7 @@ var user = {
 user.showName()
 ```
 
-![image-20230824225115362](setTimeout不能准时执行？.assets/image-20230824225115362.png)
+![image-20230824225115362](https://img.xiaojunnan.cn/image-20230824225115362.png)
 
 这种情况下，`setTimeout` 就相当于一个嵌套函数了，**嵌套函数中的 `this` 是不会继承外层函数的 `this` 值**，那这个问题的解决方案也有很多，比如：使用箭头函数、设置一个变量缓存 `this`、利用第三个参数传参、利用闭包、利用 `call`/`apply`/`bind` 等方法改变 `this` 指向等等
 
@@ -214,7 +214,7 @@ let endTime = +new Date()
 console.log(endTime - startTime)
 ```
 
-![image-20230824230110577](setTimeout不能准时执行？.assets/image-20230824230110577.png)
+![image-20230824230110577](https://img.xiaojunnan.cn/image-20230824230110577.png)
 
 可以看到，这一句 `90000000` 的 `for` 循环花了大概五十多毫秒（不同电脑性能不一样）
 
@@ -236,7 +236,7 @@ setTimeout(() => {
 
 那中间加上这样一段 `for` 循环的代码之后呢？
 
-![image-20230824231101238](setTimeout不能准时执行？.assets/image-20230824231101238.png)
+![image-20230824231101238](https://img.xiaojunnan.cn/image-20230824231101238.png)
 
 它的打印顺序是 `1`、`2`
 
@@ -272,7 +272,7 @@ setTimeout(() => {
 
 上述代码的区别仅仅是在第二个setTimeout中执行的时间是0/1。但是他们的执行顺序确是不同的
 
-![image-20230824231348714](setTimeout不能准时执行？.assets/image-20230824231348714.png)
+![image-20230824231348714](https://img.xiaojunnan.cn/image-20230824231348714.png)
 
 具体什么原因还在思考中。
 
@@ -327,7 +327,7 @@ setTime();
 
 如下图，可以看到，我执行代码后立即切换标签页，在 `30s` 的时候把，它之后的几秒内都只是 **`1s` 执行一次定时器**
 
-![image-20230824231849628](setTimeout不能准时执行？.assets/image-20230824231849628.png)
+![image-20230824231849628](https://img.xiaojunnan.cn/image-20230824231849628.png)
 
 所以使用定时器 `setTimeout` 还得注意这个细节，不试一下还真不知道呢。
 
@@ -345,7 +345,7 @@ setTimeout(function () {
 }, 2147483648);
 ```
 
-![image-20230824232051803](setTimeout不能准时执行？.assets/image-20230824232051803.png)
+![image-20230824232051803](https://img.xiaojunnan.cn/image-20230824232051803.png)
 
 
 

@@ -711,7 +711,7 @@ serve.listen(8000, ()=>{
 
 常见状态码：
 
-![image-20230621173754545](Node.js学习笔记.assets/image-20230621173754545.png)
+![image-20230621173754545](https://img.xiaojunnan.cn/image-20230621173754545.png)
 
 ```js
 const http = require('http')
@@ -1692,7 +1692,7 @@ app.listen(8000,()=>{
 
 将koa执行中间件的整个过程，包括返回结果的整个过程形象化了【回想koa执行代码：1 3 5 6 4 2】
 
-![image-20230622185411126](Node.js学习笔记.assets/image-20230622185411126.png)
+![image-20230622185411126](https://img.xiaojunnan.cn/image-20230622185411126.png)
 
 
 

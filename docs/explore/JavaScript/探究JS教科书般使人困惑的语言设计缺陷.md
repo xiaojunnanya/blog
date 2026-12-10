@@ -14,19 +14,19 @@ keywords: [Javascript]
 
  null 强制类型转换为数字是 0，`null <= 0` 也合理。但控制台输入了 `null == 0`却是false
 
-![image-20240606135630362](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606135630362.png)
+![image-20240606135630362](https://img.xiaojunnan.cn/image-20240606135630362.png)
 
 那这个 `null <= 0` 到底是怎么计算的呢？
 
 [查询 ES5 规范 11.8.3 <= 算法](https://262.ecma-international.org/5.1/#sec-11.8.3)，简单说就是 `x <= y` 等价于 `!(y < x)`
 
-![image-20240606140037982](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606140037982.png)
+![image-20240606140037982](https://img.xiaojunnan.cn/image-20240606140037982.png)
 
 即 `null <= 0` 等价于 `!(0 < null)`，查下[ES5 规范 11.8.1 < 算法](https://262.ecma-international.org/5.1/#sec-11.8.1)和[ES5 规范 11.8.5 抽象关系比较算法](https://262.ecma-international.org/5.1/#sec-11.8.5)
 
-![image-20240606140412192](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606140412192.png)
+![image-20240606140412192](https://img.xiaojunnan.cn/image-20240606140412192.png)
 
-![image-20240606140430931](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606140430931.png)
+![image-20240606140430931](https://img.xiaojunnan.cn/image-20240606140430931.png)
 
 看起来内容多且枯燥，简单说就是先 `GetValue` 进行表达式运算，再 `ToPrimitive` 转换为原始值，接着再比较，只有两种可能，要么是数字比较，要么字符串比较，数字就是比大小，字符串就是挨个比较 `Unicode` 码。
 
@@ -46,13 +46,13 @@ keywords: [Javascript]
 
 ## `'42' == true` 和 `'42' == false` 均为 `false`，串符串 `'42'` 既不等于 `true`，也不等于 `false`。（一个值既非真值也非假值 ？？？）
 
-![image-20240606141446076](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606141446076.png)
+![image-20240606141446076](https://img.xiaojunnan.cn/image-20240606141446076.png)
 
 我们普遍认为 `'42' == true` 是字符串 `'42'` 先强制转换为布尔值再比较，`'42' == true` 等价于 `ToBoolean('42') == true`，即 `true == true` 返回 `true`，但实际结果是 `false`
 
 实际上根据[ES5 11.8.5 抽象相等比较算法](https://262.ecma-international.org/5.1/#sec-11.8.5)定义，
 
-![image-20240606145335105](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606145335105.png)
+![image-20240606145335105](https://img.xiaojunnan.cn/image-20240606145335105.png)
 
 
 
@@ -162,7 +162,7 @@ console.log(obj2 + ""); // "true"    — hint 参数值是 "default"
 
 那数组的 `Symbol.toPrimitive` 又是什么呢？试一下就知道。
 
-![image-20240606153441679](探究JS教科书般使人困惑的语言设计缺陷.assets/image-20240606153441679.png)
+![image-20240606153441679](https://img.xiaojunnan.cn/image-20240606153441679.png)
 
 只是试显然不够，查了下[`Symbol.toPrimitive`文档](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Symbol/toPrimitive#%E6%8F%8F%E8%BF%B0)。简单讲，数组对象强制类型转换为逗号拼接数组项字符串。
 

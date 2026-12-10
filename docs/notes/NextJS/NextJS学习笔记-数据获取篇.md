@@ -653,25 +653,25 @@ export async function createToDo(formData) {
 
 首先是原理，Server Actions 是怎么实现的呢？让我们看下表单对应的 HTML 元素：
 
-![截屏2024-03-12 22.51.30.png](NextJS学习笔记-数据获取篇.assets/&b=2c2c2c.png)
+![截屏2024-03-12 22.51.30.png](https://img.xiaojunnan.cn/%26b%3D2c2c2c.png)
 
 Next.js 会自动插入一个 `<input type="hidden">`，其值为 `$ACTION_ID_xxxxxxxx`，用于让服务端区分 Action（因为一个页面可能使用多个 Server Actions）。
 
 当点击 Submit 的时候，触发表单提交，会发送一个 POST 请求到当前页面地址：
 
-![截屏2024-03-12 22.54.44.png](NextJS学习笔记-数据获取篇.assets/&b=2b2b2b.png)
+![截屏2024-03-12 22.54.44.png](https://img.xiaojunnan.cn/%26b%3D2b2b2b.png)
 
 请求会携带表单中的值，以及 \$ACTION\_ID：
 
-![截屏2024-03-12 22.55.57.png](NextJS学习笔记-数据获取篇.assets/&b=2b2b2b-17543785023201.png)
+![截屏2024-03-12 22.55.57.png](https://img.xiaojunnan.cn/%26b%3D2b2b2b-17543785023201.png)
 
 接口返回 RSC Payload，用于渲染更新后的数据：
 
-![截屏2024-03-12 23.05.05.png](NextJS学习笔记-数据获取篇.assets/&b=2c2c2c-17543785023202.png)
+![截屏2024-03-12 23.05.05.png](https://img.xiaojunnan.cn/%26b%3D2c2c2c-17543785023202.png)
 
 其中，中文在 Chrome 显示乱码了（火狐可以正常查看）。RSC Payload 中包含最新的数据（返回最新的数据是因为我们调用了 revalidatePath）：
 
-![截屏2024-03-12 23.06.33.png](NextJS学习笔记-数据获取篇.assets/&b=1f1f1f.png)
+![截屏2024-03-12 23.06.33.png](https://img.xiaojunnan.cn/%26b%3D1f1f1f.png)
 
 简而言之：
 
@@ -716,7 +716,7 @@ Next.js 会自动插入一个 `<input type="hidden">`，其值为 `$ACTION_ID_xx
 我们为刚才的 ToDoList 增加一个 “添加运动” 的按钮。当点击的时候，将运动添加到 TODO 中：
 
 
-![image.png](NextJS学习笔记-数据获取篇.assets/80e49e5847d84e7c99af97a722592f77tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/80e49e5847d84e7c99af97a722592f77tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 修改 `app/form2/page.js`，代码如下：
 
@@ -776,12 +776,12 @@ export async function createToDoDirectly(value) {
 其实还是发送了一个 POST 请求到当前地址：
 
 
-![截屏2024-03-13 10.50.23.png](NextJS学习笔记-数据获取篇.assets/99ed678d82c34f4c8e8b981110e3ea50tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![截屏2024-03-13 10.50.23.png](https://img.xiaojunnan.cn/99ed678d82c34f4c8e8b981110e3ea50tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 返回的依然是 RSC Payload：
 
 
-![image.png](NextJS学习笔记-数据获取篇.assets/d78ded7ca837448d96ac6e5cbbcd3939tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/d78ded7ca837448d96ac6e5cbbcd3939tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 

@@ -269,7 +269,7 @@ var fn = obj.foo()
 fn.apply("aaa")//this指向window
 ```
 
-![image-20230225200253101](Javascript高级.assets/image-20230225200253101.png)
+![image-20230225200253101](https://img.xiaojunnan.cn/image-20230225200253101.png)
 
 ```js
 //箭头函数this查找规则,有点类似于变量的查找
@@ -528,7 +528,7 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
 
 一个网页URL从输入到浏览器中，到显示经历了怎样的解析过程？
 
-![image-20230226090016608](Javascript高级.assets/image-20230226090016608.png)
+![image-20230226090016608](https://img.xiaojunnan.cn/image-20230226090016608.png)
 
 要想深入理解下载的过程,我们还要先理解，一个index.html被下载下来后是如何被解析和显示在浏览器上的
 
@@ -550,11 +550,11 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
 
 我们之前学习过下面的这幅图：
 
-![image-20230226090641438](Javascript高级.assets/image-20230226090641438.png)
+![image-20230226090641438](https://img.xiaojunnan.cn/image-20230226090641438.png)
 
 更详细的过程：
 
-![image-20230226090907523](Javascript高级.assets/image-20230226090907523.png)
+![image-20230226090907523](https://img.xiaojunnan.cn/image-20230226090907523.png)
 
 
 
@@ -562,7 +562,7 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
 
 因为默认情况下服务器会给浏览器返回index.html文件，所以解析HTML是所有步骤的开始：解析HTML，会构建DOM Tree
 
-![image-20230226091109836](Javascript高级.assets/image-20230226091109836.png)
+![image-20230226091109836](https://img.xiaojunnan.cn/image-20230226091109836.png)
 
 
 
@@ -571,7 +571,7 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
 - 在解析的过程中，如果遇到CSS的link元素，那么会由浏览器负责下载对应的CSS文件【注意:下载CSS文件是不会影响DOM的解析的】
 - 浏览器下载完CSS文件后，就会对CSS文件进行解析，解析出对应的规则树【我们可以称之为CSSOM (CSS Object Model，CSS对象模型)】
 
-![image-20230226091351257](Javascript高级.assets/image-20230226091351257.png)
+![image-20230226091351257](https://img.xiaojunnan.cn/image-20230226091351257.png)
 
 
 
@@ -579,7 +579,7 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
 
 当有了DOM Tree 和 CSSOM Tree  后，就可以两个结合来构建 Render Tree
 
-![image-20230226091652805](Javascript高级.assets/image-20230226091652805.png)
+![image-20230226091652805](https://img.xiaojunnan.cn/image-20230226091652805.png)
 
 - 注意一：link元素不会阻塞DOM Tree的构建过程，但是会阻塞Render Tree的构建过程【因为Render Tree在构建时，需要对应的CSSOM Tree】
 - 注意二：Render Tree和DOMTree并不是一一对应的关系【比如对于display为none的元素，压根不会出现在render tree中】
@@ -595,7 +595,7 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
   - 在绘制阶段，浏览器将布局阶段计算的每个frame转为屏幕上实际的像素点
   - 包括将元素的可见部分进行绘制，比如文本、颜色、边框、阴影、替换元素（比如img)
 
-![image-20230226093139218](Javascript高级.assets/image-20230226093139218.png)
+![image-20230226093139218](https://img.xiaojunnan.cn/image-20230226093139218.png)
 
 #### 特殊解析：composite合成
 
@@ -733,7 +733,7 @@ person1.obj.foo2().call(person2)// 上层作用域：obj(隐式绑定)
 
 ### V8引擎的执行原理
 
-![image-20230226105308544](Javascript高级.assets/image-20230226105308544.png)
+![image-20230226105308544](https://img.xiaojunnan.cn/image-20230226105308544.png)
 
 - Parse模块会将JavaScript代码转换成AST(抽象语法树)，这是因为解释器并不直接认识JavaScript代码
   - 如果函数没有被调用，那么是不会被转换成AST的
@@ -823,7 +823,7 @@ console.log(result);
 
 - 变量提升机制，变量赋值为undefined
 
-![image-20230226154249706](Javascript高级.assets/image-20230226154249706.png)
+![image-20230226154249706](https://img.xiaojunnan.cn/image-20230226154249706.png)
 
 
 
@@ -843,7 +843,7 @@ console.log(result);
   - 作用域链是一个对象列表，用于变量标识符的求值
   - 当进入一个执行上下文时，这个作用域链被创建，并且根据代码类型，添加一系列的对象
 
-![image-20230226162132302](Javascript高级.assets/image-20230226162132302.png)
+![image-20230226162132302](https://img.xiaojunnan.cn/image-20230226162132302.png)
 
 
 
@@ -869,7 +869,9 @@ var obj = {
 obj.bar()
 ```
 
-解析：![image-20230226162937458](Javascript高级.assets/image-20230226162937458.png)
+解析：
+
+![image-20230226162937458](https://img.xiaojunnan.cn/image-20230226162937458.png)
 
 ....
 
@@ -1504,7 +1506,7 @@ var p2 = new Person("kobe",30)
 
 
 
-![image-20230227111811054](Javascript高级.assets/image-20230227111811054.png)
+![image-20230227111811054](https://img.xiaojunnan.cn/image-20230227111811054.png)
 
 
 
@@ -1522,7 +1524,7 @@ p1.isAdmin = true
 p1.address = "广东"
 ```
 
-![image-20230227112427599](Javascript高级.assets/image-20230227112427599.png)
+![image-20230227112427599](https://img.xiaojunnan.cn/image-20230227112427599.png)
 
 
 
@@ -1596,7 +1598,7 @@ console.log(obj.message);//undefined
 
 
 
-![image-20230227114708040](Javascript高级.assets/image-20230227114708040.png)
+![image-20230227114708040](https://img.xiaojunnan.cn/image-20230227114708040.png)
 
 
 
@@ -1830,7 +1832,7 @@ console.log(obj.isPrototypeOf(info));//true
 - 原型对象默认创建的时候，隐式原型都是指向Object的显式原型（Object指向 null）【所以可以推导出另外一个结论：Object是Person/Function的父类】
 - Object是Function的父类，Function是Object对应的构造函数
 
-![image-20230227191916648](Javascript高级.assets/image-20230227191916648.png)
+![image-20230227191916648](https://img.xiaojunnan.cn/image-20230227191916648.png)
 
 
 
@@ -2327,7 +2329,7 @@ console.log(window,window.name,window.age);//报错
 
 - 在我们前面的学习中，JavaScript只会形成两个作用域：全局作用域和函数作用域
 
-  - ![image-20230228144510927](Javascript高级.assets/image-20230228144510927.png)
+  - ![image-20230228144510927](https://img.xiaojunnan.cn/image-20230228144510927.png)
 
 - ES5中放到一个代码中定义的变量，外面是可以访问的：
 
@@ -2374,7 +2376,7 @@ let address = "中国"
 
 对应内存图
 
-![image-20230228144510927](Javascript高级.assets/image-20230228144510928.png)
+![image-20230228144510927](https://img.xiaojunnan.cn/image-20230228144510928.png)
 
 应用场景
 
@@ -2498,7 +2500,7 @@ foo(undefined,null)//我是默认参数1 null【会对undefined进行处理】
     console.log(obj.obj2.name, obj3.obj2.name);//nowhy nowhy
     ```
 
-  - ![image-20230228164503851](Javascript高级.assets/image-20230228164503851.png)
+  - ![image-20230228164503851](https://img.xiaojunnan.cn/image-20230228164503851.png)
 
   -  
 

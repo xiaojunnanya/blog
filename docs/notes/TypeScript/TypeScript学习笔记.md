@@ -1712,19 +1712,19 @@ const b = getObj(info, 'address')// 报错
 
 #### 条件类型
 
-![image-20230708005814734](TypeScript学习笔记.assets/image-20230708005814734.png)
+![image-20230708005814734](https://img.xiaojunnan.cn/image-20230708005814734.png)
 
 
 
 #### 在条件类型中进行推断(infer)
 
-![image-20230708005918880](TypeScript学习笔记.assets/image-20230708005918880.png)
+![image-20230708005918880](https://img.xiaojunnan.cn/image-20230708005918880.png)
 
 
 
 #### 分发条件类型
 
-![image-20230708010024286](TypeScript学习笔记.assets/image-20230708010024286.png)
+![image-20230708010024286](https://img.xiaojunnan.cn/image-20230708010024286.png)
 
 
 

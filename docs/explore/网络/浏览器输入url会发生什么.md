@@ -78,13 +78,15 @@ keywords: [网络]
 
 DNS（Domain Names System），域名系统，是互联网一项服务，是进行域名和与之相对应的 IP 地址进行转换的服务器
 
-![image-20230802224355153](浏览器输入url会发生什么.assets/image-20230802224355153.png)
+![image-20230802224355153](https://img.xiaojunnan.cn/image-20230802224355153.png)
 
 ### 第一步：缓存判断
 
 判断是正确的URL格式之后，DNS会在我们的缓存中查询是否有当前域名的IP地址
 
-基本步骤：![image-20230802225826796](浏览器输入url会发生什么.assets/image-20230802225826796.png)
+基本步骤：
+
+![image-20230802225826796](https://img.xiaojunnan.cn/image-20230802225826796.png)
 
 - 浏览器缓存：浏览器检查是否在缓存中
 - 操作系统缓存：操作系统DNS缓存，去本地的hosts文件查找
@@ -103,7 +105,7 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 找到IP地址后，将它记录在缓存中，供下次使用。
 
-![image-20230802231833050](浏览器输入url会发生什么.assets/image-20230802231833050.png)
+![image-20230802231833050](https://img.xiaojunnan.cn/image-20230802231833050.png)
 
 
 
@@ -133,7 +135,7 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 ### 详细分析
 
-![image-20230803012906562](浏览器输入url会发生什么.assets/image-20230803012906562.png)
+![image-20230803012906562](https://img.xiaojunnan.cn/image-20230803012906562.png)
 
 - 第一次握手：客户端发送一个带 `SYN=1，Seq=x` 的数据包到服务器端口
   - `第一次握手，由浏览器发起，告诉服务器我要发送请求了`
@@ -235,11 +237,11 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 连接建立成功之后，浏览器向服务器发送**HTTP请求报文**，来获取自己想要的数据
 
-![image-20230803111617432](浏览器输入url会发生什么.assets/image-20230803111617432.png)
+![image-20230803111617432](https://img.xiaojunnan.cn/image-20230803111617432.png)
 
 **请求报文由请求行、请求头、空行、请求体四部分组成**
 
-![image-20230803003114326](浏览器输入url会发生什么.assets/image-20230803003114326.png)
+![image-20230803003114326](https://img.xiaojunnan.cn/image-20230803003114326.png)
 
 - **请求行**：有请求方法、请求的url、http协议及其版本
 - **请求头**：把浏览器的一些基础信息告诉服务器。比如包含了浏览器所使用的操作系统、浏览器内核等信息，以及当前请求的域名信息、浏览器端的 Cookie 信息等
@@ -254,11 +256,11 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 服务器对http请求报文进行解析，并给客户端发送**HTTP响应报文**对其进行响应
 
-![image-20230803111617432](浏览器输入url会发生什么.assets/image-20230803111617432.png)
+![image-20230803111617432](https://img.xiaojunnan.cn/image-20230803111617432.png)
 
 **HTTP响应报文也是由状态行、响应头、空行、响应体四部分组成**
 
-![image-20230803112117623](浏览器输入url会发生什么.assets/image-20230803112117623.png)
+![image-20230803112117623](https://img.xiaojunnan.cn/image-20230803112117623.png)
 
 - 响应行/状态行：由 HTTP 版本协议字段、状态码和状态码的描述文本 3 个部分组成
 - 响应头：用于指示客户端如何处理响应体，告诉浏览器响应的类型、字符编码和字节大小等信息
@@ -279,11 +281,11 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 **简图：**从这张图上我们可以得出一个重要的结论：**下载CSS文件并不会阻塞HTML的解析**
 
-![image-20230801232300808](浏览器输入url会发生什么.assets/image-20230801232300808.png)
+![image-20230801232300808](https://img.xiaojunnan.cn/image-20230801232300808.png)
 
 **详图**：
 
-![image-20230801232824333](浏览器输入url会发生什么.assets/image-20230801232824333.png)
+![image-20230801232824333](https://img.xiaojunnan.cn/image-20230801232824333.png)
 
 
 
@@ -297,7 +299,7 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 具体的相关细节看下面的script与页面解析
 
-![image-20230801233109570](浏览器输入url会发生什么.assets/image-20230801233109570.png)
+![image-20230801233109570](https://img.xiaojunnan.cn/image-20230801233109570.png)
 
 
 
@@ -310,13 +312,13 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
   - 我们可以称之为 **CSSOM** (CSS Object Model，**CSS对象模型**）
 
 
-![image-20230226091351257](浏览器输入url会发生什么.assets/image-20230226091351257.png)
+![image-20230226091351257](https://img.xiaojunnan.cn/image-20230226091351257.png)
 
 ### 解析三：构建Render Tree
 
 当有了 **DOM Tree 和 CSSOM Tree** 后，就可以两个结合来 **构建 Render Tree**
 
-![image-20230226091652805](浏览器输入url会发生什么.assets/image-20230226091652805.png)
+![image-20230226091652805](https://img.xiaojunnan.cn/image-20230226091652805.png)
 
 - 注意一：**link元素不会阻塞DOM Tree的构建过程，但是会阻塞Render Tree的构建过程**
   - 因为Render Tree在构建时，需要对应的CSSOM Tree。当我们DOMTree解析完成的时候，如果CSSOM Tree没解析完成就会阻塞。当然一般情况下浏览器会进行优化处理，不会傻傻的等待
@@ -336,7 +338,7 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
   - 在绘制阶段，浏览器将布局阶段计算的 每个frame转为屏幕上实际的像素点
   - 包括 将元素的可见部分进行绘制，比如文本、颜色、边框、阴影、替换元素（比如img）
 
-![image-20230226093139218](浏览器输入url会发生什么.assets/image-20230226093139218.png)
+![image-20230226093139218](https://img.xiaojunnan.cn/image-20230226093139218.png)
 
 ### 特殊解析：composite合成
 
@@ -494,7 +496,7 @@ DNS（Domain Names System），域名系统，是互联网一项服务，是进�
 
 **这里我们假设是由客户端先主动发起关闭请求**
 
-![image-20230803014026984](浏览器输入url会发生什么.assets/image-20230803014026984.png)
+![image-20230803014026984](https://img.xiaojunnan.cn/image-20230803014026984.png)
 
 - 第一次挥手：TCP客户进程会发送TCP连接释放报文段，并进入终止等待1(FIN-WAIT-1)状态。
   - FIN：终止位，表示断开TCP连接

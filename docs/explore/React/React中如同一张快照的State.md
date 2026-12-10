@@ -76,11 +76,11 @@ function sendMessage(message) {
 
 
 
-![image-20231011135707180](React中如同一张快照的State.assets/image-20231011135707180.png)
+![image-20231011135707180](https://img.xiaojunnan.cn/image-20231011135707180.png)
 
 作为一个组件的记忆，state 不同于在你的函数返回之后就会消失的普通变量。state 实际上“活”在 React 本身中——就像被摆在一个架子上！——位于你的函数之外。当 React 调用你的组件时，它会为**特定的那一次渲染提供一张 state 快照**。你的组件会在其 JSX 中返回一张包含一整套新的 props 和事件处理函数的 UI 快照 ，其中**所有的值**都是 **根据那一次渲染中 state 的值** 被计算出来的！
 
-![image-20231011135836897](React中如同一张快照的State.assets/image-20231011135836897.png)
+![image-20231011135836897](https://img.xiaojunnan.cn/image-20231011135836897.png)
 
 到这里概念可能比较抽象，没事，这里有个向你展示其运行原理的小例子。在这个例子中，你可能会以为点击“+3”按钮会调用 `setNumber(number + 1)` 三次从而使计数器递增三次。
 

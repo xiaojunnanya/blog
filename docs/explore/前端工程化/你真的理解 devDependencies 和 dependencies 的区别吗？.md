@@ -90,19 +90,19 @@ keywords: [前端工程化, Webpack]
 
 将 `vue3` 、 `element-plus` 都放在组件库package.json的 `devDependencies` 中，然后将组件库发包。最后，在业务项目中安装该组件库，看依赖情况。
 
-![image-20240710102321138](你真的理解 devDependencies 和 dependencies 的区别吗？.assets/image-20240710102321138.png)
+![image-20240710102321138](https://img.xiaojunnan.cn/image-20240710102321138.png)
 
 
 
 第一步：首先在业务项目中安装组件库 vc-element-plus。依赖如下图：
 
-![image-20240710102408729](你真的理解 devDependencies 和 dependencies 的区别吗？.assets/image-20240710102408729.png)
+![image-20240710102408729](https://img.xiaojunnan.cn/image-20240710102408729.png)
 
 第二步：删除所有的node_modules，重新安装依赖
 
 第三步：查看安装的 vc-element-plus 内部的依赖安装情况：
 
-![image-20240710102526189](你真的理解 devDependencies 和 dependencies 的区别吗？.assets/image-20240710102526189.png)
+![image-20240710102526189](https://img.xiaojunnan.cn/image-20240710102526189.png)
 
 可以清晰看出，放在 `dependencies` 字段中的三个依赖包：`@element-plus/icons-vue` 、 `@xxx/vc-shared` 、 `lodash` 都被安装到组件库的 node_modules 中，而组件库位于**当前的业务项目**的 node_modules 中。换句话说，业务项目中拥有了组件库 `dependencies` 中的依赖包。
 
@@ -116,17 +116,17 @@ keywords: [前端工程化, Webpack]
 
 将 `vue3` 放在组件库package.json的 `devDependencies` 中，`element-plus` 放在组件库package.json的 `dependencies` 中，然后将组件库发包。最后，在业务项目中安装该组件库，看依赖情况。
 
-![image-20240710102306813](你真的理解 devDependencies 和 dependencies 的区别吗？.assets/image-20240710102306813.png)
+![image-20240710102306813](https://img.xiaojunnan.cn/image-20240710102306813.png)
 
 第一步：首先在业务项目中安装组件库 vc-element-plus（版本号对比**实验一**已经不同）。依赖如下图：
 
-![image-20240710102640238](你真的理解 devDependencies 和 dependencies 的区别吗？.assets/image-20240710102640238.png)
+![image-20240710102640238](https://img.xiaojunnan.cn/image-20240710102640238.png)
 
 第二步：删除所有的node_modules，重新安装依赖
 
 第三步：查看安装的 vc-element-plus 内部的依赖安装情况：
 
-![image-20240710102700778](你真的理解 devDependencies 和 dependencies 的区别吗？.assets/image-20240710102700778.png)
+![image-20240710102700778](https://img.xiaojunnan.cn/image-20240710102700778.png)
 
 
 

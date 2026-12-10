@@ -31,7 +31,7 @@ JSON API 返回如下的数据：
 
 原型看起来像是这样：
 
-![image-20231012103313453](React设计哲学.assets/image-20231012103313453.png)
+![image-20231012103313453](https://img.xiaojunnan.cn/image-20231012103313453.png)
 
 仅需跟随下面的五步，即可使用 React 中实现 UI。
 
@@ -51,7 +51,7 @@ JSON API 返回如下的数据：
 
 以下展示了五个组件：
 
-![image-20231012103336083](React设计哲学.assets/image-20231012103336083.png)
+![image-20231012103336083](https://img.xiaojunnan.cn/image-20231012103336083.png)
 
 1. `FilterableProductTable`（灰色）包含完整的应用。
 2. `SearchBar`（蓝色）获取用户输入。
@@ -290,7 +290,7 @@ function FilterableProductTable({ products }) {
 
 但是当我们通过修改 `useState('')` 为 `useState('fruit')` 以编辑 `filterText` 的初始值的时候，编辑表单还不能正常工作，有一个控制台的报错，解释了原因：
 
-![image-20231012105344989](React设计哲学.assets/image-20231012105344989.png)
+![image-20231012105344989](https://img.xiaojunnan.cn/image-20231012105344989.png)
 
 `ProductTable` 和 `SearchBar` 读取 `filterText` 和 `inStockOnly` props 以渲染表格、输入，以及复选框。然而，你还没有添加任何代码来响应用户的动作，这将是你应做的最后一步。
 

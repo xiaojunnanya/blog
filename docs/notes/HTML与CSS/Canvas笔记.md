@@ -44,7 +44,7 @@ Canvas元素的学习需要具备一些基本的HTML和JavaScript知识。
 
 可以看一下上面代码在浏览器上的展示样式：
 
-![image-20240119144651414](Canvas笔记.assets/image-20240119144651414.png)
+![image-20240119144651414](https://img.xiaojunnan.cn/image-20240119144651414.png)
 
 
 
@@ -148,7 +148,7 @@ Canvas标签提供了一个方法叫：**getContext()** ，通过它我们可以
 
 为了展示的效果好一点，这里我调整了一下画布的大小：500 x 500，还给画布添加了一个阴影和圆角。得到的直线如图：
 
-![image-20240119144935586](Canvas笔记.assets/image-20240119144935586.png)
+![image-20240119144935586](https://img.xiaojunnan.cn/image-20240119144935586.png)
 
 
 
@@ -176,7 +176,7 @@ Canvas标签提供了一个方法叫：**getContext()** ，通过它我们可以
 </script>
 ```
 
-![image-20240119145110364](Canvas笔记.assets/image-20240119145110364.png)
+![image-20240119145110364](https://img.xiaojunnan.cn/image-20240119145110364.png)
 
 
 
@@ -212,7 +212,7 @@ strokeRect(x, y, width, height) 是用来绘制一个矩形的边框，x和y 是
 
 
 
-![image-20240119145300193](Canvas笔记.assets/image-20240119145300193.png)
+![image-20240119145300193](https://img.xiaojunnan.cn/image-20240119145300193.png)
 
 #### fillRect
 
@@ -232,7 +232,7 @@ fillRect(x, y, width, height) 绘制一个填充的矩形，x和y 是矩形的�
 </script>
 ```
 
-![image-20240119145415152](Canvas笔记.assets/image-20240119145415152.png)
+![image-20240119145415152](https://img.xiaojunnan.cn/image-20240119145415152.png)
 
 
 
@@ -258,7 +258,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 
 如下图，中间白色的矩形就是被指定清除的区域：
 
-![image-20240119145519739](Canvas笔记.assets/image-20240119145519739.png)
+![image-20240119145519739](https://img.xiaojunnan.cn/image-20240119145519739.png)
 
 
 
@@ -285,7 +285,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119145633402](Canvas笔记.assets/image-20240119145633402.png)
+![image-20240119145633402](https://img.xiaojunnan.cn/image-20240119145633402.png)
 
 这里需要注意的是：在画弧的时候，arc()函数中角的单位是弧度而不是角度。角度换算为弧度的表达式为：弧度=(Math.PI/180)*角度。
 
@@ -311,7 +311,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119145929844](Canvas笔记.assets/image-20240119145929844.png)
+![image-20240119145929844](https://img.xiaojunnan.cn/image-20240119145929844.png)
 
 
 
@@ -339,7 +339,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 
 但效果似乎不想我们想象的一样，如下图：
 
-![image-20240119150042166](Canvas笔记.assets/image-20240119150042166.png)
+![image-20240119150042166](https://img.xiaojunnan.cn/image-20240119150042166.png)
 
 如上图所示，先画的半圆弧和后画的圆弧被连在了一起，其实这是因为在咱们每次新建路径的时候都需要开启和闭合路径，这样不同路径之间才不会相互干扰。下面咱们就来介绍一下如何开启和闭合路径。
 
@@ -373,7 +373,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119150216163](Canvas笔记.assets/image-20240119150216163.png)
+![image-20240119150216163](https://img.xiaojunnan.cn/image-20240119150216163.png)
 
 
 
@@ -421,7 +421,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119150421842](Canvas笔记.assets/image-20240119150421842.png)
+![image-20240119150421842](https://img.xiaojunnan.cn/image-20240119150421842.png)
 
 
 
@@ -461,7 +461,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119150520003](Canvas笔记.assets/image-20240119150520003.png)
+![image-20240119150520003](https://img.xiaojunnan.cn/image-20240119150520003.png)
 
 
 
@@ -494,7 +494,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119150827842](Canvas笔记.assets/image-20240119150827842.png)
+![image-20240119150827842](https://img.xiaojunnan.cn/image-20240119150827842.png)
 
 
 
@@ -526,7 +526,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119150907707](Canvas笔记.assets/image-20240119150907707.png)
+![image-20240119150907707](https://img.xiaojunnan.cn/image-20240119150907707.png)
 
 
 
@@ -560,7 +560,7 @@ clearRect(x, y, width, height) 清除指定矩形区域，让清除部分完全�
 </script>
 ```
 
-![image-20240119150959043](Canvas笔记.assets/image-20240119150959043.png)
+![image-20240119150959043](https://img.xiaojunnan.cn/image-20240119150959043.png)
 
 这里也可以借助一个网页版的[三次贝塞尔曲线调试工具](https://link.juejin.cn/?target=http%3A%2F%2Fblogs.sitepointstatic.com%2Fexamples%2Ftech%2Fcanvas-curves%2Fbezier-curve.html)来看一下效果
 
@@ -608,7 +608,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152039057](Canvas笔记.assets/image-20240119152039057.png)
+![image-20240119152039057](https://img.xiaojunnan.cn/image-20240119152039057.png)
 
 
 
@@ -650,7 +650,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152108728](Canvas笔记.assets/image-20240119152108728.png)
+![image-20240119152108728](https://img.xiaojunnan.cn/image-20240119152108728.png)
 
 
 
@@ -701,7 +701,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152205384](Canvas笔记.assets/image-20240119152205384.png)
+![image-20240119152205384](https://img.xiaojunnan.cn/image-20240119152205384.png)
 
 
 
@@ -737,7 +737,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152419768](Canvas笔记.assets/image-20240119152419768.png)
+![image-20240119152419768](https://img.xiaojunnan.cn/image-20240119152419768.png)
 
 
 
@@ -775,7 +775,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152700817](Canvas笔记.assets/image-20240119152700817.png)
+![image-20240119152700817](https://img.xiaojunnan.cn/image-20240119152700817.png)
 
 首先这里画两条虚线是想对比一下传参为奇数数组和偶数数组的区别，在我们设置虚线的时候，如果传参为奇数，例如：ctx.setLineDash([5, 10, 20])，那么 setLineDash 会复制一份数组补全为偶数，相当于我们设置的是：ctx.setLineDash([5, 10, 20, 5, 10, 20])。所以这也就是为什么上图中我们设置的是 [5, 10, 20]，结果打印出来是 [5, 10, 20, 5, 10, 20]
 
@@ -816,7 +816,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152808776](Canvas笔记.assets/image-20240119152808776.png)
+![image-20240119152808776](https://img.xiaojunnan.cn/image-20240119152808776.png)
 
 这里可以明显看出虚线的总长度没有变化，只是起始点向左位移了3像素。
 
@@ -853,7 +853,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119152912009](Canvas笔记.assets/image-20240119152912009.png)
+![image-20240119152912009](https://img.xiaojunnan.cn/image-20240119152912009.png)
 
 
 
@@ -891,7 +891,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119153022939](Canvas笔记.assets/image-20240119153022939.png)
+![image-20240119153022939](https://img.xiaojunnan.cn/image-20240119153022939.png)
 
 #### 径向渐变
 
@@ -936,7 +936,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119153054794](Canvas笔记.assets/image-20240119153054794.png)
+![image-20240119153054794](https://img.xiaojunnan.cn/image-20240119153054794.png)
 
 ### 图案形状
 
@@ -968,17 +968,17 @@ if(canvas.getContext) {
 
 上面是一个用image对象绘制的例子，效果如下：
 
-![image-20240119153256085](Canvas笔记.assets/image-20240119153256085.png)
+![image-20240119153256085](https://img.xiaojunnan.cn/image-20240119153256085.png)
 
 从上面的代码我们可以看出，本来我们想填充的是一个500*500的长方形，但是因为咱们绘制的类型设置为不平铺（no-repeat）所以看到的效果不能让我们满意，那么咱们分别看看这四个类型分别是什么效果。
 
 设置为平铺（repeat），效果如下：
 
-![image-20240119153801051](Canvas笔记.assets/image-20240119153801051.png)
+![image-20240119153801051](https://img.xiaojunnan.cn/image-20240119153801051.png)
 
-![image-20240119153810884](Canvas笔记.assets/image-20240119153810884.png)
+![image-20240119153810884](https://img.xiaojunnan.cn/image-20240119153810884.png)
 
-![image-20240119153821306](Canvas笔记.assets/image-20240119153821306.png)
+![image-20240119153821306](https://img.xiaojunnan.cn/image-20240119153821306.png)
 
 最后看一下如何应用 canvas 对象来绘制图案。 举个例子看一下：
 
@@ -1035,7 +1035,7 @@ if(canvas.getContext) {
 </html>
 ```
 
-![image-20240119153936712](Canvas笔记.assets/image-20240119153936712.png)
+![image-20240119153936712](https://img.xiaojunnan.cn/image-20240119153936712.png)
 
 上面的例子可以看出，canvas2是用canvas1来绘制图案的
 
@@ -1063,7 +1063,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119154039584](Canvas笔记.assets/image-20240119154039584.png)
+![image-20240119154039584](https://img.xiaojunnan.cn/image-20240119154039584.png)
 
 
 
@@ -1144,7 +1144,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119154755038](Canvas笔记.assets/image-20240119154755038.png)
+![image-20240119154755038](https://img.xiaojunnan.cn/image-20240119154755038.png)
 
 如上图所示，咱们可以简单地把一个图片绘制到Canvas中。但上面的效果却不是我们预期中的效果，那么如果我们想把图片完整的绘制到canvas中，我们就需要别的参数。
 
@@ -1169,7 +1169,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119162416014](Canvas笔记.assets/image-20240119162416014.png)
+![image-20240119162416014](https://img.xiaojunnan.cn/image-20240119162416014.png)
 
 这里需要说明一点，在设置dWidth和dHeight两个参数时，不能只设置其中一个，要么都设置要么都不设置。
 
@@ -1197,7 +1197,7 @@ if(canvas.getContext) {
 
 上面代码其实就是：在原图片的（100，100）位置，裁剪一个300*300大小的内容，然后再缩放到500*500绘制到Canvas中（0, 0）的地方。
 
-![image-20240119162554288](Canvas笔记.assets/image-20240119162554288.png)
+![image-20240119162554288](https://img.xiaojunnan.cn/image-20240119162554288.png)
 
 
 
@@ -1227,7 +1227,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119162721908](Canvas笔记.assets/image-20240119162721908.png)
+![image-20240119162721908](https://img.xiaojunnan.cn/image-20240119162721908.png)
 
 如上图效果我们可以看出，当我们保存一个状态以后，在我们恢复以后可以继续使用这个状态。
 
@@ -1269,7 +1269,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119162822762](Canvas笔记.assets/image-20240119162822762.png)
+![image-20240119162822762](https://img.xiaojunnan.cn/image-20240119162822762.png)
 
 PS：这里需要注意三点：
 
@@ -1366,7 +1366,7 @@ if(canvas.getContext) {
 }
 ```
 
-![image-20240119163658309](Canvas笔记.assets/image-20240119163658309.png)
+![image-20240119163658309](https://img.xiaojunnan.cn/image-20240119163658309.png)
 
 总结一下绘制动画的基本步骤
 

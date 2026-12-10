@@ -813,8 +813,8 @@ class App extends React.Component{
   - 我们可以在这些回调函数中编写自己的逻辑代码，来完成自己的需求功能
 - 我们谈React生命周期时，主要谈的**类的生命周期**，因为函数式组件是没有生命周期函数的（后面我们可以通过hooks来模拟
   一些生命周期的回调)
-- ![image-20230315172653016](React学习笔记.assets/image-20230315172653016.png)
-- ![image-20230315172709564](React学习笔记.assets/image-20230315172709564.png)
+- ![image-20230315172653016](https://img.xiaojunnan.cn/image-20230315172653016.png)
+- ![image-20230315172709564](https://img.xiaojunnan.cn/image-20230315172709564.png)
 
 
 
@@ -862,8 +862,8 @@ constructor是属于生命周期中的！
 - getDerivedStateFromProps：state 的值在任何时候都依赖于props时使用;该方法返回一个对象来更新state
 - getSnapshotBeforeUpdate：在React更新DOM之前回调的一个函数，可以获取DOM更新前的一些信息（比如说滚动位置)。返回的参数会作为componentDidUpdate的第三个参数
 - **shouldComponentUpdate**：该生命周期函数很常用，但是我们等待讲性能优化时再来详细讲解
-- ![image-20230315172754096](React学习笔记.assets/image-20230315172754096.png)
-- ![image-20230315172739997](React学习笔记.assets/image-20230315172739997.png)
+- ![image-20230315172754096](https://img.xiaojunnan.cn/image-20230315172754096.png)
+- ![image-20230315172739997](https://img.xiaojunnan.cn/image-20230315172739997.png)
 
 
 
@@ -2493,7 +2493,7 @@ React中就要求我们无论是函数还是class声明一个组件，这个组�
   - 后面会讲到直接修改state带来的问题
 - 可以在派发action之前，监听store的变化
 
-![image-20230320193243015](React学习笔记.assets/image-20230320193243015.png)
+![image-20230320193243015](https://img.xiaojunnan.cn/image-20230320193243015.png)
 
 
 
@@ -4158,7 +4158,7 @@ import routes from './router/index'
 
 ### 练习一
 
-![image-20230315110348994](React学习笔记.assets/image-20230315110348994.png)
+![image-20230315110348994](https://img.xiaojunnan.cn/image-20230315110348994.png)
 
 **我的代码**
 
