@@ -290,15 +290,8 @@ html[data-theme='dark'] .theme-code-block {
   }
 }
 
-.bloghome__posts-list,
 .bloghome__posts-grid {
   animation: fading 0.8s;
-}
-
-/* 切换视图按钮 */
-.bloghome__swith-view {
-  text-align: center;
-  margin: 0 0 1em;
 }
 
 .blogtag__swith-view {
@@ -307,7 +300,6 @@ html[data-theme='dark'] .theme-code-block {
   justify-content: space-between;
 }
 
-.bloghome__swith-view svg,
 .blogtag__swith-view svg {
   cursor: pointer;
   transition: 0.6s;
