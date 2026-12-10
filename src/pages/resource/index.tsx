@@ -5,6 +5,7 @@ import { PageMetadata } from '@docusaurus/theme-common'
 import Layout from '@theme/Layout'
 import ResourceCard from './_components/ResourceCard'
 import BackToTopButton from '@theme/BackToTopButton'
+import Heading from '@theme/Heading'
 import { resourceData } from '@site/data/resource'
 import styles from './resource.module.css'
 
@@ -43,14 +44,9 @@ function CategoryList() {
       {resourceData.map(cate => (
         <div key={cate.name}>
           <div className={styles.cateHeader}>
-            <h2 id={cate.name} className="anchor">
+            <Heading as="h2" id={cate.name}>
               {cate.name}
-              <a
-                className="hash-link"
-                href={`#${cate.name}`}
-                title={cate.name}
-              ></a>
-            </h2>
+            </Heading>
           </div>
           <section>
             <ul className={styles.resourceList}>

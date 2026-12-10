@@ -7,11 +7,12 @@ import {
 import {
   BlogPostProvider,
   useBlogPost,
-} from '@docusaurus/theme-common/internal'
+} from '@docusaurus/plugin-content-blog/client'
 import BlogLayout from '@theme/BlogLayout'
 import BlogPostItem from '@theme/BlogPostItem'
 import BlogPostPaginator from '@theme/BlogPostPaginator'
 import BlogPostPageMetadata from '@theme/BlogPostPage/Metadata'
+import BlogPostPageStructuredData from '@theme/BlogPostPage/StructuredData'
 import BackToTopButton from '@theme/BackToTopButton'
 import TOC from '@theme/TOC'
 import type { Props } from '@theme/BlogPostPage'
@@ -69,6 +70,7 @@ export default function BlogPostPage(props: Props): JSX.Element {
         )}
       >
         <BlogPostPageMetadata />
+        <BlogPostPageStructuredData />
         <BlogPostPageContent sidebar={props.sidebar}>
           <BlogPostContent />
         </BlogPostPageContent>

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import _ from 'loadsh'
 import Layout from '@theme/Layout'
 import clsx from 'clsx'
 import Translate, { translate } from '@docusaurus/Translate'
@@ -91,7 +90,7 @@ function ShowcaseCards() {
                     styles.showcaseFavoriteHeader,
                   )}
                 >
-                  <h2>{_.upperFirst(key)}</h2>
+                  <h2>{key.charAt(0).toUpperCase() + key.slice(1)}</h2>
                 </div>
                 <ul className={styles.showcaseList}>
                   {value.map(project => (

@@ -1,6 +1,6 @@
 import React from 'react'
 import { PageMetadata } from '@docusaurus/theme-common'
-import { useBlogPost } from '@docusaurus/theme-common/internal'
+import { useBlogPost } from '@docusaurus/plugin-content-blog/client'
 
 export default function BlogPostPageMetadata(): JSX.Element {
   const { assets, metadata } = useBlogPost()
@@ -10,7 +10,7 @@ export default function BlogPostPageMetadata(): JSX.Element {
   const image = assets.image ?? frontMatter.image
   return (
     <PageMetadata
-      title={title}
+      title={frontMatter.title_meta ?? title}
       description={description}
       keywords={keywords}
       image={image}

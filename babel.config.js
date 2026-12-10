@@ -1,6 +1,6 @@
 module.exports = {
   presets: [
-    require.resolve('@docusaurus/core/lib/babel/preset'),
+    require.resolve('@docusaurus/babel/preset'),
     [
       "@babel/preset-react",
       { "runtime": "automatic", "importSource": "@emotion/react" }

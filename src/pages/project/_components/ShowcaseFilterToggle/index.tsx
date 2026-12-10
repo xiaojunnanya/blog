@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { useHistory, useLocation } from '@docusaurus/router'
 
-import { prepareUserState } from '../../index.tsx'
+import { prepareUserState } from '../../index'
 
 import styles from './styles.module.css'
 import clsx from 'clsx'

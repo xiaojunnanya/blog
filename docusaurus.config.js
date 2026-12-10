@@ -1,9 +1,24 @@
 const path = require('path')
+const { themes: prismThemes } = require('prism-react-renderer')
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   onBrokenLinks: 'ignore',
+  future: {
+    faster: {
+      rspackBundler: true,
+      rspackPersistentCache: true,
+      mdxCrossCompilerCache: true,
+      swcJsMinimizer: true,
+      swcHtmlMinimizer: true,
+      lightningCssMinimizer: true,
+      // Keep Babel for the project's Emotion preset and plugin.
+      swcJsLoader: false,
+    },
+  },
   markdown: {
+    // Keep Markdown articles as CommonMark; reserve JSX syntax for .mdx files.
+    format: 'detect',
     mermaid: true,
   },
   title: '鲸落',
@@ -180,8 +195,8 @@ const config = {
       copyright:  `Copyright © ${new Date().getFullYear()} 鲸落<p><a href="https://beian.miit.gov.cn" class="footer_lin">皖ICP备2023012012号</a></p>`,
     },
     prism: {
-      theme: require('prism-react-renderer/themes/vsLight'),
-      darkTheme: require('prism-react-renderer/themes/vsDark'),
+      theme: prismThemes.vsLight,
+      darkTheme: prismThemes.vsDark,
       additionalLanguages: ['java', 'php', 'rust', 'toml'],
       defaultLanguage: 'javascript',
       magicComments: [
@@ -278,7 +293,13 @@ const config = {
   plugins: [
     'docusaurus-plugin-matomo',
     'docusaurus-plugin-image-zoom',
-    'docusaurus-plugin-sass',
+    [
+      'docusaurus-plugin-sass',
+      {
+        // Avoid embedded BOMs breaking selectors when Rspack concatenates CSS.
+        sassOptions: { charset: false },
+      },
+    ],
     path.resolve(__dirname, './src/plugin/plugin-baidu-tongji'),
     path.resolve(__dirname, './src/plugin/plugin-baidu-push'),
     [

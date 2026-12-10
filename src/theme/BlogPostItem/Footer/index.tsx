@@ -1,12 +1,12 @@
 import React from 'react'
 import clsx from 'clsx'
-import { useBlogPost } from '@docusaurus/theme-common/internal'
+import { useBlogPost } from '@docusaurus/plugin-content-blog/client'
 import EditThisPage from '@theme/EditThisPage'
 import TagsListInline from '@theme/TagsListInline'
 import Tag from '@theme/Tag'
 import ReadMoreLink from '@theme/BlogPostItem/Footer/ReadMoreLink'
 import { Icon } from '@iconify/react'
-import { ReadingTime } from '../Header/Info/index'
+import { BlogPostDate, ReadingTime } from '../Header/Info/index'
 
 import styles from './styles.module.css'
 
@@ -18,7 +18,6 @@ export default function BlogPostItemFooter(): JSX.Element | null {
     editUrl,
     hasTruncateMarker,
     date,
-    formattedDate,
     readingTime,
     authors,
   } = metadata
@@ -51,25 +50,18 @@ export default function BlogPostItemFooter(): JSX.Element | null {
           {date && (
             <>
               <Icon icon="ri:calendar-fill" color="#c4d3e0" />
-              <time
-                dateTime={date}
+              <BlogPostDate
+                date={date}
                 className={styles.blogPostDate}
-                itemProp="datePublished"
-              >
-                {formattedDate}
-              </time>
+              />
             </>
           )}
           {tagsExists && (
             <>
               <Icon icon="ri:price-tag-3-fill" color="#c4d3e0" />
               <span className={styles.blogPostInfoTags}>
-                {tags.map(({ label, permalink: tagPermalink }) => (
-                  <Tag
-                    label={label}
-                    permalink={tagPermalink}
-                    key={tagPermalink}
-                  />
+                {tags.map(tag => (
+                  <Tag {...tag} key={tag.permalink} />
                 ))}
               </span>
             </>

@@ -2,7 +2,8 @@ import React from 'react'
 import clsx from 'clsx'
 import { translate } from '@docusaurus/Translate'
 import { usePluralForm } from '@docusaurus/theme-common'
-import { useBlogPost } from '@docusaurus/theme-common/internal'
+import { useDateTimeFormat } from '@docusaurus/theme-common/internal'
+import { useBlogPost } from '@docusaurus/plugin-content-blog/client'
 import type { Props } from '@theme/BlogPostItem/Header/Info'
 
 import styles from './styles.module.css'
@@ -32,16 +33,23 @@ export function ReadingTime({ readingTime }: { readingTime: number }) {
   return <>{readingTimePlural(readingTime)}</>
 }
 
-function Date({
+export function BlogPostDate({
   date,
-  formattedDate,
+  className,
 }: {
   date: string
-  formattedDate: string
+  className?: string
 }) {
+  const dateTimeFormat = useDateTimeFormat({
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+
   return (
-    <time dateTime={date} itemProp="datePublished">
-      {formattedDate}
+    <time dateTime={date} className={className} itemProp="datePublished">
+      {dateTimeFormat.format(new Date(date))}
     </time>
   )
 }
@@ -54,11 +62,11 @@ export default function BlogPostItemHeaderInfo({
   className,
 }: Props): JSX.Element {
   const { metadata } = useBlogPost()
-  const { date, formattedDate, readingTime } = metadata
+  const { date, readingTime } = metadata
 
   return (
     <div className={clsx(styles.container, 'margin-vert--md', className)}>
-      <Date date={date} formattedDate={formattedDate} />
+      <BlogPostDate date={date} />
       {typeof readingTime !== 'undefined' && (
         <>
           <Spacer />
