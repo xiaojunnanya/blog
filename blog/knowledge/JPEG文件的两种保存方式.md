@@ -38,7 +38,7 @@ keywords: [ 知识点, 图片 ]
 
 在PS中有“存储为web所用格式”，打开后选择“连续”就是渐进式JPEG。
 
-![img](JPEG文件的两种保存方式.assets/photoshop.png)
+![img](https://img.xiaojunnan.cn/photoshop.png)
 
 
 

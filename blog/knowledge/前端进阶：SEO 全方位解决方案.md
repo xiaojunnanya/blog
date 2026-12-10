@@ -120,7 +120,7 @@ Open Graph 协议标签通过 OG Tags （OG 标签）实现的，它属于 Meta 
 
 设置og协议前后的网站分享卡片对比：
 
-![image-20240702091744369](前端进阶：SEO 全方位解决方案.assets/image-20240702091744369.png)
+![image-20240702091744369](https://img.xiaojunnan.cn/image-20240702091744369.png)
 
 
 
@@ -352,7 +352,7 @@ Disallow:
 
 - 外链的内容与本站无关时，建议使用nofollow
 
-  ![image.png](前端进阶：SEO 全方位解决方案.assets/622d19f927724a13a0c28711a8ffe13etplv-k3u1fbpfcp-jj-mark3024000q75.webp)
+  ![image.png](https://img.xiaojunnan.cn/622d19f927724a13a0c28711a8ffe13etplv-k3u1fbpfcp-jj-mark3024000q75.webp)
 
 - 外链站点不稳定，性能较差时，建议使用nofollow
 
@@ -360,13 +360,13 @@ Disallow:
 
 - 内部链接密度过大，页面重要性不高时，可以使用nofoolw，例如很多网站常有的“关于我们”页面，比如掘金的：
 
-  ![image.png](前端进阶：SEO 全方位解决方案.assets/88c020e9f9d74d5ab6d3e71fc22a26bctplv-k3u1fbpfcp-jj-mark3024000q75.webp)
+  ![image.png](https://img.xiaojunnan.cn/88c020e9f9d74d5ab6d3e71fc22a26bctplv-k3u1fbpfcp-jj-mark3024000q75.webp)
 
 - 并不是内容无关的外链都要加nofollow。**适当的添加高质量的外链**，对于SEO是没有坏处的，还会产生正向影响，所以关键就在于外链的质量和数量上。例如掘金的友链：
 
-  ![image.png](前端进阶：SEO 全方位解决方案.assets/12bec0e2e322452d90def4d1e66faeaatplv-k3u1fbpfcp-jj-mark3024000q75.webp)
-
-
+  ![image.png](https://img.xiaojunnan.cn/12bec0e2e322452d90def4d1e66faeaatplv-k3u1fbpfcp-jj-mark3024000q75.webp)
+  
+  
 
 **`rel=external`使用说明 >>>**
 
@@ -406,7 +406,7 @@ external字面意思是“外部的”，a 标签加上这个属性代表这个�
 
 例如掘金的规范化网址：
 
-![image.png](前端进阶：SEO 全方位解决方案.assets/27346b16daba4994a4093fdf08c57773tplv-k3u1fbpfcp-jj-mark3024000q75.webp)
+![image.png](https://img.xiaojunnan.cn/27346b16daba4994a4093fdf08c57773tplv-k3u1fbpfcp-jj-mark3024000q75.webp)
 
 
 
