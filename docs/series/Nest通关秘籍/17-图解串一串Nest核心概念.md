@@ -16,11 +16,11 @@ keywords: [Nest]
 
 首先，provider 是可以注入的对象，它们都有 token，比如 @Injectable 装饰器声明的 class
 
-![](17-图解串一串Nest核心概念.assets/cb316b34958c4d489557c294311618eftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cb316b34958c4d489557c294311618eftplv-k3u1fbpfcp-watermark.png)
 
 token 可以是 class 也可以是 string：
 
-![](17-图解串一串Nest核心概念.assets/7bc462dddd914295ac4d75d4afb3b501tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7bc462dddd914295ac4d75d4afb3b501tplv-k3u1fbpfcp-watermark.png)
 
 provider 可以是 useClass 指定 class，也可以 useValue 指定值，或者 useFactory 动态创建。
 
@@ -28,7 +28,7 @@ provider 之间可以相互注入，还可以注入到 controller 里。
 
 provider、controller 放在一个个 Module 里：
 
-![](17-图解串一串Nest核心概念.assets/3063e55cbeda4f9f9658e5d67f63a4e2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3063e55cbeda4f9f9658e5d67f63a4e2tplv-k3u1fbpfcp-watermark.png)
 
 module 里 exports 的 provider 在模块被 imports 之后就可以用于别的模块的注入了。
 
@@ -36,13 +36,13 @@ module 里 exports 的 provider 在模块被 imports 之后就可以用于别的
 
 Provider 可以通过 useFactory 动态创建，Module 也是，可以通过 register、forRoot、forFeature 等方法来动态创建。
 
-![](17-图解串一串Nest核心概念.assets/17939d8d1e994752aa491fd7e0526bbftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/17939d8d1e994752aa491fd7e0526bbftplv-k3u1fbpfcp-watermark.png)
 
 ## 生命周期
 
 在 main.ts 里调用 NestFactory.create 方法，就会从 AppModule 开始递归解析 Module，实例化其中的 provider、controller，并依次调用它们的 onModuleInit 生命周期方法。
 
-![](17-图解串一串Nest核心概念.assets/8fa2b122667f4dcb8912ebf5b01c97batplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8fa2b122667f4dcb8912ebf5b01c97batplv-k3u1fbpfcp-watermark.png)
 
 之后会再递归调用每个 Module 的 provider、controller 的还有 Module 自身的 onApplicationBootstrap 生命周期方法。
 
@@ -58,7 +58,7 @@ Provider 可以通过 useFactory 动态创建，Module 也是，可以通过 reg
 
 在这个过程中，会经历很多层切面：
 
-![](17-图解串一串Nest核心概念.assets/24060e0f32204907887ede38c1aa018ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/24060e0f32204907887ede38c1aa018ctplv-k3u1fbpfcp-watermark.png)
 
 首先，请求会被 middleware 处理，这一层可以复用 express 的中间件生态，实现 session、static files 等功能。
 

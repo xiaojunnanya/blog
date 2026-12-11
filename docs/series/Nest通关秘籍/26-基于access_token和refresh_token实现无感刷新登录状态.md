@@ -14,11 +14,11 @@ keywords: [Nest]
 
 登录认证通过之后，把用户信息放到 jwt 里返回：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/43cb79b2d63046e6856417489832c81ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/43cb79b2d63046e6856417489832c81ftplv-k3u1fbpfcp-watermark.png)
 
 访问接口的时候带上 jwt，在 Guard 里取出来判断是否有效，有效的话才能继续访问：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/2b4ef812d409492d90ab8c9ac72ccefdtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2b4ef812d409492d90ab8c9ac72ccefdtplv-k3u1fbpfcp-watermark.png)
 
 但是这样有个问题：
 
@@ -38,15 +38,15 @@ access_token 就是用来认证用户身份的，之前我们返回的就是这�
 
 登录成功之后，返回两个 token：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/88f3b502a99545b7ac05e74ea2283089tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/88f3b502a99545b7ac05e74ea2283089tplv-k3u1fbpfcp-watermark.png)
 
 access_token 用来做登录鉴权：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/dae93c8a46d04169bc1c85fd387cd550tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/dae93c8a46d04169bc1c85fd387cd550tplv-k3u1fbpfcp-watermark.png)
 
 而 refresh_token 用来刷新，拿到新 token：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/de50c9a6f381499182f4ffb49a0cad0ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/de50c9a6f381499182f4ffb49a0cad0ctplv-k3u1fbpfcp-watermark.png)
 
 access_token 设置 30 分钟过期，而 refresh_token 设置 7 天过期。
 
@@ -111,9 +111,9 @@ export class AppModule {}
 CREATE DATABASE refresh_token_test DEFAULT CHARACTER SET utf8mb4;
 ```
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/cc5755fb1c9a4fa3b5750ad63784aa13tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cc5755fb1c9a4fa3b5750ad63784aa13tplv-k3u1fbpfcp-watermark.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/6a6e7ff89f304ed9a0264359167d19f1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6a6e7ff89f304ed9a0264359167d19f1tplv-k3u1fbpfcp-watermark.png)
 
 然后新建 User 的 entity：
 
@@ -139,7 +139,7 @@ export class User {
 
 在 entities 里添加 User：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/c56b1e4736f6423f9c589d18e6ea2446tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c56b1e4736f6423f9c589d18e6ea2446tplv-k3u1fbpfcp-watermark.png)
 
 然后把服务跑起来：
 
@@ -149,11 +149,11 @@ npm run start:dev
 
 会生成建表 sql：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/02a37f11e95242ac8619cf213f923ca3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/02a37f11e95242ac8619cf213f923ca3tplv-k3u1fbpfcp-watermark.png)
 
 在 mysql workbench 里可以看到 user 表：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/9bd36dfe0fef4e11b860a5c972bc0aa5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9bd36dfe0fef4e11b860a5c972bc0aa5tplv-k3u1fbpfcp-watermark.png)
 
 然后在 UserController 添加 login 的 post 接口：
 
@@ -176,9 +176,9 @@ export class LoginUserDto {
 
 测试下：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/7b29e977b52641b5883c945deb124cfbtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7b29e977b52641b5883c945deb124cfbtplv-k3u1fbpfcp-watermark.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/0afdbe417fba42efa44f66b9239d845ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0afdbe417fba42efa44f66b9239d845ctplv-k3u1fbpfcp-watermark.png)
 
 然后实现下登录逻辑。
 
@@ -269,7 +269,7 @@ access_token 里存放 userId、username，refresh_token 里只存放 userId 就
 
 访问下试试：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/af1f0c032086496796c03726f6269583tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/af1f0c032086496796c03726f6269583tplv-k3u1fbpfcp-watermark.png)
 
 接下来再实现 LoginGuard 来做登录鉴权：`nest g guard login --flat --no-spec`
 
@@ -339,23 +339,23 @@ INSERT INTO `refresh_token_test`.`user` (`id`, `username`, `password`)
   VALUES ('1', 'guang', '123456');
 ```
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/152d619a0f4a475299ab92b3a3af6184tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/152d619a0f4a475299ab92b3a3af6184tplv-k3u1fbpfcp-watermark.png)
 
 我们测试一下：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/34d1f3b5594e42d28c4111553f2e79b6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/34d1f3b5594e42d28c4111553f2e79b6tplv-k3u1fbpfcp-watermark.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/4b121aa10e5e4ba882b8f0c7f6d90424tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4b121aa10e5e4ba882b8f0c7f6d90424tplv-k3u1fbpfcp-watermark.png)
 
 鉴权逻辑生效了。
 
 然后我们登录下：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/3770ea8e3e474424ac8c458b405d6a36tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3770ea8e3e474424ac8c458b405d6a36tplv-k3u1fbpfcp-watermark.png)
 
 把 access_token 复制下来，加到 header 里再访问：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/3a5889d842654a5d811b4ce7054e76cctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3a5889d842654a5d811b4ce7054e76cctplv-k3u1fbpfcp-watermark.png)
 
 这样就能访问了。
 
@@ -414,11 +414,11 @@ async findUserById(userId: number) {
 
 带上有效的 refresh_token，能够拿到新的 access_token 和 refresh_token：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/7c724094705c4ed784e2e83271c70ef4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7c724094705c4ed784e2e83271c70ef4tplv-k3u1fbpfcp-watermark.png)
 
 refresh_token 失效或者错误时，会返回 401 的响应码，提示需要重新登录：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/72bffc1901d649eeb94a85103504c4e3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/72bffc1901d649eeb94a85103504c4e3tplv-k3u1fbpfcp-watermark.png)
 
 这样，我们就实现了双 token 的登录鉴权机制。
 
@@ -465,7 +465,7 @@ export default App;
 
 在服务端开启跨域支持：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/6bfe81dd830f42d4b8c81c8278e0212ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6bfe81dd830f42d4b8c81c8278e0212ctplv-k3u1fbpfcp-watermark.png)
 
 把开发服务跑起来：
 
@@ -473,21 +473,21 @@ export default App;
 npm run start
 ```
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/5e96bf4d718b49f5854522fd0d2f0294tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5e96bf4d718b49f5854522fd0d2f0294tplv-k3u1fbpfcp-watermark.png)
 
 可以看到 /aaa 访问成功，返回了数据，/bbb 返回了 401
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/2101b928c63e402ba50b7abfe105122ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2101b928c63e402ba50b7abfe105122ftplv-k3u1fbpfcp-watermark.png)
 
 这里请求两次是因为 index.tsx 里面有个 React.StrictMode，把它去掉就好了：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/ea0cf38f69ed45ae93839d0854bfd73ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ea0cf38f69ed45ae93839d0854bfd73ftplv-k3u1fbpfcp-watermark.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/9e7da697f3544200951a4ba83608027btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9e7da697f3544200951a4ba83608027btplv-k3u1fbpfcp-watermark.png)
 
 我们先登录一下，拿到 access_token，然后在请求的时候带上：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/71609c4adff2484081cfa301dbc952batplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/71609c4adff2484081cfa301dbc952batplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 import axios from 'axios';
@@ -537,15 +537,15 @@ export default App;
 
 刷新下，可以看到现在请求了 3 个接口，bbb 也正确拿到了数据：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/cdd8e596ac5e49a4a039f71b62553506tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cdd8e596ac5e49a4a039f71b62553506tplv-k3u1fbpfcp-watermark.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/311dd7a87c604aa48d4754cf6cad7853tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/311dd7a87c604aa48d4754cf6cad7853tplv-k3u1fbpfcp-watermark.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/a6d8c93ed61e420bafaeefda287d8f03tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a6d8c93ed61e420bafaeefda287d8f03tplv-k3u1fbpfcp-watermark.png)
 
 如果很多接口都要添加这个 header，可以把它放在 interceptors 里做：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/338068bb91c14b859f58a80394aac14atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/338068bb91c14b859f58a80394aac14atplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 axios.interceptors.request.use(function (config) {
@@ -560,7 +560,7 @@ axios.interceptors.request.use(function (config) {
 
 测试下：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/1cd270d2f6c74078a4cc9dddfa96dfedtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1cd270d2f6c74078a4cc9dddfa96dfedtplv-k3u1fbpfcp-watermark.png)
 
 效果是一样的。
 
@@ -611,7 +611,7 @@ axios.interceptors.response.use(
 
 判断下如果没有 access_token 才登录：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/a9641ed559ce47989158165b286f0af1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a9641ed559ce47989158165b286f0af1tplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 if(!localStorage.getItem('access_token')) {
@@ -621,11 +621,11 @@ if(!localStorage.getItem('access_token')) {
 
 然后手动改下 access_token 的值，让它失效：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/21d410307aa44e029a3d394ea2b3787btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/21d410307aa44e029a3d394ea2b3787btplv-k3u1fbpfcp-watermark.png)
 
 刷新下页面：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/cc5526d926334de794c7582fa6943626tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cc5526d926334de794c7582fa6943626tplv-k3u1fbpfcp-watermark.png)
 
 访问了 aaa、bbb 接口，bbb 接口 401 了，于是 refresh token，之后再次访问 bbb。
 
@@ -635,7 +635,7 @@ if(!localStorage.getItem('access_token')) {
 
 我们加个并发请求试一下：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/8b94dc9b07fb494eb82701e5d7b5876ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/8b94dc9b07fb494eb82701e5d7b5876ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 await [
@@ -647,19 +647,19 @@ await [
 
 手动让 access_token 失效，然后刷新页面：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/24de1e46d7c3485f85182b2567c52827tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/24de1e46d7c3485f85182b2567c52827tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 确实刷新了多次，并发的 3 次，还有后面又访问了一次：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/d4c9027ab51541a4be0eaff34d7fd718tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d4c9027ab51541a4be0eaff34d7fd718tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 其实这样不处理也行，多刷几次也不影响功能。
 
 但做的完美点还是要处理下：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/d14993808b8847448745dcaf022c3eebtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d14993808b8847448745dcaf022c3eebtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/45c681fff3ab42d8abac906e87272459tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/45c681fff3ab42d8abac906e87272459tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 加一个 refreshing 的标记，如果在刷新，那就返回一个 promise，并且把它的 resolve 方法还有 config 加到队列里。
 
@@ -719,15 +719,15 @@ axios.interceptors.response.use(
 
 手动让 access_token 失效然后刷新：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/454182ffa7324b21aba649cf5677065btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/454182ffa7324b21aba649cf5677065btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 现在就只刷新一次 token 了：
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/27ee2f8d316f46d9994e0cfd0d687233tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/27ee2f8d316f46d9994e0cfd0d687233tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 最后，为什么说双 token 会更安全呢？
 
-![](26-基于access_token和refresh_token实现无感刷新登录状态.assets/f4ca1505657c4907aca4d75751d57388tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f4ca1505657c4907aca4d75751d57388tplv-k3u1fbpfcp-watermark.png)
 
 案例代码在小册仓库：
 

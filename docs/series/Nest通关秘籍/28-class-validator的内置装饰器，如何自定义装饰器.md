@@ -20,9 +20,9 @@ keywords: [Nest]
 
 全局启用 ValidationPipe，对 dto 做校验：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/f3d0bd2c1e09499990ab88db86e58899tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f3d0bd2c1e09499990ab88db86e58899tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/7bc21983dce14461b605477ebe7d107btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/7bc21983dce14461b605477ebe7d107btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 import { NestFactory } from '@nestjs/core';
@@ -68,11 +68,11 @@ export class CreateAaaDto {
 
 postman 里访问下：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/609738a364a44bdaa23b259fd7851ceftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/609738a364a44bdaa23b259fd7851ceftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/3f1c0389b2624006aca0d0e512c226b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/3f1c0389b2624006aca0d0e512c226b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/a30f1fddf7984de6a498ed5b440d65aftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/a30f1fddf7984de6a498ed5b440d65aftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这就是 class-validator 的装饰器的用法。
 
@@ -84,11 +84,11 @@ postman 里访问下：
 
 和 @IsNotEmpty 相反的是 @IsOptional：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/5448bb691b364a85825ecef18d6569eatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5448bb691b364a85825ecef18d6569eatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 加上之后就是可选的了：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/1732de37c6ce40d48ba1c0af69e26bcbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1732de37c6ce40d48ba1c0af69e26bcbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -106,7 +106,7 @@ postman 里访问下：
 aaa: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/75a1ff9e712e4bef89e486dcfc8004d7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/75a1ff9e712e4bef89e486dcfc8004d7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -122,7 +122,7 @@ aaa: string;
 aaa: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/e69acf3dc0934e72aeb069e601e04e93tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e69acf3dc0934e72aeb069e601e04e93tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 @IsBoolean、@IsInt、@IsNumber、@IsDate 这种就不说了。
 
@@ -137,9 +137,9 @@ aaa: string;
 bbb:string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/1d0593ba68f54db9b3af50642aa1cb26tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1d0593ba68f54db9b3af50642aa1cb26tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/fc4a4af2eb82415ab4a8737d2cd32bf6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fc4a4af2eb82415ab4a8737d2cd32bf6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -153,7 +153,7 @@ bbb:string;
 bbb:string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/f3be40954cfd472f8d7f086149fc2ed3tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f3be40954cfd472f8d7f086149fc2ed3tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -174,7 +174,7 @@ bbb:string;
 bbb:string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/287585c939b447d08e223b8fa903c78ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/287585c939b447d08e223b8fa903c78ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 前面讲过 @IsNotEmpty，和它类似的还有 @IsDefined。
 
@@ -189,9 +189,9 @@ bbb:string;
 ccc: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/f21e0ae4480b41c2a6abb4ba2ac19a5dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f21e0ae4480b41c2a6abb4ba2ac19a5dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/d650e234876a48d599fdaa56ee30f05ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d650e234876a48d599fdaa56ee30f05ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 如果是 @IsNotEmpty，那空字符串也是不行的：
 
@@ -201,7 +201,7 @@ ccc: string;
 ccc: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/13ca17d521374bcebd274a7d967f8621tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/13ca17d521374bcebd274a7d967f8621tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 数字可以做更精准的校验：
 
@@ -219,7 +219,7 @@ ddd:number;
 
 @IsDivisibleBy 是必须被某个数整除。
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/504219b2805e4ec1994db65e0f6a85e3tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/504219b2805e4ec1994db65e0f6a85e3tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 @IsDateString 是 ISO 标准的日期字符串：
 
@@ -230,9 +230,9 @@ eee: string;
 
 也就是这种：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/b35e18bb026a47089a3d7e3f4275ba80tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b35e18bb026a47089a3d7e3f4275ba80tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/ba93bb8349dd49958630659abecab434tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ba93bb8349dd49958630659abecab434tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 还有几个字符串相关的：
 
@@ -248,7 +248,7 @@ eee: string;
 fff: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/2da3a04f915844538acc9475883c636dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2da3a04f915844538acc9475883c636dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 字符串可以通过 @MinLength、@MaxLength、@Length 来限制长度：
 
@@ -258,9 +258,9 @@ fff: string;
 ggg: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/983c5b4ec6d0484c816835525cf5778dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/983c5b4ec6d0484c816835525cf5778dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/20a4d78a891a4e829c98817b24a019a9tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/20a4d78a891a4e829c98817b24a019a9tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 也可以用 @Length：
 
@@ -295,9 +295,9 @@ iii: string;
 
 如果 hhh 传了 true，那就需要对 iii 做校验，否则不需要。
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/2b0e21cc11f347deabcf76d552754adatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2b0e21cc11f347deabcf76d552754adatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/9686efe0623d4289965192ce3521fa97tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9686efe0623d4289965192ce3521fa97tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 此外，如果这些内置的校验规则都不满足需求呢？
 
@@ -337,9 +337,9 @@ jjj: string;
 
 访问下：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/42044f93b98e4fa3aaad129cd07a64edtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/42044f93b98e4fa3aaad129cd07a64edtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/f0ec622e3aec4e75946a44e6601071b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f0ec622e3aec4e75946a44e6601071b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 第一个参数传入的字段值，第二个参数包含更多信息，比如 @Validate 指定的参数在 constraints 数组里。
 
@@ -359,9 +359,9 @@ export class MyValidator implements ValidatorConstraintInterface {
 }
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/7d291e4fac9143b4b1e8141cc23f8076tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/7d291e4fac9143b4b1e8141cc23f8076tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/80db0e02573a437b85f220471afac3edtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/80db0e02573a437b85f220471afac3edtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 内容包含 11 的时候才会校验通过。
 
@@ -385,13 +385,13 @@ export class MyValidator implements ValidatorConstraintInterface {
 }
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/9bff85edb9364b2ea117226a3f15bbf7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9bff85edb9364b2ea117226a3f15bbf7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/6bb15421b41a44ed992160382aceb3aetplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6bb15421b41a44ed992160382aceb3aetplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样用起来还是不如内置装饰器简单：
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/363e89978931443bbde6c756880c3c14tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/363e89978931443bbde6c756880c3c14tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以用我们前面学的创建自定义装饰器的方式来包装一下：
 
@@ -420,7 +420,7 @@ export function MyContains(content: string, options?: ValidationOptions) {
 jjj: string;
 ```
 
-![](28-class-validator的内置装饰器，如何自定义装饰器.assets/c457a9d48a9d4461b12bfbdafefd1c19tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/c457a9d48a9d4461b12bfbdafefd1c19tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们封装出了 @Contains，其实内置的那些装饰器我们都可以自己封装出来。
 

@@ -20,11 +20,11 @@ Nest 里也有中间件 Middleware 的概念，它和 Express 的 Middleware 是
 
 创建个 middleware：
 
-![](13-Nest的Middleware.assets/2120886bafd547569e157e22618acc9etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2120886bafd547569e157e22618acc9etplv-k3u1fbpfcp-watermark.png)
 
 因为这时候并不知道你用的 express 还是 fastify，所以 request、response 是 any，手动标注下类型就好了：
 
-![](13-Nest的Middleware.assets/2bba52f7fe81499290cbdaa94e1e38f0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2bba52f7fe81499290cbdaa94e1e38f0tplv-k3u1fbpfcp-watermark.png)
 
 这里是 express 的 request、response。
 
@@ -46,7 +46,7 @@ export class AaaMiddleware implements NestMiddleware {
 
 然后在 Module 里这样使用：
 
-![](13-Nest的Middleware.assets/dd6492db33c249b8a68fdb40eb733factplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/dd6492db33c249b8a68fdb40eb733factplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 import { AaaMiddleware } from './aaa.middleware';
@@ -76,21 +76,21 @@ export class AppModule implements NestModule{
 
 浏览器访问 <http://localhost:3000>
 
-![](13-Nest的Middleware.assets/2800e674faae47eaae69583181759c70tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2800e674faae47eaae69583181759c70tplv-k3u1fbpfcp-watermark.png)
 
 可以看到中间件的逻辑都执行了：
 
-![](13-Nest的Middleware.assets/851f6daac9024c909d6b25ffe6509065tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/851f6daac9024c909d6b25ffe6509065tplv-k3u1fbpfcp-watermark.png)
 
 这里也可以指定更精确的路由。
 
 我们添加几个 handler：
 
-![](13-Nest的Middleware.assets/49019d736ee149ac987a986d769dd824tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/49019d736ee149ac987a986d769dd824tplv-k3u1fbpfcp-watermark.png)
 
 然后重新指定 Middleware 应用的路由：
 
-![](13-Nest的Middleware.assets/276af257501a4a19acc5e1a600040d4dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/276af257501a4a19acc5e1a600040d4dtplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 import { AaaMiddleware } from './aaa.middleware';
@@ -114,7 +114,7 @@ export class AppModule implements NestModule{
 
 可以看到，hello、hello2、world2 的路由都调用了这个中间件，而 world1 没有：
 
-![](13-Nest的Middleware.assets/86ec746f0d634e9b80ade532f2dc70a2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/86ec746f0d634e9b80ade532f2dc70a2tplv-k3u1fbpfcp-watermark.png)
 
 这就是 Nest 里 middleware 的用法。
 
@@ -147,15 +147,15 @@ export class AaaMiddleware implements NestMiddleware {
 }
 ```
 
-![](13-Nest的Middleware.assets/e953586b238c4da19a3ee9a10bb6302etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e953586b238c4da19a3ee9a10bb6302etplv-k3u1fbpfcp-watermark.png)
 
 当然，这里也可以用构造器注入，这样更简洁一点：
 
-![](13-Nest的Middleware.assets/94124984279d43edbc675a0a9df5e33ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/94124984279d43edbc675a0a9df5e33ctplv-k3u1fbpfcp-watermark.png)
 
 这时在访问这个路由的时候，就可以看到中间件成功调用了 AppService：
 
-![](13-Nest的Middleware.assets/c713f02f65c74fe4aabc3961811847b2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c713f02f65c74fe4aabc3961811847b2tplv-k3u1fbpfcp-watermark.png)
 
 这就是 Nest 注入的依赖。
 
@@ -163,7 +163,7 @@ export class AaaMiddleware implements NestMiddleware {
 
 看这个 apply 方法的类型声明也可以看出来：
 
-![](13-Nest的Middleware.assets/2ff0789b8d9944ad8af2f39cb736b324tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2ff0789b8d9944ad8af2f39cb736b324tplv-k3u1fbpfcp-watermark.png)
 
 如果不需要注入依赖，那可以写函数形式的 middleware，这时候和 Express 的 middleware 就没啥区别了。
 
@@ -171,13 +171,13 @@ export class AaaMiddleware implements NestMiddleware {
 
 当然，应用实例对象也可以 use 中间件，这个就和 express 那个一样了：
 
-![](13-Nest的Middleware.assets/55e411f449d44284b05ddd28af32e2d5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/55e411f449d44284b05ddd28af32e2d5tplv-k3u1fbpfcp-watermark.png)
 
 不过这种形式不能注入依赖，而且也不能配置应用到什么路由，不建议用。
 
 app.use 等同于在 AppModule 的 configure 方法里的 forRoutes('\*')
 
-![](13-Nest的Middleware.assets/8f4e084a33784f64b792fd9bafb8a7b4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8f4e084a33784f64b792fd9bafb8a7b4tplv-k3u1fbpfcp-watermark.png)
 
 
 
@@ -189,11 +189,11 @@ middleware 的 next 参数就是调用下一个 middleware 的，这个很好理
 
 而 @Next 装饰器是调用下一个 handler 的：
 
-![](13-Nest的Middleware.assets/4109a967aac045079f337e77dc94b59ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4109a967aac045079f337e77dc94b59ctplv-k3u1fbpfcp-watermark.png)
 
 但如果是这样一个 handler，它就不返回值了：
 
-![](13-Nest的Middleware.assets/97f959fee86440b4832b34c4bda341fctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/97f959fee86440b4832b34c4bda341fctplv-k3u1fbpfcp-watermark.png)
 
 这个和加上 @Response 装饰器的时候的效果一样。
 
@@ -201,15 +201,15 @@ middleware 的 next 参数就是调用下一个 middleware 的，这个很好理
 
 如果依然想让 Nest 把函数返回值作为响应，可以这样写：
 
-![](13-Nest的Middleware.assets/d080ce7f3a4e4e3193476ba78f938a21tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d080ce7f3a4e4e3193476ba78f938a21tplv-k3u1fbpfcp-watermark.png)
 
 这个上节讲过。
 
 当然，传入 Next 参数的时候，一般是不需要在这里响应的，一般是调用下个 handler 来响应：
 
-![](13-Nest的Middleware.assets/9313211d72a44cf7a1dc899932eda3f4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9313211d72a44cf7a1dc899932eda3f4tplv-k3u1fbpfcp-watermark.png)
 
-![](13-Nest的Middleware.assets/66f4e6a9470f427b8181e983cb1b8894tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/66f4e6a9470f427b8181e983cb1b8894tplv-k3u1fbpfcp-watermark.png)
 
 不过一般也不需要这样写，直接写在一个 handler 里就行。
 
@@ -217,13 +217,13 @@ middleware 的 next 参数就是调用下一个 middleware 的，这个很好理
 
 区别有两点：
 
-![](13-Nest的Middleware.assets/013d75fb98f045ecb06aee78c6689ad6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/013d75fb98f045ecb06aee78c6689ad6tplv-k3u1fbpfcp-watermark.png)
 
 interceptor 是能从 ExecutionContext 里拿到目标 class 和 handler，进而通过 reflector 拿到它的 metadata 等信息的，这些 middleware 就不可以。
 
 再就是 interceptor 里是可以用 rxjs 的操作符来组织响应处理流程的：
 
-![](13-Nest的Middleware.assets/2b5826ac6aec4c0ea2ebb3fba0d69424tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2b5826ac6aec4c0ea2ebb3fba0d69424tplv-k3u1fbpfcp-watermark.png)
 
 middleware 里也不可以。
 

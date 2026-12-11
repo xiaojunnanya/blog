@@ -57,7 +57,7 @@ model User {
 
 会在 node_modules/@prisma/client 下生成客户端代码：
 
-![](32-Prisma的全部schema语法.assets/fe2a4e7c9037465a8cb777084a753931tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fe2a4e7c9037465a8cb777084a753931tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -65,7 +65,7 @@ model User {
 
 这个生成位置是可以改的：
 
-![](32-Prisma的全部schema语法.assets/970e707c2b90430cadb65db290aceca6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/970e707c2b90430cadb65db290aceca6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 在 generator 指定 output 的位置即可：
 
 ```
@@ -79,9 +79,9 @@ generator client {
 
 这时候就是在根目录生成的代码：
 
-![](32-Prisma的全部schema语法.assets/19db6a24c35c482695d1f2b57668b1e7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/19db6a24c35c482695d1f2b57668b1e7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](32-Prisma的全部schema语法.assets/d5260ed1620f4131823674ed431e54b9tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d5260ed1620f4131823674ed431e54b9tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -91,7 +91,7 @@ generator client {
 
 在[文档](https://www.prisma.io/docs/concepts/components/prisma-schema/generators#community-generators)里可以看到有很多社区的 generator：
 
-![](32-Prisma的全部schema语法.assets/787f61d8fd7b434abd7d537640ba24f4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/787f61d8fd7b434abd7d537640ba24f4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们试一下这个 json 和 docs 的 generator：
 
@@ -104,7 +104,7 @@ npm install --save-dev prisma-json-schema-generator
 
 然后在 schema 文件里配置 3 个 generator：
 
-![](32-Prisma的全部schema语法.assets/3ccca2d497f44f6080fc60ab88abbe2ftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/3ccca2d497f44f6080fc60ab88abbe2ftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```
 generator client {
@@ -127,15 +127,15 @@ generator json {
 
 注意，这里要用 npx 执行，因为如果是执行全局命令，会找不到项目目录下安装的 generator。
 
-![](32-Prisma的全部schema语法.assets/aa75aab2da764e06afb755efcfdbcc76tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/aa75aab2da764e06afb755efcfdbcc76tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 提示三个 generator 的产物都输出到了对应目录。
 
-![](32-Prisma的全部schema语法.assets/cc2dd16688944645a86dbaf44ff472c3tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/cc2dd16688944645a86dbaf44ff472c3tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 json schema 的 generator 会把 schema 文件转为 json 版：
 
-![](32-Prisma的全部schema语法.assets/26eebdf46e0e42488aa26a8264e32852tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/26eebdf46e0e42488aa26a8264e32852tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 而 docs 则是会生成文档。
 
@@ -145,15 +145,15 @@ json schema 的 generator 会把 schema 文件转为 json 版：
 npx http-server ./generated/docs
 ```
 
-![](32-Prisma的全部schema语法.assets/f86f5187be6f432f93cee71b6944c60etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f86f5187be6f432f93cee71b6944c60etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 文档里会列出 model 的所有字段：
 
-![](32-Prisma的全部schema语法.assets/1cb3242310e140a081abdf4150f9f92etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1cb3242310e140a081abdf4150f9f92etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 还有它的所有 CRUD 方法，每个方法的参数的类型等：
 
-![](32-Prisma的全部schema语法.assets/ebe58ed1227049ab85480e363d699665tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![](https://img.xiaojunnan.cn/ebe58ed1227049ab85480e363d699665tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 当你想做 crud 的时候，查下这个生成的文档，特别方便。
 
@@ -163,7 +163,7 @@ npx http-server ./generated/docs
 
 datasource 部分是配置数据库连接信息的。
 
-![](32-Prisma的全部schema语法.assets/956a4ec06c1c47ffb25fd73e94b6597ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/956a4ec06c1c47ffb25fd73e94b6597ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 provider 里指定连接的数据库的类型。
 
@@ -173,11 +173,11 @@ provider 里指定连接的数据库的类型。
 
 url 部分是连接的 url，也就是这个
 
-![](32-Prisma的全部schema语法.assets/a34f5e5f8fbe435e9e56d752a0712f56tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/a34f5e5f8fbe435e9e56d752a0712f56tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 在 schema 文件里可以用这种方式读取某个 env 的变量：
 
-![](32-Prisma的全部schema语法.assets/590c12df2c1049f5a3c4bd989a277644tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/590c12df2c1049f5a3c4bd989a277644tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -199,17 +199,17 @@ model User {
 
 我们用 migrate 命令生成 sql：`prisma migrate dev --name aaa`
 
-![](32-Prisma的全部schema语法.assets/1c7c9139f6fb4d8688a63570124746ebtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1c7c9139f6fb4d8688a63570124746ebtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后创建一个 aaa 的迁移：
 
-![](32-Prisma的全部schema语法.assets/31c33f3190734ff796f7f87778a76a0atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/31c33f3190734ff796f7f87778a76a0atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 它会创建对应的 sql 文件并执行：
 
-![](32-Prisma的全部schema语法.assets/69a09ceaea3a4033925c65d16075d0e2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/69a09ceaea3a4033925c65d16075d0e2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](32-Prisma的全部schema语法.assets/e1d5139def864805aa3819bfa306327btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e1d5139def864805aa3819bfa306327btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到 model 的声明和生成的 sql 的对应关系：
 
@@ -222,7 +222,7 @@ model User {
 ```
 
 
-![](32-Prisma的全部schema语法.assets/72306bed7f66413bba5662cf722c3788tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/72306bed7f66413bba5662cf722c3788tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 String 默认是 VARCHAR(191)
 
@@ -230,11 +230,11 @@ String 默认是 VARCHAR(191)
 
 @unique 会创建唯一约束。
 
-![](32-Prisma的全部schema语法.assets/41761dfd06284b7c88896639a000223ftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/41761dfd06284b7c88896639a000223ftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们再创建一个 model
 
-![](32-Prisma的全部schema语法.assets/6439250bb3b342c78f3fde126bb3512etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6439250bb3b342c78f3fde126bb3512etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```
 model Test {
@@ -250,9 +250,9 @@ model Test {
 
 这是 @db.xxx 可以指定具体的 mysql 的数据类型，有括号的是可以填入参数的，比如 VARCHAR 可以指定长度：
 
-![](32-Prisma的全部schema语法.assets/3cc27fa1b618406e8be88f49d27b273btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/3cc27fa1b618406e8be88f49d27b273btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](32-Prisma的全部schema语法.assets/b5565b81d774416aa627a46bf9ed4cf6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b5565b81d774416aa627a46bf9ed4cf6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 @map 是给字段指定另一个名字，@@map 是给表指定另一个名字。
 
@@ -268,10 +268,10 @@ npx prisma migrate dev --name bbb
 
 创建 bbb 的数据库迁移。
 
-![](32-Prisma的全部schema语法.assets/5cf66119beba491296863bc5f62d3b0atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5cf66119beba491296863bc5f62d3b0atplv-k3u1fbpfcp-jj-mark0000q75.png)
 生成的 sql 如下：
 
-![](32-Prisma的全部schema语法.assets/67009848e9514836bbd28a370303b398tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/67009848e9514836bbd28a370303b398tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 对比下 model 语法和生成的 sql：
 
@@ -287,19 +287,19 @@ model Test {
 }
 ```
 
-![](32-Prisma的全部schema语法.assets/0a7637b5e4494d77bdf57266f38a4437tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/0a7637b5e4494d77bdf57266f38a4437tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到 @db.xxx、@map、@@map、@@index 都生效了
 
 在 mysql workbench 里也可以看到这个表：
 
-![](32-Prisma的全部schema语法.assets/ec84339120ce48bbb19f9bdf2155b9a7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ec84339120ce48bbb19f9bdf2155b9a7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 那表和表之间的一对多、多对多关系呢？
 
 我们再添加几个 model：
 
-![](32-Prisma的全部schema语法.assets/78ba0d7c18f84d65992e8ead9f396980tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/78ba0d7c18f84d65992e8ead9f396980tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```
 model Department {
@@ -334,19 +334,19 @@ model Employee {
 npx prisma migrate dev --name ccc
 ```
 
-![](32-Prisma的全部schema语法.assets/9c10607651f14ead809f89b3086eaa2dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9c10607651f14ead809f89b3086eaa2dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到，生成的 sql 是符合预期的：
 
-![](32-Prisma的全部schema语法.assets/78e645152f894a75bb8ba4fd674def09tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/78e645152f894a75bb8ba4fd674def09tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 并且在数据库里可以看到创建了对应的外键：
 
-![](32-Prisma的全部schema语法.assets/b4b604c1743b49228e781a9056eb3291tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b4b604c1743b49228e781a9056eb3291tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后是多对多：
 
-![](32-Prisma的全部schema语法.assets/d3cff85632d247a8ba2af2544172e808tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d3cff85632d247a8ba2af2544172e808tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```
 model Post {
@@ -384,29 +384,29 @@ model TagOnPosts {
 npx prisma migrate dev --name ddd
 ```
 
-![](32-Prisma的全部schema语法.assets/ea9888498ab247cd8876e17e3ac0cd0atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ea9888498ab247cd8876e17e3ac0cd0atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 生成的 sql 如下：
 
-![](32-Prisma的全部schema语法.assets/27d41fee3e24455da43cd3d3d0bb9adatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/27d41fee3e24455da43cd3d3d0bb9adatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 中间表创建了 postId 和 tagId 的联合主键，并且创建了两个外键。
 
 在 mysql 里可以看到这两个外键：
 
-![](32-Prisma的全部schema语法.assets/9b2c0c956df74958b7653a0410678926tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9b2c0c956df74958b7653a0410678926tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这就是一对多、多对多的映射方式。
 
 至于一对一，那个就是在多的那一侧添加一个 unique 约束就好了：
 
-![](32-Prisma的全部schema语法.assets/736ff79d04d842e3b653410a6852214etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/736ff79d04d842e3b653410a6852214etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样就把一对多变成了一对一。
 
 此外，还有一个 enum 的语法，就是可以指定某个字段只能取一些枚举值：
 
-![](32-Prisma的全部schema语法.assets/dd190610d56c45c4a8912463455dbb9atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/dd190610d56c45c4a8912463455dbb9atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```
 model Aaa {
@@ -428,15 +428,15 @@ enum EEE {
 npx prisma migrate dev --name eee
 ```
 
-![](32-Prisma的全部schema语法.assets/125acd9f027f49d6af94a4afbfb6a8fatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/125acd9f027f49d6af94a4afbfb6a8fatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 生成的 sql 如下：
 
-![](32-Prisma的全部schema语法.assets/54bcd4b2064743ab98dac25a4024e7f3tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/54bcd4b2064743ab98dac25a4024e7f3tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这个 enum 也是 sql 支持的语法（我们前面貌似没用过）。
 
-![](32-Prisma的全部schema语法.assets/3a085bbdf8364c67b2d7909cf1e96c52tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/3a085bbdf8364c67b2d7909cf1e96c52tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这就是 prisma schema 的常用语法了，有一些不常用的没有列出来，大家遇去查[schema 文档](https://www.prisma.io/docs/concepts/components/prisma-schema)就好了。
 
@@ -446,11 +446,11 @@ npx prisma migrate dev --name eee
 npx http-server ./generated/docs
 ```
 
-![](32-Prisma的全部schema语法.assets/ba9877c8b663449280fc05d6ed5929e7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ba9877c8b663449280fc05d6ed5929e7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 每一个表的字段还有可用的 CRUD 方法都列出来了：
 
-![](32-Prisma的全部schema语法.assets/6fdbc5df3c0248b4b815923b59beeb16tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6fdbc5df3c0248b4b815923b59beeb16tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 确实很方便。
 

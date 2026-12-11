@@ -16,13 +16,13 @@ RBAC 是 Role Based Access Control，基于角色的权限控制。
 
 上节我们学的 ACL 是这样的：
 
-![](25-基于RBAC实现权限控制.assets/782aa95188114311bf09706428c92270tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/782aa95188114311bf09706428c92270tplv-k3u1fbpfcp-watermark.png)
 
 直接给用户分配权限。
 
 而 RBAC 是这样的：
 
-![](25-基于RBAC实现权限控制.assets/6df45dc5d1ef4ba881a9974bf635f828tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6df45dc5d1ef4ba881a9974bf635f828tplv-k3u1fbpfcp-watermark.png)
 
 给角色分配权限，然后给用户分配角色。
 
@@ -44,11 +44,11 @@ RBAC 是 Role Based Access Control，基于角色的权限控制。
 
 创建 rbac_test 的 database：`CREATE DATABASE rbac_test DEFAULT CHARACTER SET utf8mb4`
 
-![](25-基于RBAC实现权限控制.assets/b8b509f1367145c791e9a285824c7268tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b8b509f1367145c791e9a285824c7268tplv-k3u1fbpfcp-watermark.png)
 
 可以看到创建出的 database：
 
-![](25-基于RBAC实现权限控制.assets/5d7793d4faf849129943e2d0138fe6e9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5d7793d4faf849129943e2d0138fe6e9tplv-k3u1fbpfcp-watermark.png)
 
 然后创建 nest 项目：`nest new rbac-test -p npm`
 
@@ -92,7 +92,7 @@ export class AppModule {}
 添加 User、Role、Permission 的 Entity：
 
 
-![](25-基于RBAC实现权限控制.assets/1bbade0f25c94049b3a5ff0362ecaa82tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1bbade0f25c94049b3a5ff0362ecaa82tplv-k3u1fbpfcp-watermark.png)
 
 用户、角色、权限都是多对多的关系。
 
@@ -197,11 +197,11 @@ Permission 有 id、name、createTime、updateTime 4 个字段。
 
 然后在 TypeOrm.forRoot 的 entities 数组加入这三个 entity：
 
-![](25-基于RBAC实现权限控制.assets/473156a1bb154c9ebb5a6aab0dbd9d38tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/473156a1bb154c9ebb5a6aab0dbd9d38tplv-k3u1fbpfcp-watermark.png)
 
 把 Nest 服务跑起来试试：`npm run start:dev`
 
-![](25-基于RBAC实现权限控制.assets/f73b90864b9546c596120da55e82e40dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f73b90864b9546c596120da55e82e40dtplv-k3u1fbpfcp-watermark.png)
 
 可以看到生成了 user、role、permission 这 3 个表，还有 user_roole_relation、role_permission_relation 这 2 个中间表。
 
@@ -209,21 +209,21 @@ Permission 有 id、name、createTime、updateTime 4 个字段。
 
 在 mysql workbench 里看下这 5 个表：
 
-![](25-基于RBAC实现权限控制.assets/6c16f960e04b444b85fd116c88b0c0c2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6c16f960e04b444b85fd116c88b0c0c2tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/2067c6648d65480dbd14684e93440b2etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2067c6648d65480dbd14684e93440b2etplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/58c805339829499a916c265b5e5fc0c4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/58c805339829499a916c265b5e5fc0c4tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/fd68bf843a1b408a93668bde85387f35tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fd68bf843a1b408a93668bde85387f35tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/f2cf2c5285154c6d8885584463c86a47tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f2cf2c5285154c6d8885584463c86a47tplv-k3u1fbpfcp-watermark.png)
 
 还有外键：
 
-![](25-基于RBAC实现权限控制.assets/40146db63eb54a5c8a5ede096243218etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/40146db63eb54a5c8a5ede096243218etplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/1a85552c665548678304f8fb2cdc2845tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1a85552c665548678304f8fb2cdc2845tplv-k3u1fbpfcp-watermark.png)
 
 都没啥问题。
 
@@ -325,7 +325,7 @@ async initData() {
 }
 ```
 
-![](25-基于RBAC实现权限控制.assets/ca846a099f4243b2a44faff1632ff576tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ca846a099f4243b2a44faff1632ff576tplv-k3u1fbpfcp-watermark.png)
 
 然后在 UserController 里添加一个 handler：
 
@@ -341,11 +341,11 @@ async initData() {
 
 浏览器访问下：
 
-![](25-基于RBAC实现权限控制.assets/644029ffacfc4de3acf170d6df5e53dftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/644029ffacfc4de3acf170d6df5e53dftplv-k3u1fbpfcp-watermark.png)
 
 服务端控制台打印了一堆 sql：
 
-![](25-基于RBAC实现权限控制.assets/356705c44c78489388ad6d3cfb2eab03tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/356705c44c78489388ad6d3cfb2eab03tplv-k3u1fbpfcp-watermark.png)
 
 可以看到分别插入了 user、role、permission 还有 2 个中间表的数据。
 
@@ -353,23 +353,23 @@ async initData() {
 
 permission 表：
 
-![](25-基于RBAC实现权限控制.assets/841bdfcd3c914d54850d4dd9c1efd66etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/841bdfcd3c914d54850d4dd9c1efd66etplv-k3u1fbpfcp-watermark.png)
 
 role 表：
 
-![](25-基于RBAC实现权限控制.assets/6af139f124d742929ea14c06de7eb797tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6af139f124d742929ea14c06de7eb797tplv-k3u1fbpfcp-watermark.png)
 
 user 表：
 
-![](25-基于RBAC实现权限控制.assets/1745c9474b4a43f2ad05da7461ddb929tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1745c9474b4a43f2ad05da7461ddb929tplv-k3u1fbpfcp-watermark.png)
 
 role_permission_relation 中间表：
 
-![](25-基于RBAC实现权限控制.assets/fc600565951247988191a9ae64b82bbbtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fc600565951247988191a9ae64b82bbbtplv-k3u1fbpfcp-watermark.png)
 
 user_role_relation 中间表：
 
-![](25-基于RBAC实现权限控制.assets/8beb4f2e5ea74ee6a4dec47da5502446tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8beb4f2e5ea74ee6a4dec47da5502446tplv-k3u1fbpfcp-watermark.png)
 
 都没啥问题。
 
@@ -419,19 +419,19 @@ export class UserLoginDto {
 
 全局启用 ValidationPipe：
 
-![](25-基于RBAC实现权限控制.assets/4ed775c910a84e5294fc51d393965998tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4ed775c910a84e5294fc51d393965998tplv-k3u1fbpfcp-watermark.png)
 
 然后在 postman 里测试下：
 
 ValidationPipe 不通过的时候，会返回错误信息：
 
-![](25-基于RBAC实现权限控制.assets/df202c93f6d643f9a1a009d38b6de2a7tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/df202c93f6d643f9a1a009d38b6de2a7tplv-k3u1fbpfcp-watermark.png)
 
 ValidationPipe 通过之后，就会执行 handler 里的方法：
 
-![](25-基于RBAC实现权限控制.assets/c823ec87861a4eeea897f66dbe2e3f74tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c823ec87861a4eeea897f66dbe2e3f74tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/ceff4fea046e4a66b5942589293d836btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ceff4fea046e4a66b5942589293d836btplv-k3u1fbpfcp-watermark.png)
 
 接下来实现查询数据库的逻辑，在 UserService 添加 login 方法：
 
@@ -475,9 +475,9 @@ async login(@Body() loginUser: UserLoginDto){
 
 可以看到，user 信息和 roles 信息都查询出来了：
 
-![](25-基于RBAC实现权限控制.assets/b917fdfd1f2a4c32bffb984bbb52916atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b917fdfd1f2a4c32bffb984bbb52916atplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/ef10e46be0ef472eb23b290a0d840662tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ef10e46be0ef472eb23b290a0d840662tplv-k3u1fbpfcp-watermark.png)
 
 我们要把 user 信息放到 jwt 里，所以安装下相关的包：
 
@@ -485,13 +485,13 @@ async login(@Body() loginUser: UserLoginDto){
 
 然后在 AppModule 里引入 JwtModule：
 
-![](25-基于RBAC实现权限控制.assets/d468382f52544f44bfebcfddcc713783tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d468382f52544f44bfebcfddcc713783tplv-k3u1fbpfcp-watermark.png)
 
 设置为全局模块，这样不用每个模块都引入。
 
 然后在 UserController 里注入 JwtModule 里的 JwtService：
 
-![](25-基于RBAC实现权限控制.assets/5c432c2bec944ae5996e74f5f903daa6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5c432c2bec944ae5996e74f5f903daa6tplv-k3u1fbpfcp-watermark.png)
 
 把 user 信息放到 jwt 里，然后返回：
 
@@ -515,7 +515,7 @@ async login(@Body() loginUser: UserLoginDto){
 
 测试下：
 
-![](25-基于RBAC实现权限控制.assets/ba388f4965e6436497bff42234713aadtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ba388f4965e6436497bff42234713aadtplv-k3u1fbpfcp-watermark.png)
 
 服务端在登录后返回了 jwt 的 token。
 
@@ -530,9 +530,9 @@ nest g resource bbb
 
 现在这些接口可以直接访问：
 
-![](25-基于RBAC实现权限控制.assets/8a9724b76fae4a16965bf58f27295d38tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8a9724b76fae4a16965bf58f27295d38tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/0e96a5281a094eeeaaba535bc2ead0cctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0e96a5281a094eeeaaba535bc2ead0cctplv-k3u1fbpfcp-watermark.png)
 
 而实际上这些接口是要控制权限的。
 
@@ -587,13 +587,13 @@ export class LoginGuard implements CanActivate {
 
 然后把它放到 request 上：
 
-![](25-基于RBAC实现权限控制.assets/3dd353f6eaf14ff795d2312f900b593btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3dd353f6eaf14ff795d2312f900b593btplv-k3u1fbpfcp-watermark.png)
 
 但这时候会报错 user 不在 Request 的类型上。
 
 扩展下就好了：
 
-![](25-基于RBAC实现权限控制.assets/04b5bf978da74390983d44189cf01ed7tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/04b5bf978da74390983d44189cf01ed7tplv-k3u1fbpfcp-watermark.png)
 
 ```typescript
 declare module 'express' {
@@ -610,25 +610,25 @@ declare module 'express' {
 
 上节我们是一个个加的 Guard：
 
-![](25-基于RBAC实现权限控制.assets/486fb3ea083b440dbbfa5985389787c1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/486fb3ea083b440dbbfa5985389787c1tplv-k3u1fbpfcp-watermark.png)
 
 这样太麻烦了，这次我们全局加：
 
-![](25-基于RBAC实现权限控制.assets/b8281ab12a654bd9ae05d1f86020a824tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b8281ab12a654bd9ae05d1f86020a824tplv-k3u1fbpfcp-watermark.png)
 
 前面讲过，通过 app.userGlobalXxx 的方式不能注入 provider，可以通过在 AppModule 添加 token 为 APP_XXX 的 provider 的方式来声明全局 Guard、Pipe、Intercepter 等：
 
-![](25-基于RBAC实现权限控制.assets/efd69b23eecf4b1f96f009795b6d9117tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/efd69b23eecf4b1f96f009795b6d9117tplv-k3u1fbpfcp-watermark.png)
 
 再访问下 aaa、bbb 接口：
 
-![](25-基于RBAC实现权限控制.assets/eb743fcf74184c539050f24133f1d261tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/eb743fcf74184c539050f24133f1d261tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/965d59386b1a477782cfc731b5d21aa2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/965d59386b1a477782cfc731b5d21aa2tplv-k3u1fbpfcp-watermark.png)
 
 但这时候你访问 /user/login 接口也被拦截了：
 
-![](25-基于RBAC实现权限控制.assets/efc12f8ee98542249fe52c3272714c4btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/efc12f8ee98542249fe52c3272714c4btplv-k3u1fbpfcp-watermark.png)
 
 我们需要区分哪些接口需要登录，哪些接口不需要。
 
@@ -646,15 +646,15 @@ export const  RequireLogin = () => SetMetadata('require-login', true);
 
 在 aaa、bbb 的 controller 上用一下：
 
-![](25-基于RBAC实现权限控制.assets/0a5656697a5e499f8648e3bfb0225a31tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0a5656697a5e499f8648e3bfb0225a31tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/b91023de50de42a288b8adaa3bd86a2ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b91023de50de42a288b8adaa3bd86a2ctplv-k3u1fbpfcp-watermark.png)
 
 我们支持在 controller 上添加声明，不需要每个 handler 都添加，这样方便很多。
 
 然后需要改造下 LoginGuard，取出目标 handler 的 metadata 来判断是否需要登录：
 
-![](25-基于RBAC实现权限控制.assets/4ebc51e075c14e7d973bafc39c5abb42tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4ebc51e075c14e7d973bafc39c5abb42tplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 const requireLogin = this.reflector.getAllAndOverride('require-login', [
@@ -675,27 +675,27 @@ if(!requireLogin) {
 
 现在登录接口能正常访问了：
 
-![](25-基于RBAC实现权限控制.assets/6a38a45faddf454f926c337f9fd9e127tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6a38a45faddf454f926c337f9fd9e127tplv-k3u1fbpfcp-watermark.png)
 
 因为没有 require-login 的 metadata：
 
-![](25-基于RBAC实现权限控制.assets/8df2766d29984b4b941ef887ca84bc95tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8df2766d29984b4b941ef887ca84bc95tplv-k3u1fbpfcp-watermark.png)
 
 而 aaa、bbb 是需要登录的：
 
-![](25-基于RBAC实现权限控制.assets/42222c343ce144b2a9e2681a049c1398tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/42222c343ce144b2a9e2681a049c1398tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/f5228c44bafd4764a93e771bb3a7894ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f5228c44bafd4764a93e771bb3a7894ctplv-k3u1fbpfcp-watermark.png)
 
 因为它们包含 require-login 的metadata：
 
-![](25-基于RBAC实现权限控制.assets/a6c35ef9d5184fab91a98c00774ea4c5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a6c35ef9d5184fab91a98c00774ea4c5tplv-k3u1fbpfcp-watermark.png)
 
 然后我们登录下，带上 token 访问试试：
 
-![](25-基于RBAC实现权限控制.assets/5330bbbfce0f4874aa8cd99faca56148tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5330bbbfce0f4874aa8cd99faca56148tplv-k3u1fbpfcp-watermark.png)
 
-![](25-基于RBAC实现权限控制.assets/b9d4581b5824437aac91a32f3e929fc6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b9d4581b5824437aac91a32f3e929fc6tplv-k3u1fbpfcp-watermark.png)
 
 带上 token 就能正常访问了。
 
@@ -709,11 +709,11 @@ nest g guard permission --no-spec --flat
 
 同样声明成全局 Guard：
 
-![](25-基于RBAC实现权限控制.assets/ab462c4d0b644b7bbce3832b7a30808ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ab462c4d0b644b7bbce3832b7a30808ctplv-k3u1fbpfcp-watermark.png)
 
 PermissionGuard 里需要用到 UserService，所以在 UserModule 里导出下 UserService：
 
-![](25-基于RBAC实现权限控制.assets/5c8158f0210946bebe6a12f2e289f121tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5c8158f0210946bebe6a12f2e289f121tplv-k3u1fbpfcp-watermark.png)
 
 注入 UserService：
 
@@ -803,15 +803,15 @@ export class PermissionGuard implements CanActivate {
 
 带上 token 访问：
 
-![](25-基于RBAC实现权限控制.assets/edce48228f664ebc866b1a5ab8f9d017tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/edce48228f664ebc866b1a5ab8f9d017tplv-k3u1fbpfcp-watermark.png)
 
 可以看到打印了这个用户拥有的角色的所有 permission 信息：
 
-![](25-基于RBAC实现权限控制.assets/e72abec4874844e2a21e47552adaaaa9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e72abec4874844e2a21e47552adaaaa9tplv-k3u1fbpfcp-watermark.png)
 
 再增加个自定义 decorator：
 
-![](25-基于RBAC实现权限控制.assets/3202ef8fd95f40208dcf173ffea6b1fctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3202ef8fd95f40208dcf173ffea6b1fctplv-k3u1fbpfcp-watermark.png)
 
 ```typescript
 export const  RequirePermission = (...permissions: string[]) => SetMetadata('require-permission', permissions);
@@ -819,12 +819,12 @@ export const  RequirePermission = (...permissions: string[]) => SetMetadata('req
 
 然后我们在 BbbController 上声明需要的权限。
 
-![](25-基于RBAC实现权限控制.assets/53bbafe2e8044568afe0ca91c958f251tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/53bbafe2e8044568afe0ca91c958f251tplv-k3u1fbpfcp-watermark.png)
 
 在 PermissionGuard 里取出来判断：
 
 
-![](25-基于RBAC实现权限控制.assets/5c2fe257fec34293881f66744a458814tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5c2fe257fec34293881f66744a458814tplv-k3u1fbpfcp-watermark.png)
 
 
 ```javascript
@@ -838,11 +838,11 @@ console.log(requiredPermissions);
 
 先打印下试试：
 
-![](25-基于RBAC实现权限控制.assets/c8fb77e7e1b44a9391eccf4a77c303fctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c8fb77e7e1b44a9391eccf4a77c303fctplv-k3u1fbpfcp-watermark.png)
 
 带上 token 访问：
 
-![](25-基于RBAC实现权限控制.assets/a162f4f285464092bbcdcdf425445b0atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a162f4f285464092bbcdcdf425445b0atplv-k3u1fbpfcp-watermark.png)
 
 可以看到打印了用户有的 permission 还有这个接口需要的 permission。
 
@@ -850,7 +850,7 @@ console.log(requiredPermissions);
 
 添加这样的对比逻辑：
 
-![](25-基于RBAC实现权限控制.assets/399a549210db4c95bf785bda6b443115tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/399a549210db4c95bf785bda6b443115tplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 for(let i = 0; i < requiredPermissions.length; i++) {
@@ -866,19 +866,19 @@ for(let i = 0; i < requiredPermissions.length; i++) {
 
 当前用户是李四，是没有访问 bbb 的权限的：
 
-![](25-基于RBAC实现权限控制.assets/57ed01373705498fb6e8d951997dc6f3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/57ed01373705498fb6e8d951997dc6f3tplv-k3u1fbpfcp-watermark.png)
 
 我们再登录下张三账号：
 
-![](25-基于RBAC实现权限控制.assets/a3408c41c38d4dd4bfb30b1bf46b973ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a3408c41c38d4dd4bfb30b1bf46b973ftplv-k3u1fbpfcp-watermark.png)
 
 用这个 token 去访问下 bbb 接口，就能正常访问了：
 
-![](25-基于RBAC实现权限控制.assets/eaf67dc7a42b4e6fab09fb1018226aaftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/eaf67dc7a42b4e6fab09fb1018226aaftplv-k3u1fbpfcp-watermark.png)
 
 他是有这个权限的：
 
-![](25-基于RBAC实现权限控制.assets/f08e5980ebe74e95a27e19094c682b4dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f08e5980ebe74e95a27e19094c682b4dtplv-k3u1fbpfcp-watermark.png)
 
 这样，我们就实现了基于 RBAC 的权限控制。
 

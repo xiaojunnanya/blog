@@ -12,13 +12,13 @@ keywords: [Nest]
 
 有的接口只有登录可以访问，会在 Guard 里做**身份验证**（Authentication）。
 
-![image.png](24-基于ACL实现权限控制.assets/a196d25e18c8443cbc22a3ddb07bca43tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/a196d25e18c8443cbc22a3ddb07bca43tplv-k3u1fbpfcp-watermark.png)
 
 但有的接口，不只需要登录，可能还需要一定的权限，这时就需要**鉴权**（Authorization）。
 
 比如管理员登录后，可以调用用户管理的接口，但普通用户登录后就不可以。
 
-![image.png](24-基于ACL实现权限控制.assets/a363d08394dc4a5ab4a0d7d17aafc0c2tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/a363d08394dc4a5ab4a0d7d17aafc0c2tplv-k3u1fbpfcp-watermark.png)
 
 也就是说，身份验证通过之后还需要再做一步权限的校验，也就是鉴权。
 
@@ -28,7 +28,7 @@ keywords: [Nest]
 
 最简单的方式自然是直接给用户分配权限：
 
-![](24-基于ACL实现权限控制.assets/064d13d33b0442cdb9bedba7bc78dbc6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/064d13d33b0442cdb9bedba7bc78dbc6tplv-k3u1fbpfcp-watermark.png)
 
 比如用户 1 有权限 A、B、C，用户 2 有权限 A，用户 3 有权限 A、B。
 
@@ -44,11 +44,11 @@ keywords: [Nest]
 CREATE DATABASE acl_test DEFAULT CHARACTER SET utf8mb4;
 ```
 
-![](24-基于ACL实现权限控制.assets/2d344cc84b364bc4b0f941a4ccddeed9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2d344cc84b364bc4b0f941a4ccddeed9tplv-k3u1fbpfcp-watermark.png)
 
 刷新可以看到这个 database：
 
-![](24-基于ACL实现权限控制.assets/d70317e2c057429c9440eb6d795d257dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d70317e2c057429c9440eb6d795d257dtplv-k3u1fbpfcp-watermark.png)
 
 创建个 nest 项目：`nest new acl-test -p npm`
 
@@ -151,7 +151,7 @@ permission 有 id、name、desc、createTime、updateTime 5 个字段，desc 字
 
 然后在 User 里加入和 Permission 的关系，也就是多对多：
 
-![image.png](24-基于ACL实现权限控制.assets/fe05ed5e3798496dad4e49c0a607b50btplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/fe05ed5e3798496dad4e49c0a607b50btplv-k3u1fbpfcp-watermark.png)
 
 ```javascript
 @ManyToMany(() => Permission)
@@ -167,23 +167,23 @@ permissions: Permission[]
 
 然后在 TypeOrm.forRoot 的 entities 数组加入这俩 entity：
 
-![](24-基于ACL实现权限控制.assets/44becf70f95a4f1f9357cc722b5f8ffetplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/44becf70f95a4f1f9357cc722b5f8ffetplv-k3u1fbpfcp-watermark.png)
 
 把 Nest 服务跑起来试试：`npm run start:dev`
 
-![](24-基于ACL实现权限控制.assets/d91b0520440c45fabd88492fe30edd15tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d91b0520440c45fabd88492fe30edd15tplv-k3u1fbpfcp-watermark.png)
 
 可以看到生成了 user、permission、user_permission_relation 这 3 个表。
 
 并且中间表 user_permission_relation 还有 userId、permissionId 两个外键。
 
-![image.png](24-基于ACL实现权限控制.assets/658d01e1a2af4e5aa7367d8d3a01ed98tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/658d01e1a2af4e5aa7367d8d3a01ed98tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/1231ccfeb4b24c9b8c2b180d4c061598tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/1231ccfeb4b24c9b8c2b180d4c061598tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/ea177aef34254a12bce1b3d650280549tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/ea177aef34254a12bce1b3d650280549tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/9093458e13484a90b891d94328ef7b47tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/9093458e13484a90b891d94328ef7b47tplv-k3u1fbpfcp-watermark.png)
 
 可以看到，3个表生成的都是对的，并且中间表的两个外键也都是主表删除或者更新时，从表级联删除或者更新。
 
@@ -283,11 +283,11 @@ async initData() {
 
 浏览器访问下：
 
-![](24-基于ACL实现权限控制.assets/5e7ba556235844e997cadab8dcb57345tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5e7ba556235844e997cadab8dcb57345tplv-k3u1fbpfcp-watermark.png)
 
 服务端打印了一堆 sql，包了一层事务：
 
-![](24-基于ACL实现权限控制.assets/89fe670fa90f41ae8912e2f6403d5ac6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/89fe670fa90f41ae8912e2f6403d5ac6tplv-k3u1fbpfcp-watermark.png)
 
 分别向 user、permission、user_permission_relation 中插入了数据。
 
@@ -295,15 +295,15 @@ async initData() {
 
 permission 表插入了 8 条权限记录：
 
-![](24-基于ACL实现权限控制.assets/0e3c16d3526a47619b6d004ea9437296tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0e3c16d3526a47619b6d004ea9437296tplv-k3u1fbpfcp-watermark.png)
 
 user 表插入了 2 条用户记录：
 
-![](24-基于ACL实现权限控制.assets/3c81915c173346448ba2ccf224332861tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3c81915c173346448ba2ccf224332861tplv-k3u1fbpfcp-watermark.png)
 
 中间表插入了 8 条记录，两个用户各拥有 4 个权限：
 
-![](24-基于ACL实现权限控制.assets/4d8480ea103449cab6f6d9c9970d6940tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4d8480ea103449cab6f6d9c9970d6940tplv-k3u1fbpfcp-watermark.png)
 
 然后我们再实现登录的接口，这次通过 session + cookie 的方式。
 
@@ -375,19 +375,19 @@ export class LoginUserDto {
 
 全局启用 ValidationPipe：
 
-![](24-基于ACL实现权限控制.assets/4d5385c95d0e42bbafe1258482411da1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4d5385c95d0e42bbafe1258482411da1tplv-k3u1fbpfcp-watermark.png)
 
 然后在 postman 里测试下：
 
 ValidationPipe 不通过的时候，会返回错误信息：
 
-![](24-基于ACL实现权限控制.assets/26a2488fd1f248de9b2f6eabf5d38135tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/26a2488fd1f248de9b2f6eabf5d38135tplv-k3u1fbpfcp-watermark.png)
 
 ValidationPipe 通过之后，就会执行 handler 里的方法：
 
-![](24-基于ACL实现权限控制.assets/f6dae7b1cad345f7bd9b2cf1d0d033dctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f6dae7b1cad345f7bd9b2cf1d0d033dctplv-k3u1fbpfcp-watermark.png)
 
-![](24-基于ACL实现权限控制.assets/13f0636ae79f4398ac6e21b80d79d3bctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/13f0636ae79f4398ac6e21b80d79d3bctplv-k3u1fbpfcp-watermark.png)
 
 接下来实现查询数据库的逻辑，在 UserService 添加 login 方法：
 
@@ -429,16 +429,16 @@ async login(@Body() loginUser: LoginUserDto, @Session() session){
 再用 postman 登录下：
 
 用户不存在：
-![image.png](24-基于ACL实现权限控制.assets/1ba3a8e3cf1a4c2b9f9b670ea0610607tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/1ba3a8e3cf1a4c2b9f9b670ea0610607tplv-k3u1fbpfcp-watermark.png)
 
 密码错误：
 
-![image.png](24-基于ACL实现权限控制.assets/181c6e66611e49849c443ce2b20f6b74tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/181c6e66611e49849c443ce2b20f6b74tplv-k3u1fbpfcp-watermark.png)
 
 登录成功：
-![image.png](24-基于ACL实现权限控制.assets/8ecc33112b7644378bc3e22133b39ba1tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/8ecc33112b7644378bc3e22133b39ba1tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/1c325f5a8f92457cb491f7629354c24ctplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/1c325f5a8f92457cb491f7629354c24ctplv-k3u1fbpfcp-watermark.png)
 
 登录成功之后会返回 cookie，之后只要带上这个 cookie 就可以查询到服务端的对应的 session，从而取出 user 信息。
 
@@ -451,9 +451,9 @@ nest g resource bbb
 
 现在这些接口可以直接访问：
 
-![image.png](24-基于ACL实现权限控制.assets/8a9724b76fae4a16965bf58f27295d38tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/8a9724b76fae4a16965bf58f27295d38tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/0e96a5281a094eeeaaba535bc2ead0cctplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/0e96a5281a094eeeaaba535bc2ead0cctplv-k3u1fbpfcp-watermark.png)
 
 而实际上这些接口是要控制权限的。
 
@@ -496,37 +496,37 @@ export class LoginGuard implements CanActivate {
 
 因为默认的 session 里没有 user 的类型，所以需要扩展下：
 
-![image.png](24-基于ACL实现权限控制.assets/e85bbb6f837441f6bbe8d146fb519e54tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/e85bbb6f837441f6bbe8d146fb519e54tplv-k3u1fbpfcp-watermark.png)
 
 利用同名 interface 会自动合并的特点来扩展 Session。
 
 然后给接口都加上这个 Guard：
 
-![image.png](24-基于ACL实现权限控制.assets/486fb3ea083b440dbbfa5985389787c1tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/486fb3ea083b440dbbfa5985389787c1tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/5d1d8aec3553440581807ddd9ce1492etplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/5d1d8aec3553440581807ddd9ce1492etplv-k3u1fbpfcp-watermark.png)
 
 再访问下：
 
-![image.png](24-基于ACL实现权限控制.assets/472ce143701547a4b9ac10343b78a204tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/472ce143701547a4b9ac10343b78a204tplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/678b5caa977a47ef90fe102fdb38f30btplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/678b5caa977a47ef90fe102fdb38f30btplv-k3u1fbpfcp-watermark.png)
 
 在 postman 里带上 cookie 访问：
 
-![image.png](24-基于ACL实现权限控制.assets/f911b77516a447048fc4c7392f515f71tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/f911b77516a447048fc4c7392f515f71tplv-k3u1fbpfcp-watermark.png)
 
 你访问登录接口之后，服务端返回 set-cookie 的 header，postman 会自动带上 cookie，不需要手动带：
 
-![image.png](24-基于ACL实现权限控制.assets/5db9879eeeb043af89e303ab03ec14a1tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/5db9879eeeb043af89e303ab03ec14a1tplv-k3u1fbpfcp-watermark.png)
 
 行为和浏览器里一致。
 
 这时候再访问 aaa、bbb 的接口，就可以访问了：
 
-![image.png](24-基于ACL实现权限控制.assets/6c7e856dd0a44d77a4a949d0bd011d4dtplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/6c7e856dd0a44d77a4a949d0bd011d4dtplv-k3u1fbpfcp-watermark.png)
 
-![image.png](24-基于ACL实现权限控制.assets/a73efa81077d4afa844905f304582f97tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/a73efa81077d4afa844905f304582f97tplv-k3u1fbpfcp-watermark.png)
 
 但是这样还不够，我们还需要再做登录用户的权限控制，所以再写个 PermissionGuard:
 
@@ -537,7 +537,7 @@ nest g guard permission --no-spec --flat
 因为 PermissionGuard 里需要用到 UserService 来查询数据库，所以把它移动到 UserModule 里：
 
 
-![image.png](24-基于ACL实现权限控制.assets/7b72c7d8ea224dce8500044d209af933tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/7b72c7d8ea224dce8500044d209af933tplv-k3u1fbpfcp-watermark.png)
 
 注入 UserService：
 
@@ -584,25 +584,25 @@ export class UserModule {}
 
 我们在 AaaModule 里引入这个 UserModule：
 
-![](24-基于ACL实现权限控制.assets/1d7899f5435e40a5b5b64aa7f5bd3dcdtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1d7899f5435e40a5b5b64aa7f5bd3dcdtplv-k3u1fbpfcp-watermark.png)
 
 然后在 /aaa 的 handler 里添加 PermissionGuard：
 
-![image.png](24-基于ACL实现权限控制.assets/44212b21eace4f758cabf73d2ef5a408tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/44212b21eace4f758cabf73d2ef5a408tplv-k3u1fbpfcp-watermark.png)
 
 postman 访问下：
 
 首先重新登录，post 方式请求 /user/login：
 
-![image.png](24-基于ACL实现权限控制.assets/85f16a5e304f43f5bb54d6011c3865edtplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/85f16a5e304f43f5bb54d6011c3865edtplv-k3u1fbpfcp-watermark.png)
 
 然后 get 访问 /aaa，postman 会自动带上 cookie。
 
-![image.png](24-基于ACL实现权限控制.assets/f18514508c0c46e9a2834ffe03f70511tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/f18514508c0c46e9a2834ffe03f70511tplv-k3u1fbpfcp-watermark.png)
 
 服务端打印了 UserService：
 
-![image.png](24-基于ACL实现权限控制.assets/3245408c702d4290a20c1da3f7ccc755tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/3245408c702d4290a20c1da3f7ccc755tplv-k3u1fbpfcp-watermark.png)
 
 说明在 PermissionGuard 里成功注入了 UserService。
 
@@ -666,15 +666,15 @@ export class PermissionGuard implements CanActivate {
 
 先登录，拿到 cookie：
 
-![](24-基于ACL实现权限控制.assets/c2bae0bf498947d99eae592ab32497d6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c2bae0bf498947d99eae592ab32497d6tplv-k3u1fbpfcp-watermark.png)
 
 然后请求 /aaa 接口：
 
-![](24-基于ACL实现权限控制.assets/bc3318344252469595fd4b23d5a26e11tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bc3318344252469595fd4b23d5a26e11tplv-k3u1fbpfcp-watermark.png)
 
 服务端打印了当前用户的权限信息：
 
-![](24-基于ACL实现权限控制.assets/f88fc1ffeeb04ce583db10c34feabc50tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f88fc1ffeeb04ce583db10c34feabc50tplv-k3u1fbpfcp-watermark.png)
 
 然后我们就根据当前 handler 需要的权限来判断是否返回 true 就可以了。
 
@@ -682,13 +682,13 @@ export class PermissionGuard implements CanActivate {
 
 很明显是通过 metadata。
 
-![](24-基于ACL实现权限控制.assets/a37d0fc82cc948bf800d7afd9a38fe0etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a37d0fc82cc948bf800d7afd9a38fe0etplv-k3u1fbpfcp-watermark.png)
 
 给 /aaa 接口声明需要 query_aaa 的 permission。
 
 然后在 PermissionGuard 里通过 reflector 取出来：
 
-![](24-基于ACL实现权限控制.assets/c091aed2ebdc4cde9dbc3f31bef12deetplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c091aed2ebdc4cde9dbc3f31bef12deetplv-k3u1fbpfcp-watermark.png)
 
 取出 handler 声明的 metadata，如果用户权限里包含需要的权限，就返回 true，否则抛出没有权限的异常。
 
@@ -735,18 +735,18 @@ export class PermissionGuard implements CanActivate {
 
 这次用光光的账号登录：
 
-![](24-基于ACL实现权限控制.assets/c43adc7704de405da2a4c88a53d3cce4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c43adc7704de405da2a4c88a53d3cce4tplv-k3u1fbpfcp-watermark.png)
 访问 /aaa，会提示没有权限：
 
-![image.png](24-基于ACL实现权限控制.assets/574c1dfaa54c4ec985dd4c8b871f26actplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/574c1dfaa54c4ec985dd4c8b871f26actplv-k3u1fbpfcp-watermark.png)
 
 然后登录东东的账号：
 
-![](24-基于ACL实现权限控制.assets/508eb4822ade476e819407c554178e06tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/508eb4822ade476e819407c554178e06tplv-k3u1fbpfcp-watermark.png)
 
 然后访问 /aaa：
 
-![](24-基于ACL实现权限控制.assets/cc68336205224687b806e3e1ffc64333tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cc68336205224687b806e3e1ffc64333tplv-k3u1fbpfcp-watermark.png)
 
 东东是有 query_aaa 的权限的，就可以正常访问了。
 
@@ -754,7 +754,7 @@ export class PermissionGuard implements CanActivate {
 
 但是不知道同学们有没有发现一个问题：
 
-![image.png](24-基于ACL实现权限控制.assets/57f610b77fd84ec7b35e0a3f66c2db46tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/57f610b77fd84ec7b35e0a3f66c2db46tplv-k3u1fbpfcp-watermark.png)
 
 每次访问接口，都会触发这样 3 个表的关联查询。
 
@@ -843,7 +843,7 @@ export class RedisService {
 
 然后在 PermissionGuard 里注入来用下：
 
-![image.png](24-基于ACL实现权限控制.assets/06d2f828cda34659a5d9d94b5b0086aatplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/06d2f828cda34659a5d9d94b5b0086aatplv-k3u1fbpfcp-watermark.png)
 
 先查询 redis、没有再查数据库并存到 redis，有的话就直接用 redis 的缓存结果。
 
@@ -905,27 +905,27 @@ export class PermissionGuard implements CanActivate {
 
 这里如果你没跑 redis server，需要先通过 docker 把它跑起来。具体怎么跑可以翻一下 redis 入门那节
 
-![image.png](24-基于ACL实现权限控制.assets/dcb8305988cb4d02b9202d78b9e7fd8etplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/dcb8305988cb4d02b9202d78b9e7fd8etplv-k3u1fbpfcp-watermark.png)
 
 然后先登录：
 
-![image.png](24-基于ACL实现权限控制.assets/7bccee4b04b640ddb585925193c971a1tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/7bccee4b04b640ddb585925193c971a1tplv-k3u1fbpfcp-watermark.png)
 
 服务端打印了查询用户数据的 sql：
 
-![image.png](24-基于ACL实现权限控制.assets/7407bb32b8cf48cca8db7fb66b3d08b7tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/7407bb32b8cf48cca8db7fb66b3d08b7tplv-k3u1fbpfcp-watermark.png)
 
 然后再访问 /aaa
 
-![image.png](24-基于ACL实现权限控制.assets/d83f0d5ad6a84fda9e7540aba30d8981tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/d83f0d5ad6a84fda9e7540aba30d8981tplv-k3u1fbpfcp-watermark.png)
 
 又打印了 2 条关联查询的 sql：
 
-![image.png](24-基于ACL实现权限控制.assets/1b97963211994c5b93e02a4ab674b9cctplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/1b97963211994c5b93e02a4ab674b9cctplv-k3u1fbpfcp-watermark.png)
 
 我们去 RedisInsight 里看下：
 
-![image.png](24-基于ACL实现权限控制.assets/2d34a91cc4d44cfc8600f787b01ad42atplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/2d34a91cc4d44cfc8600f787b01ad42atplv-k3u1fbpfcp-watermark.png)
 
 可以看到这条缓存。
 

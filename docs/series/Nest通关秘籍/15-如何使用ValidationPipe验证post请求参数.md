@@ -16,25 +16,25 @@ post 请求的数据是通过 @Body 装饰器来取，并且要有一个 dto cla
 
 （dto 是 data transfer object，数据传输对象，用于封装请求体的数据）
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/89880e17ce6c458dbbdd098a4cca78b3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/89880e17ce6c458dbbdd098a4cca78b3tplv-k3u1fbpfcp-watermark.png)
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/fc0b0df7fa5b468f87ea5f36d3329886tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fc0b0df7fa5b468f87ea5f36d3329886tplv-k3u1fbpfcp-watermark.png)
 
 我们用 postman 来发个 post 请求
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/745b9d9702b54dde8d84ef37df47bd84tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/745b9d9702b54dde8d84ef37df47bd84tplv-k3u1fbpfcp-watermark.png)
 
 content-type 指定为 json。
 
 点击 send，就可以看到服务端接收到了数据，并且把它转为了 dto 类的对象：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/2cb9b7d08313499a93ccefb04e6b4b17tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2cb9b7d08313499a93ccefb04e6b4b17tplv-k3u1fbpfcp-watermark.png)
 
 但如果我们 age 传一个浮点数，服务端也能正常接收：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/f33b184c864e47a19257a94d41fe9b8ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f33b184c864e47a19257a94d41fe9b8ftplv-k3u1fbpfcp-watermark.png)
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/bda66123b6494113ac2e12272e5f78f2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bda66123b6494113ac2e12272e5f78f2tplv-k3u1fbpfcp-watermark.png)
 
 因为它也是 number。
 
@@ -54,27 +54,27 @@ npm install class-validator class-transformer
 
 然后在 @Body 里添加这个 pipe：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/85882d3e4a6e424e91c032bfbfc115c5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/85882d3e4a6e424e91c032bfbfc115c5tplv-k3u1fbpfcp-watermark.png)
 
 在 dto 这里，用 class-validator 包的 @IsInt 装饰器标记一下：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/d36bfb83ca2a4257b6f506aa3b735988tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d36bfb83ca2a4257b6f506aa3b735988tplv-k3u1fbpfcp-watermark.png)
 
 再次请求，你就会发现它检查出了参数里的错误：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/dfb8e96a92eb454d8240f878e6ee3637tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/dfb8e96a92eb454d8240f878e6ee3637tplv-k3u1fbpfcp-watermark.png)
 
 那它是怎么实现的呢？
 
 [class-validator](https://www.npmjs.com/package/class-validator) 包提供了基于装饰器声明的规则对对象做校验的功能：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/5e7b7376b04c458f9e92c863cef3456atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5e7b7376b04c458f9e92c863cef3456atplv-k3u1fbpfcp-watermark.png)
 
 而 [class-transformer](https://www.npmjs.com/package/class-transformer) 则是把一个普通对象转换为某个 class 的实例对象的：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/578fadf837754284a4952e45e322fd21tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/578fadf837754284a4952e45e322fd21tplv-k3u1fbpfcp-watermark.png)
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/b61c5f50c45b42eb87c7e9ad79704d64tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b61c5f50c45b42eb87c7e9ad79704d64tplv-k3u1fbpfcp-watermark.png)
 
 这两者一结合，那 ValidationPipe 是怎么实现的不就想明白了么：
 
@@ -105,7 +105,7 @@ export class MyValidationPipe implements PipeTransform<any> {
 
 pipe 里拿到的 metatype 就是这部分：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/c2d114db874a4949be4012eee67a21a0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c2d114db874a4949be4012eee67a21a0tplv-k3u1fbpfcp-watermark.png)
 
 如果没有声明这部分，那就没法转换和验证，直接返回 value。
 
@@ -115,13 +115,13 @@ pipe 里拿到的 metatype 就是这部分：
 
 我们来用下看：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/e74db89b6afa4d0ebdf966c630fa62b7tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e74db89b6afa4d0ebdf966c630fa62b7tplv-k3u1fbpfcp-watermark.png)
 
 替换为我们自己实现的 MyValidationPipe。
 
 再次请求下：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/bd4ec80f4d8744e89d0e3b81967575bdtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bd4ec80f4d8744e89d0e3b81967575bdtplv-k3u1fbpfcp-watermark.png)
 
 确实检查出了错误。
 
@@ -129,49 +129,49 @@ pipe 里拿到的 metatype 就是这部分：
 
 pipe 里也是可以注入依赖的：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/9fc1687121fc474caf84258dc728cb59tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9fc1687121fc474caf84258dc728cb59tplv-k3u1fbpfcp-watermark.png)
 
 比如，我们指定 @Inject 注入 token 为 validation\_options 的对象。
 
 因为标记了 @Optional，没找到对应的 provider 也不会报错：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/e22faba38c894ef395105bf900e70a1etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e22faba38c894ef395105bf900e70a1etplv-k3u1fbpfcp-watermark.png)
 
 但当我们在 module 里添加了这个 provider：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/10128118e6a443649ceab27b41a18338tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/10128118e6a443649ceab27b41a18338tplv-k3u1fbpfcp-watermark.png)
 
 就可以正常注入了：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/66ae19e0796f4ece8745eb08634c2687tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/66ae19e0796f4ece8745eb08634c2687tplv-k3u1fbpfcp-watermark.png)
 
 当然，这种方式就不能用 new 的方式了：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/e48818e0378a4a32a831e4b677ad1c2etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e48818e0378a4a32a831e4b677ad1c2etplv-k3u1fbpfcp-watermark.png)
 
 直接指定 class，让 Nest 去创建对象放到 ioc 容器里。
 
 如果是全局的 pipe，要通过这种方式来创建才能注入依赖：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/9d0bc8f8372d40edb3d86f5458e97686tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9d0bc8f8372d40edb3d86f5458e97686tplv-k3u1fbpfcp-watermark.png)
 
 这就和我们之前创建全局 interceptor 一样。
 
 同理，其余的 filter、guard 也可以通过这种方式声明为全局生效的：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/7b0073fb99ec44b1a56554eb7144d6dctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7b0073fb99ec44b1a56554eb7144d6dctplv-k3u1fbpfcp-watermark.png)
 
 现在我们就可以把 handler 里的 ValidationPipe 去掉了
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/8f4e2c0a00084bc79776572aefd228eftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8f4e2c0a00084bc79776572aefd228eftplv-k3u1fbpfcp-watermark.png)
 
 再次访问，它依然是生效的：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/017851a4b31e42db8aeab3de9b20bd93tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/017851a4b31e42db8aeab3de9b20bd93tplv-k3u1fbpfcp-watermark.png)
 
 当然，这里我们没有注入什么依赖，所以这种方式也可以：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/7ad509bf38ac42489e2702ef3ac99c29tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7ad509bf38ac42489e2702ef3ac99c29tplv-k3u1fbpfcp-watermark.png)
 
 
 
@@ -208,11 +208,11 @@ export class Ppp {
 
 然后添加一个 post 的 handler：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/c48c65e0e869479b911c520d72f90368tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c48c65e0e869479b911c520d72f90368tplv-k3u1fbpfcp-watermark.png)
 
 在 postman 里发送 post 请求。
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/e82040862e514a42aed15255ee438ec3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e82040862e514a42aed15255ee438ec3tplv-k3u1fbpfcp-watermark.png)
 
 ```json
 {
@@ -229,15 +229,15 @@ export class Ppp {
 
 当参数不正确，ValidationPipe 就会返回 class-validator 的报错：
 
-![image.png](15-如何使用ValidationPipe验证post请求参数.assets/958ecb1dc38c4b4692bf9a6cc421b9bdtplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/958ecb1dc38c4b4692bf9a6cc421b9bdtplv-k3u1fbpfcp-watermark.png)
 
 这个错误消息也是可以定制的：
 
-![image.png](15-如何使用ValidationPipe验证post请求参数.assets/6e667a3fbc62485ab382767e5abea4b0tplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/6e667a3fbc62485ab382767e5abea4b0tplv-k3u1fbpfcp-watermark.png)
 
 添加一个 options 对象，传入 message 函数，打印下它的参数：
 
-![image.png](15-如何使用ValidationPipe验证post请求参数.assets/932df50b7d144cb58b2862c07f33c41atplv-k3u1fbpfcp-watermark.png)
+![image.png](https://img.xiaojunnan.cn/932df50b7d144cb58b2862c07f33c41atplv-k3u1fbpfcp-watermark.png)
 
 可以拿到对象、属性名、属性值、class 名等各种信息，然后你可以返回自定义的 message：
 
@@ -252,7 +252,7 @@ title: string;
 
 再次访问，返回的就是自定义的错误消息：
 
-![](15-如何使用ValidationPipe验证post请求参数.assets/70705e328fb44fa8a4611a53d07a838dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/70705e328fb44fa8a4611a53d07a838dtplv-k3u1fbpfcp-watermark.png)
 
 更多的装饰器可以看 [class-validator 文档](https://www.npmjs.com/package/class-validator)。
 

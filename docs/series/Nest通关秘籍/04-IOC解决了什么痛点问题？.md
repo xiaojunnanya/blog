@@ -58,7 +58,7 @@ java 的 Spring 就实现了 IoC，Nest 也同样实现了。
 
 之前我们手动创建和组装对象不是很麻烦么，我能不能在 class 上声明依赖了啥，然后让工具去分析我声明的依赖关系，根据先后顺序自动把对象创建好了并组装起来呢？
 
-![](04-IOC解决了什么痛点问题？.assets/6a02ad15e2504619920e06730a00fedbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6a02ad15e2504619920e06730a00fedbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 比如这样声明 AppController 依赖了这两个 Service，然后让工具分析依赖自动帮我创建好这三个对象并设置依赖关系。
 
@@ -78,7 +78,7 @@ java 的 Spring 就实现了 IoC，Nest 也同样实现了。
 
 在 class 上声明依赖的方式，大家都选择了装饰器的方式（在 java 里这种语法叫做注解）。
 
-![](04-IOC解决了什么痛点问题？.assets/2d890fa5e94e49beb7b296589afb4452tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2d890fa5e94e49beb7b296589afb4452tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 比如上面就是声明这个 class 要放到 IOC 容器里，然后它的依赖是啥。
 
@@ -90,11 +90,11 @@ java 的 Spring 就实现了 IoC，Nest 也同样实现了。
 
 我们看看代码里它是怎么创建对象的：
 
-![](04-IOC解决了什么痛点问题？.assets/08429e4340cf4baf851b2bacb1359cd0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/08429e4340cf4baf851b2bacb1359cd0tplv-k3u1fbpfcp-watermark.png)
 
 它有一个 AppService 声明了 @Injectable，代表这个 class 可注入，那么 nest 就会把它的对象放到 IOC 容器里。
 
-![](04-IOC解决了什么痛点问题？.assets/362872afddcc4a6d8b45e73926c95fe7tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/362872afddcc4a6d8b45e73926c95fe7tplv-k3u1fbpfcp-watermark.png)
 
 AppController 声明了 @Controller，代表这个 class 可以被注入，nest 也会把它放到 IoC 容器里。
 
@@ -102,7 +102,7 @@ AppController 的构造器参数依赖了 AppService。
 
 或者这样通过属性的方式声明依赖：
 
-![](04-IOC解决了什么痛点问题？.assets/1145a8a972404fc9a68a5207f7a236bdtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1145a8a972404fc9a68a5207f7a236bdtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 前者是构造器注入，后者是属性注入，两种都可以。
 
@@ -114,7 +114,7 @@ AppController 的构造器参数依赖了 AppService。
 
 然后在 AppModule 里引入：
 
-![](04-IOC解决了什么痛点问题？.assets/6bddbc6b4da34e87bfbaea8245c4b634tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6bddbc6b4da34e87bfbaea8245c4b634tplv-k3u1fbpfcp-watermark.png)
 
 通过 @Module 声明模块，其中 controllers 是控制器，只能被注入。
 
@@ -122,15 +122,15 @@ providers 里可以被注入，也可以注入别的对象，比如这里的 App
 
 然后在入口模块里跑起来：
 
-![](04-IOC解决了什么痛点问题？.assets/b8862d45d9c04adc98230c81042e9b4atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b8862d45d9c04adc98230c81042e9b4atplv-k3u1fbpfcp-watermark.png)
 
 那么 nest 就会从 AppModule 开始解析 class 上通过装饰器声明的依赖信息，自动创建和组装对象。
 
-![](04-IOC解决了什么痛点问题？.assets/5245830454164037a3001c6c4288a8b3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5245830454164037a3001c6c4288a8b3tplv-k3u1fbpfcp-watermark.png)
 
 所以 AppController 只是声明了对 AppService 的依赖，就可以调用它的方法了：
 
-![](04-IOC解决了什么痛点问题？.assets/1a0ad84c4cec43bc8c0bbbc2de99e8f5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1a0ad84c4cec43bc8c0bbbc2de99e8f5tplv-k3u1fbpfcp-watermark.png)
 
 nest 在背后自动做了对象创建和依赖注入的工作。
 
@@ -140,17 +140,17 @@ nest 还加了模块机制，可以把不同业务的 controller、service 等�
 nest g module other
 ```
 
-![](04-IOC解决了什么痛点问题？.assets/2ee471d1a60e4c428046a2dac1ff0b82tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2ee471d1a60e4c428046a2dac1ff0b82tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 会生成如下代码：
 
-![](04-IOC解决了什么痛点问题？.assets/d33f113a003b4738a5642240df83535etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d33f113a003b4738a5642240df83535etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 用 nest cli 的 generate 命令生成一个模块。
 
 会在 AppModule 里自动 imports 这个模块：
 
-![](04-IOC解决了什么痛点问题？.assets/49df422f1ac842f3b3b1f27089ef029ftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/49df422f1ac842f3b3b1f27089ef029ftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 当 import 别的模块后，那个模块 exports 的 provider 就可以在当前模块注入了。
 
@@ -160,29 +160,29 @@ nest g module other
 nest g service other
 ```
 
-![](04-IOC解决了什么痛点问题？.assets/41684f4682384465bc0a7697318bdbc8tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/41684f4682384465bc0a7697318bdbc8tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 会生成 Service 的代码：
 
-![](04-IOC解决了什么痛点问题？.assets/484501bfb1404c55a4ac311183782541tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/484501bfb1404c55a4ac311183782541tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 并自动添加到 OtherModule 的 providers 中：
 
-![](04-IOC解决了什么痛点问题？.assets/fc073d7985964d66ac58d02ad1dd50e4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fc073d7985964d66ac58d02ad1dd50e4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们改下 OtherService，添加一个方法：
 
-![](04-IOC解决了什么痛点问题？.assets/5c35a8d474b44d029d8ebbd465e22b7atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5c35a8d474b44d029d8ebbd465e22b7atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后在 OtherModule 里 exports：
 
-![](04-IOC解决了什么痛点问题？.assets/14a2fe1b44ed4373a1c619a8ba69a679tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/14a2fe1b44ed4373a1c619a8ba69a679tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 **那当 AppModule 引用了 OtherModule 之后，就可以注入它 exports 的 OtherService 了。**
 
 **当我们在项目中需要使用到其他模块的service中，其他模块需要将他的service导出，我们才能使用**
 
-![](04-IOC解决了什么痛点问题？.assets/7166b487dde24df6988e8358c0b1cd23tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/7166b487dde24df6988e8358c0b1cd23tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们在 AppService 里注入下：
 
@@ -209,12 +209,12 @@ export class AppService {
 npm run start:dev
 ```
 
-![](04-IOC解决了什么痛点问题？.assets/110accc85c7a409395c52f33f44ba9cetplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/110accc85c7a409395c52f33f44ba9cetplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 浏览器访问下，可以看到 AppModule 的 AppService 调用 OtherModule 的 OtherService 成功了：
 
-![](04-IOC解决了什么痛点问题？.assets/e6bea726dbab477da9cbeca914e296b2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e6bea726dbab477da9cbeca914e296b2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这就是 Nest 的 IoC 机制。
 
@@ -222,7 +222,7 @@ npm run start:dev
 
 如果我们没有exports导出OtherService，会报错（忽略名字）：
 
-![image-20241031222644634](04-IOC解决了什么痛点问题？.assets/image-20241031222644634.png)
+![image-20241031222644634](https://img.xiaojunnan.cn/image-20241031222644634.png)
 
 
 

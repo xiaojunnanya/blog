@@ -71,13 +71,13 @@ model Employee {
 
 这时候数据库就就有这两个表了：
 
-![](34-在Nest里集成Prisma.assets/c9dce99f9e864813855eecba63ed88a7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/c9dce99f9e864813855eecba63ed88a7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](34-在Nest里集成Prisma.assets/0c81ec506a8b4421bb748af4c2077f83tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/0c81ec506a8b4421bb748af4c2077f83tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 外键约束也创建好了：
 
-![](34-在Nest里集成Prisma.assets/ff8151898fa241e3acc44f4964299c6ftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ff8151898fa241e3acc44f4964299c6ftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 并且 migrate dev 还会生成 client 代码，接下来我们就可以直接来做 CRUD 了。
 
@@ -154,7 +154,7 @@ export class DepartmentService {
 
 输入 Prisma.Deparment 就会提示出来
 
-![](34-在Nest里集成Prisma.assets/ed0d441e0e0648e49f8f22a26e29c1eatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ed0d441e0e0648e49f8f22a26e29c1eatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 还有 EmployeeService：
 
@@ -185,7 +185,7 @@ export class EmployeeService {
 
 然后在 AppController 里注入这俩 service：
 
-![](34-在Nest里集成Prisma.assets/64bbe39372e04d8884c7a31b839ae9c6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/64bbe39372e04d8884c7a31b839ae9c6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 声明一个 create 的路由，里面创建一个 department，再创建一个 employee。
 
@@ -237,17 +237,17 @@ export class AppController {
 
 浏览器访问下 http://localhost:3000/create
 
-![](34-在Nest里集成Prisma.assets/97accd6e7c8844c4a2a108dfe1ed31b8tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/97accd6e7c8844c4a2a108dfe1ed31b8tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 生成了 2 条 insert 语句：
 
-![](34-在Nest里集成Prisma.assets/82fe7c328ea74a11919c048fd0c18ebetplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/82fe7c328ea74a11919c048fd0c18ebetplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 在 mysql workbench 里也可以看到插入的 2 条记录：
 
-![](34-在Nest里集成Prisma.assets/5a32a07bb02346e4ab1746333f0c3f0atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5a32a07bb02346e4ab1746333f0c3f0atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](34-在Nest里集成Prisma.assets/e75179a690674f8ca1cb536ec795c181tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e75179a690674f8ca1cb536ec795c181tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样，prisma 和 nest 的集成就完成了。
 

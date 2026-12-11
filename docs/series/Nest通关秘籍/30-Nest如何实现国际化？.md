@@ -20,7 +20,7 @@ keywords: [Nest]
 
 Nest 里做国际化用 [nestjs-i18n](https://www.npmjs.com/package/nestjs-i18n) 这个包：
 
-![](30-Nest如何实现国际化？.assets/9faf1d3a9f774c5880e13a926b01583etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9faf1d3a9f774c5880e13a926b01583etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们来试一下：`nest new i18n-test`
 
@@ -78,7 +78,7 @@ i18n/zh/test.json
 
 这里的国际化资源包要在 nest-cli.json 里配置下自动复制：
 
-![](30-Nest如何实现国际化？.assets/e64dcfd66198407db8bdf1e2c7c3d2d5tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e64dcfd66198407db8bdf1e2c7c3d2d5tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```json
 "assets": [
@@ -111,13 +111,13 @@ export class AppService {
 
 浏览器访问下：
 
-![](30-Nest如何实现国际化？.assets/df0739f9673e4e6d8c378b808acb5204tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/df0739f9673e4e6d8c378b808acb5204tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](30-Nest如何实现国际化？.assets/e4dda52d62f24b07b08046c039055993tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e4dda52d62f24b07b08046c039055993tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到，文案根据语言环境做了国际化。
 
-![](30-Nest如何实现国际化？.assets/9d0081d2a6f54b8f958d7033df709b06tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9d0081d2a6f54b8f958d7033df709b06tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 还有其他 resolver，比如根据自定义 header、cookie、accepet-language 的 header 等。
 
@@ -154,15 +154,15 @@ export class AppModule {}
 
 在 postman 里访问，添加一个 cookie：
 
-![](30-Nest如何实现国际化？.assets/d783876fb2e54190b628b0f53336d37dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d783876fb2e54190b628b0f53336d37dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](30-Nest如何实现国际化？.assets/66391fbf262d4e2fb125000d3037ab4atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/66391fbf262d4e2fb125000d3037ab4atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](30-Nest如何实现国际化？.assets/1d3073ca52394728b2f36a24b4970577tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1d3073ca52394728b2f36a24b4970577tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 再访问就变成了中文的：
 
-![](30-Nest如何实现国际化？.assets/61dc3d86dd2743c58014cc4d82a52602tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/61dc3d86dd2743c58014cc4d82a52602tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -172,7 +172,7 @@ export class AppModule {}
 
 比如 dto：
 
-![](30-Nest如何实现国际化？.assets/595877fedcf24d8a82748092cf7a565btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/595877fedcf24d8a82748092cf7a565btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 它并不在 IoC 容器里，没法注入 I18nService，怎么翻译这些文案呢？
 
@@ -206,7 +206,7 @@ export class CreateUserDto {
 
 校验 body 的错误需要全局启用 ValidationPipe：
 
-![](30-Nest如何实现国际化？.assets/73643f732d294c1d98add9d41cbae9bftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/73643f732d294c1d98add9d41cbae9bftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 app.useGlobalPipes(new ValidationPipe());
@@ -214,13 +214,13 @@ app.useGlobalPipes(new ValidationPipe());
 
 访问下：
 
-![](30-Nest如何实现国际化？.assets/fc4d50c68b0e4299b40dffabbef88178tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fc4d50c68b0e4299b40dffabbef88178tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 如果是英文网站，需要返回英文的错误信息，但是 dto 不在 IoC 容器里，不能注入 I18nService，怎么办呢？
 
 这时候可以用 nestjs-i18n 提供的 I18nValidationPipe 来替换 ValidationPipe。
 
-![](30-Nest如何实现国际化？.assets/afb0c3172f064f90803816c664066a9ftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/afb0c3172f064f90803816c664066a9ftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 import { NestFactory } from '@nestjs/core';
@@ -243,19 +243,19 @@ bootstrap();
 
 然后把 message 改为资源的 key：
 
-![](30-Nest如何实现国际化？.assets/9902db4009a74318a82353ae07209fc2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9902db4009a74318a82353ae07209fc2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 访问下：
 
-![](30-Nest如何实现国际化？.assets/e11cf0e3dbc642ac805386963b737ee4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e11cf0e3dbc642ac805386963b737ee4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到，key 被替换成了具体的文案。
 
 把 cookie 里的 lang 改为 en：
 
-![](30-Nest如何实现国际化？.assets/e2df78660c8a45d5b9c20b9713ae741atplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e2df78660c8a45d5b9c20b9713ae741atplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](30-Nest如何实现国际化？.assets/e5a87d5189204fd78b954f92f08afc81tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e5a87d5189204fd78b954f92f08afc81tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 文案也换成了英文。
 
@@ -304,11 +304,11 @@ export class CreateUserDto {
 
 再次访问下：
 
-![](30-Nest如何实现国际化？.assets/32c7a1eb880249ddbc853b1bf2089f45tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/32c7a1eb880249ddbc853b1bf2089f45tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](30-Nest如何实现国际化？.assets/76345cc215b34ea8a7665f5f89c138betplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/76345cc215b34ea8a7665f5f89c138betplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](30-Nest如何实现国际化？.assets/d6c7049f525c4b24b4f5e3a93f2b6cd9tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d6c7049f525c4b24b4f5e3a93f2b6cd9tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 中文环境返回中文文案、英文环境返回英文文案，这样就实现了国际化。
 
@@ -320,11 +320,11 @@ export class CreateUserDto {
 
 文案里可以填占位符：
 
-![](30-Nest如何实现国际化？.assets/9348b4b337514c8b831b5f23fd5fdf3etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9348b4b337514c8b831b5f23fd5fdf3etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后用的时候传入参数：
 
-![](30-Nest如何实现国际化？.assets/d48b5db4e9ca4628930b4105580800a3tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d48b5db4e9ca4628930b4105580800a3tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 @MinLength(6, {
@@ -336,13 +336,13 @@ export class CreateUserDto {
 
 试一下：
 
-![](30-Nest如何实现国际化？.assets/1e4b0f2ea4694f8da9c7dfc82cae1f6ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1e4b0f2ea4694f8da9c7dfc82cae1f6ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 I18nService 的 api 同样支持这个：
 
 加一下占位符：
 
-![](30-Nest如何实现国际化？.assets/fd70859382a24e1e94aea05153727063tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fd70859382a24e1e94aea05153727063tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后用的时候传入 args：
 
@@ -367,7 +367,7 @@ export class AppService {
 }
 ```
 
-![](30-Nest如何实现国际化？.assets/ecb83c9a4c1544bba6bff65953f9d578tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ecb83c9a4c1544bba6bff65953f9d578tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 案例代码上传了[小册仓库](https://github.com/QuarkGluonPlasma/nestjs-course-code/tree/main/i18n-test)
 

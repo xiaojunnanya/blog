@@ -32,7 +32,7 @@ Node 里怎么打印日志呢？
 
 它是 Node 最流行的日志框架，[npm 官网](https://www.npmjs.com/package/winston)上可以看到每周千万级的下载量：
 
-![](20-为什么Node里要用Winston打印日志？.assets/3a0d65f5b90548bfaa4c5ac12a888697tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/3a0d65f5b90548bfaa4c5ac12a888697tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 那 winston 都有什么功能？怎么用呢？
 
@@ -44,7 +44,7 @@ cd winston-test
 npm init -y
 ```
 
-![](20-为什么Node里要用Winston打印日志？.assets/642f73bedb39404aaebab2522cd2f7fetplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/642f73bedb39404aaebab2522cd2f7fetplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 先创建个项目。
 
@@ -83,13 +83,13 @@ transports：日志的传输方式
 
 在 package.json 里指定 type 为 module，也就是所有代码都是 es module 的：
 
-![](20-为什么Node里要用Winston打印日志？.assets/6e342e670838498b8f1b1a42dc913bedtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6e342e670838498b8f1b1a42dc913bedtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样代码里就可以直接用 import、export 这些语法了。
 
 用 node 跑一下：`node index.js`
 
-![](20-为什么Node里要用Winston打印日志？.assets/5ea61bd0d0cf45e6b0f31ade40551308tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5ea61bd0d0cf45e6b0f31ade40551308tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到控制台和文件里都有了打印的日志。
 
@@ -97,7 +97,7 @@ transports：日志的传输方式
 
 会在后面追加：
 
-![](20-为什么Node里要用Winston打印日志？.assets/527f2f4f626948e6bc30fb40e6ae038ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/527f2f4f626948e6bc30fb40e6ae038ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 那么问题来了，如果所有日志都写在一个文件里，那这个文件最终会不会特别大？
 
@@ -107,21 +107,21 @@ transports：日志的传输方式
 
 不用担心，winston 支持按照大小自动分割文件：
 
-![](20-为什么Node里要用Winston打印日志？.assets/a4f8daa3082c4ff3a323e2a9c60ecef1tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/a4f8daa3082c4ff3a323e2a9c60ecef1tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们指定 maxsize 为 1024 字节，也就是 1kb。
 
 然后再跑几次：
 
-![](20-为什么Node里要用Winston打印日志？.assets/4b0e054204ef45438c81d714c76c0515tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/4b0e054204ef45438c81d714c76c0515tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 大概跑了 10 次左右，出现了第二个文件：
 
-![](20-为什么Node里要用Winston打印日志？.assets/d3d388d3363547be863123c531bdba92tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d3d388d3363547be863123c531bdba92tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 而这时第一个日志文件刚好是 1kb：
 
-![](20-为什么Node里要用Winston打印日志？.assets/1ec72c1f41154446827eaa063bd5435etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/1ec72c1f41154446827eaa063bd5435etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这就是根据大小自动分割日志文件的功能。
 
@@ -137,7 +137,7 @@ transports：日志的传输方式
 
 在 [winston 文档](https://github.com/winstonjs/winston/blob/HEAD/docs/transports.md#winston-core)里可以看到有很多 Transport：
 
-![](20-为什么Node里要用Winston打印日志？.assets/ea5db55345e24f0bb77ddc3c37d37ba3tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ea5db55345e24f0bb77ddc3c37d37ba3tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 Console、File、Http、Stream 这几个 Transport 是内置的。
 
@@ -183,7 +183,7 @@ logger.debug(66666666);
 
 指定文件名里的日志格式包含分钟，所以不同的分钟打印的日志会写入不同文件里：
 
-![](20-为什么Node里要用Winston打印日志？.assets/33f0cb082f31458e988525910787d0fbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/33f0cb082f31458e988525910787d0fbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这就达到了滚动日志的效果。
 
@@ -197,7 +197,7 @@ logger.debug(66666666);
 
 添加一个路由：
 
-![](20-为什么Node里要用Winston打印日志？.assets/b9627e64fdb34e36a2bc0ae411bbb06btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b9627e64fdb34e36a2bc0ae411bbb06btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 @Post('log')
@@ -240,9 +240,9 @@ logger.debug(66666666);
 node ./index.js
 ```
 
-![](20-为什么Node里要用Winston打印日志？.assets/e78108e221b74dcf81e7551f990e49b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e78108e221b74dcf81e7551f990e49b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](20-为什么Node里要用Winston打印日志？.assets/9b39035003c343b7a6d31e89a3a6576ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9b39035003c343b7a6d31e89a3a6576ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 nest 服务收到了传过来的日志。
 
@@ -279,19 +279,19 @@ logger.debug(66666666);
 
 效果就是只有一个 file 的 transport：
 
-![](20-为什么Node里要用Winston打印日志？.assets/4e4a9ad955fb498182bda9231b0dd581tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/4e4a9ad955fb498182bda9231b0dd581tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 再就是日志级别，winston 有 6 种级别的日志：
 
-![](20-为什么Node里要用Winston打印日志？.assets/5577d07cbe21459f9b4fffcba5443e7btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5577d07cbe21459f9b4fffcba5443e7btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 从上往下，重要程度依次降低。
 
 比如当你指定 level 是 info 时，那 info、warn、error 的日志会输出，而 http、debug 这些不会。
 
-![](20-为什么Node里要用Winston打印日志？.assets/65d7eba57be74bb4a295117aa74a0b89tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/65d7eba57be74bb4a295117aa74a0b89tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](20-为什么Node里要用Winston打印日志？.assets/38f5993e89a44ae08d6d38512d7a62f4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/38f5993e89a44ae08d6d38512d7a62f4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 日志级别的功能虽然简单，但却是很实用的功能。
 
@@ -299,28 +299,28 @@ logger.debug(66666666);
 
 simple：
 
-![](20-为什么Node里要用Winston打印日志？.assets/8399f03b559e4d35ab022d17bec48d48tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/8399f03b559e4d35ab022d17bec48d48tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 json：
-![](20-为什么Node里要用Winston打印日志？.assets/f1a86f51a19b4aedb73ca853a4d49b7dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f1a86f51a19b4aedb73ca853a4d49b7dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 prettyPrint（比 json 的格式多了一些空格）：
 
-![](20-为什么Node里要用Winston打印日志？.assets/eff507e4696e453eaa6f10d272bf2bc4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/eff507e4696e453eaa6f10d272bf2bc4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 用 combine 组合 timestamp 和 json：
 
-![](20-为什么Node里要用Winston打印日志？.assets/9740fb3f13414789884fb2d615676d25tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9740fb3f13414789884fb2d615676d25tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 或者再组合个 label：
 
-![](20-为什么Node里要用Winston打印日志？.assets/f453f0e45de044509a7de965edefdd15tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f453f0e45de044509a7de965edefdd15tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 加上个标签，再搜索相关日志就方便多了。
 
 彩色：
 
-![](20-为什么Node里要用Winston打印日志？.assets/61e3762babce4aa681dc2d132b825ee5tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/61e3762babce4aa681dc2d132b825ee5tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 通过这些，就可以指定各种日志格式。
 
@@ -355,9 +355,9 @@ logger.debug(66666666);
 
 每个 transport 单独指定 format 就好了。
 
-![](20-为什么Node里要用Winston打印日志？.assets/9ba9e0e9c4ac47a5a1563c3bc2e6dce1tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9ba9e0e9c4ac47a5a1563c3bc2e6dce1tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](20-为什么Node里要用Winston打印日志？.assets/50cea20a3307415c8ba1369094ead62btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/50cea20a3307415c8ba1369094ead62btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 那如果我有的日志只想 console，而有的日志希望写入文件，而且配置都不同呢？
 
@@ -406,9 +406,9 @@ logger2.info('yyyy');
 
 然后分别用不同的 logger 来打印日志。
 
-![](20-为什么Node里要用Winston打印日志？.assets/ee8252d81b5b4d6fbacdaa32eded9861tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ee8252d81b5b4d6fbacdaa32eded9861tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](20-为什么Node里要用Winston打印日志？.assets/eb3fa4aba52e4e54bb7059e8317c89cbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/eb3fa4aba52e4e54bb7059e8317c89cbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样，项目中有不同的日志需求的时候，就可以创建多个 logger 实例。
 
@@ -439,7 +439,7 @@ logger.debug(66666666);
 
 跑一下，可以看到错误日志被输出到了 error.log
 
-![](20-为什么Node里要用Winston打印日志？.assets/05be437a9ab24732a2c04d0b57e8bd5dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/05be437a9ab24732a2c04d0b57e8bd5dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 除了 error 外，Promise 的未捕获异常也可以指定如何处理日志：
 
@@ -468,7 +468,7 @@ logger.error('东东东东东东东东');
 logger.debug(66666666);
 ```
 
-![](20-为什么Node里要用Winston打印日志？.assets/50ec5aff43824a1ba3df19fefa42aca6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/50ec5aff43824a1ba3df19fefa42aca6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这些就是 winston 的主要功能了。
 

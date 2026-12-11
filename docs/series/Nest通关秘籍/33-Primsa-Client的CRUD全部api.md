@@ -49,15 +49,15 @@ test1();
 
 所以，这里的 id、email 都可以：
 
-![](33-Primsa-Client的CRUD全部api.assets/af97ee8cd6824c95a5d0499111c25b4btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/af97ee8cd6824c95a5d0499111c25b4btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 跑一下试试：`npx ts-node ./src/index.ts`
 
-![](33-Primsa-Client的CRUD全部api.assets/c17ddadffce045acb1d4f36d59812191tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/c17ddadffce045acb1d4f36d59812191tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 但是如果指定 name 就不行了：
 
-![](33-Primsa-Client的CRUD全部api.assets/ecd8795097a44959ad84f2ffab871bb0tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ecd8795097a44959ad84f2ffab871bb0tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 因为通过 name 来查并不能保证记录唯一。
 
@@ -87,7 +87,7 @@ async function test1() {
 
 比如我通过 select 指定返回 id、email：
 
-![](33-Primsa-Client的CRUD全部api.assets/7c1252b339db4a27a55025ddae309849tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/7c1252b339db4a27a55025ddae309849tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 那结果里就只包含这两个字段。
 
@@ -124,7 +124,7 @@ async function test2() {
 test2();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/87f289e0f283403e992e1c3feb48f517tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/87f289e0f283403e992e1c3feb48f517tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 再换成 findUniqueOrThrow 试试：
 
@@ -154,7 +154,7 @@ test2();
 
 如果没找到会抛异常：
 
-![](33-Primsa-Client的CRUD全部api.assets/d9eec40cb4e445bebf8b878abc741d66tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d9eec40cb4e445bebf8b878abc741d66tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -196,7 +196,7 @@ test3();
 
 跑一下：`npx ts-node ./src/index.ts`
 
-![](33-Primsa-Client的CRUD全部api.assets/9f77efa5cabd4110ac425ce293950368tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9f77efa5cabd4110ac425ce293950368tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后再加个分页，取从第 2 条开始的 3 条。
 
@@ -220,7 +220,7 @@ async function test3() {
 
 下标是从 0 开始的，所以是这三条：
 
-![](33-Primsa-Client的CRUD全部api.assets/b7f029c71fc64398a24adcd2cfc3937ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b7f029c71fc64398a24adcd2cfc3937ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 当然，你可以再加上 select 指定返回的字段：
 
@@ -246,7 +246,7 @@ async function test3() {
 }
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/619979abd71149e9a279a21ce941ccddtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/619979abd71149e9a279a21ce941ccddtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 你会发现熟练 sql 之后，这些 api 用起来都很自然，过一遍就会了。
 
@@ -279,11 +279,11 @@ async  function test4() {
 test4();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/8a3d3aa449a440dfbc5946c0aafd6af2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/8a3d3aa449a440dfbc5946c0aafd6af2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 此外，where 条件这里可以指定的更细致：
 
-![](33-Primsa-Client的CRUD全部api.assets/239d3681eed74917b35e7d0cf38f3926tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/239d3681eed74917b35e7d0cf38f3926tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 contains 是包含，endsWith 是以什么结尾
 
@@ -317,11 +317,11 @@ test5();
 
 它同样也可以通过 select 指定插入之后再查询出来的字段。
 
-![](33-Primsa-Client的CRUD全部api.assets/c63f821b7a9845e385f3bb4b74c8ccb7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/c63f821b7a9845e385f3bb4b74c8ccb7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 createMany 我们用过，这里就不测了：
 
-![](33-Primsa-Client的CRUD全部api.assets/c94f7b2748f9498787cd63dd828c6025tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/c94f7b2748f9498787cd63dd828c6025tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -349,7 +349,7 @@ test6();
 
 跑一下：`npx ts-node ./src/index.ts`
 
-![](33-Primsa-Client的CRUD全部api.assets/b559edb67e0247a78566066a68a39d19tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b559edb67e0247a78566066a68a39d19tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到，打印了 3 条 sql：
 
@@ -359,7 +359,7 @@ updateMany 自然是更新多条记录。
 
 比如你想更新所有邮箱包含 xx.com 的记录为 666@xx.com
 
-![](33-Primsa-Client的CRUD全部api.assets/4d5f1d297acf42f28f220bff549b3442tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/4d5f1d297acf42f28f220bff549b3442tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 用 update 会报错，它只是用来更新单条记录的，需要指定 id 或者有唯一索引的列。
 
@@ -381,11 +381,11 @@ async function test7() {
 test7();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/d2ae34da887644228b96e35065eed5b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d2ae34da887644228b96e35065eed5b4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 在 mysql workbench 里可以看到，确实改了：
 
-![](33-Primsa-Client的CRUD全部api.assets/b450063af6f443cbbe3148db3cab91c0tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b450063af6f443cbbe3148db3cab91c0tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -414,15 +414,15 @@ test8();
 
 第一次跑执行的是 insert：
 
-![](33-Primsa-Client的CRUD全部api.assets/2f322a5842c748c6a325970c04f0163etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2f322a5842c748c6a325970c04f0163etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/2a1c34df17d94668988ed26cdf77c744tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2a1c34df17d94668988ed26cdf77c744tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 第二次跑就是 update 了：
 
-![](33-Primsa-Client的CRUD全部api.assets/570a0212a0284695b4941bb4a4d298betplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/570a0212a0284695b4941bb4a4d298betplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/b69089861bf14b349c213a15fa6e3bcatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/b69089861bf14b349c213a15fa6e3bcatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -448,11 +448,11 @@ async function test9() {
 test9();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/9f00108df717445488fe1cdc11245e0ftplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9f00108df717445488fe1cdc11245e0ftplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到有两条 delete 语句。
 
-![](33-Primsa-Client的CRUD全部api.assets/a15026f6da7d4dabb5f9127292d03ceetplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![](https://img.xiaojunnan.cn/a15026f6da7d4dabb5f9127292d03ceetplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 可以看到 3 条记录都被删除了。
 
@@ -483,7 +483,7 @@ async function test10() {
 test10();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/57fb1afa9463410eb26ed5daa5b05406tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/57fb1afa9463410eb26ed5daa5b05406tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 把 findMany 改为 count 就是这样了：
 
@@ -506,7 +506,7 @@ async function test10() {
 test10();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/fa3e688b042c4f6ea6c5ef3bd8e12e5etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fa3e688b042c4f6ea6c5ef3bd8e12e5etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -521,7 +521,7 @@ aggregate 是统计相关的。
 
 改一下 model：
 
-![](33-Primsa-Client的CRUD全部api.assets/2661d3c4f5444433972546f4f499e7f4tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2661d3c4f5444433972546f4f499e7f4tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```
 model Aaa {
@@ -538,11 +538,11 @@ model Aaa {
 npx prisma migrate dev --name bbb
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/fc6ee6e6538f43b8b850f06d452b21c2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fc6ee6e6538f43b8b850f06d452b21c2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 对应的 sql 如下：
 
-![](33-Primsa-Client的CRUD全部api.assets/d282df2c9837454d825e4d8f6d6fc642tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/d282df2c9837454d825e4d8f6d6fc642tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 然后我们用代码改一下：
 
@@ -569,11 +569,11 @@ async function test11() {
 test11();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/96087511c92d41aa86ef7457be55fb44tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/96087511c92d41aa86ef7457be55fb44tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 在 mysql workbench 里刷新下，可以看到确实改了：
 
-![](33-Primsa-Client的CRUD全部api.assets/f4ff325c8e714542a3e24cac64bde57etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f4ff325c8e714542a3e24cac64bde57etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 接下来就可以测试 aggregate 方法了：
 
@@ -605,7 +605,7 @@ test12();
 
 跑一下：
 
-![](33-Primsa-Client的CRUD全部api.assets/ba51d2dc388d4765b132bdc9baacc2d6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ba51d2dc388d4765b132bdc9baacc2d6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到返回的最大值、最小值、计数、平均值，都是对的。
 
@@ -643,11 +643,11 @@ test13();
 就是按照 email 分组，过滤出平均年龄大于 2 的分组，计算年龄总和返回。
 
 结果如下：
-![](33-Primsa-Client的CRUD全部api.assets/9859da852ff044d1bca8e1b2d44b7b12tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9859da852ff044d1bca8e1b2d44b7b12tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 因为 age 大于 2 的就 2 条，然后算平均值、计数，就是上面的结果了：
 
-![](33-Primsa-Client的CRUD全部api.assets/3cf5f033140f44cd8132804fa0044d04tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/3cf5f033140f44cd8132804fa0044d04tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -691,13 +691,13 @@ model Employee {
 
 生成了 client 代码，还有 sql 文件。
 
-![](33-Primsa-Client的CRUD全部api.assets/a129c832d88b4cd1ae85015353b95a20tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/a129c832d88b4cd1ae85015353b95a20tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 数据库中也多了这 2 个表：
 
-![](33-Primsa-Client的CRUD全部api.assets/55197603cc2d40a089abacdd197abea1tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/55197603cc2d40a089abacdd197abea1tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/9f087fe832374ad8b88c5f9e684e350ctplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/9f087fe832374ad8b88c5f9e684e350ctplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 然后来写下 client 的 crud 代码。
 
@@ -786,23 +786,23 @@ test1();
 
 插入关联 model 的数据的时候，也是用 create 指定：
 
-![](33-Primsa-Client的CRUD全部api.assets/634ccb2291f44010a91f42fad5191a15tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/634ccb2291f44010a91f42fad5191a15tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 测试下：`npx ts-node ./src/index.ts`
 
-![](33-Primsa-Client的CRUD全部api.assets/99422760137c4c939fd32afd811a17b8tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/99422760137c4c939fd32afd811a17b8tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 在 mysql workbench 里看下结果：
 
-![](33-Primsa-Client的CRUD全部api.assets/e20e8a26e5254d6aadcaea6853bcd75etplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/e20e8a26e5254d6aadcaea6853bcd75etplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/393d9cb0043f4d2eb89d4e90687e6887tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/393d9cb0043f4d2eb89d4e90687e6887tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 确实，数据都被正确插入了。
 
 当然，你也可以用这种写法：
 
-![](33-Primsa-Client的CRUD全部api.assets/d6fde3edfc2b49e3b2194a0d2ece5e6atplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/d6fde3edfc2b49e3b2194a0d2ece5e6atplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 ```javascript
 async function test2() {
@@ -833,13 +833,13 @@ test2();
 
 跑一下：
 
-![](33-Primsa-Client的CRUD全部api.assets/86cba5416ddc402c9d29b8f0d01ceb4atplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/86cba5416ddc402c9d29b8f0d01ceb4atplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 效果一样：
 
-![](33-Primsa-Client的CRUD全部api.assets/394a883a6ee04d4499305daa12653dactplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/394a883a6ee04d4499305daa12653dactplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/8a4e6050a5af47b3aaafd7820f7959catplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/8a4e6050a5af47b3aaafd7820f7959catplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 
 
@@ -897,7 +897,7 @@ include 还可以指定 where 等查询的参数，进一步过滤。
 
 可以看到，都能正确查出关联数据：
 
-![](33-Primsa-Client的CRUD全部api.assets/483173bf0da443ada07efb5a0dc36b61tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/483173bf0da443ada07efb5a0dc36b61tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 
 
@@ -933,23 +933,23 @@ test4();
 
 跑一下：
 
-![](33-Primsa-Client的CRUD全部api.assets/ef0fdb1edee04269a19ffe5d9bab87cetplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/ef0fdb1edee04269a19ffe5d9bab87cetplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 在 mysql workbench 里可以看到，id 为 1 的 department 更新了：
 
-![](33-Primsa-Client的CRUD全部api.assets/f714834fc2ee442b8daee35721af79bdtplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/f714834fc2ee442b8daee35721af79bdtplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 关联插入了一条 employee 的记录：
 
-![](33-Primsa-Client的CRUD全部api.assets/b95da0f1b5624d1a84b72e659dbd33d4tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/b95da0f1b5624d1a84b72e659dbd33d4tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/d8fe049ad64a4c53ae8ad7e66705aee9tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/d8fe049ad64a4c53ae8ad7e66705aee9tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 更新 department 的时候，除了可以插入 empolyee 的数据，也可以和别的 empolyee 建立关联。
 
 比如 id 为 4 的 empolyee：
 
-![](33-Primsa-Client的CRUD全部api.assets/8cbfe2b5b54b4bd48b4aae7306894b6ctplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/8cbfe2b5b54b4bd48b4aae7306894b6ctplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 现在他关联的是 id 为 2 的 department。
 
@@ -977,15 +977,15 @@ async function test5() {
 test5();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/45b36288047e45b185047c5913776413tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/45b36288047e45b185047c5913776413tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 跑一下：
 
-![](33-Primsa-Client的CRUD全部api.assets/502561f1da854860b6baf9a8159191d7tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/502561f1da854860b6baf9a8159191d7tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 刷新可以看到，id 为 4 的 employee 关联的 department 就变了：
 
-![](33-Primsa-Client的CRUD全部api.assets/d001d81bf504470792dd59b534139231tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/d001d81bf504470792dd59b534139231tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 如果是某个 id 的数据存在就 connect，不存在就 create 呢？
 
@@ -1020,19 +1020,19 @@ test6();
 
 第一次跑，执行的是 insert：
 
-![](33-Primsa-Client的CRUD全部api.assets/3d7ca69a88d64e40bb52bf841560fd2ctplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/3d7ca69a88d64e40bb52bf841560fd2ctplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/624fbc54470b4f1fb349cdfc8c13aee0tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/624fbc54470b4f1fb349cdfc8c13aee0tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 第二次跑，就是 update 了：
 
-![](33-Primsa-Client的CRUD全部api.assets/8d52d7347cdc4d0280cb3a54f30561batplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/8d52d7347cdc4d0280cb3a54f30561batplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 也就是说，update 的时候可以通过 create、connect、connectOrCreate 来插入新的关联 model 的记录或者关联已有的记录。
 
 当然，create 的时候也可以这样：
 
-![](33-Primsa-Client的CRUD全部api.assets/c53b43c1124444939e8ed8bcf99ef7b7tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/c53b43c1124444939e8ed8bcf99ef7b7tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 效果一样，就不一个个测试了。
 
@@ -1057,9 +1057,9 @@ async function test7() {
 test7();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/767766da6f174af2a443da2fdb9a75c7tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/767766da6f174af2a443da2fdb9a75c7tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
-![](33-Primsa-Client的CRUD全部api.assets/f916a94bfa2745648c0b6c3ba2f94e7dtplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/f916a94bfa2745648c0b6c3ba2f94e7dtplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 这就是多个 model 关联时的 CRUD。
 
@@ -1079,7 +1079,7 @@ async function test8() {
 test8();
 ```
 
-![](33-Primsa-Client的CRUD全部api.assets/0c7d176c1f8444d0975bc83e700e67a3tplv-k3u1fbpfcp-jj-mark3024000q75.png)
+![](https://img.xiaojunnan.cn/0c7d176c1f8444d0975bc83e700e67a3tplv-k3u1fbpfcp-jj-mark3024000q75.png)
 
 这样，当上面的 api 都不能满足需求的时候，你就可以直接执行 sql。
 

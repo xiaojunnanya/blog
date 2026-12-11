@@ -23,7 +23,7 @@ keywords: [Nest]
 
 这些路由在 Controller 里声明：
 
-![](01-Nest基础概念扫盲.assets/f017e924c90f46228618d0e20a0effcatplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f017e924c90f46228618d0e20a0effcatplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 在 class 上和它方法的方法上加上 @Controller、@Get、@Post 的装饰器就可以了。
 
@@ -37,15 +37,15 @@ post 的请求体，get 的请求参数，都可以通过装饰来取：
 
 通过 @Param 取 url 中的参数，比如 /user/111 里的 111
 
-![](01-Nest基础概念扫盲.assets/7b135637ad744d50bf22f33dd50d30cbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/7b135637ad744d50bf22f33dd50d30cbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 通过 @Query 来取 url 中的 query 参数，比如 /user/xx?id=222 里的 222
 
-![](01-Nest基础概念扫盲.assets/fa74c86359d94222ab8c248c971fc288tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/fa74c86359d94222ab8c248c971fc288tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 通过 @Body 取 /book/create 的请求体内容：
 
-![](01-Nest基础概念扫盲.assets/447dc9f84f8a4db997faa3868ecef453tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/447dc9f84f8a4db997faa3868ecef453tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -53,7 +53,7 @@ post 的请求体，get 的请求参数，都可以通过装饰来取：
 
 我们会通过 dto （data transfer object）来接收。
 
-![](01-Nest基础概念扫盲.assets/447dc9f84f8a4db997faa3868ecef453tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/447dc9f84f8a4db997faa3868ecef453tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -81,7 +81,7 @@ post 的请求体，get 的请求参数，都可以通过装饰来取：
 
 所以，Nest 有了模块的划分，每个模块里都包含 controller 和 service：
 
-![image-20241030105319618](01-Nest基础概念扫盲.assets/image-20241030105319618.png)
+![image-20241030105319618](https://img.xiaojunnan.cn/image-20241030105319618.png)
 
 通过 @Module 声明模块，它包含 controllers 和 providers。
 
@@ -111,7 +111,7 @@ providers 里可以被注入，也可以注入别的对象，比如AppService。
 
 比如这个 UserController 依赖了 JwtService，那只需要通过 @Inject 声明依赖，然后就可以在方法里用了：
 
-![](01-Nest基础概念扫盲.assets/6a1bb8c36f574fbeb7fcbf3982269b8dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6a1bb8c36f574fbeb7fcbf3982269b8dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 运行的时候会自动查找这个 JwtServcie 的实例来注入。
 
@@ -123,13 +123,13 @@ providers 里可以被注入，也可以注入别的对象，比如AppService。
 
 provider 有很多种写法，默认的`providers: [BookService]` 只是一种简化的写法，还可以直接 useValue 创建，通过 useFactory 创建等。
 
-![](01-Nest基础概念扫盲.assets/e617a1d5c062479f806f1b8489fa3a74tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/e617a1d5c062479f806f1b8489fa3a74tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
 刚才提到了 IoC 会自动从容器中查找实例来注入，注入的方式有两种：属性注入和构造器注入。
 
-![](01-Nest基础概念扫盲.assets/c4f2f3a24e07430787a4478ccca89704tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/c4f2f3a24e07430787a4478ccca89704tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -167,7 +167,7 @@ provider 有很多种写法，默认的`providers: [BookService]` 只是一种�
 
 每个模块都会包含 controller、service、module、dto、entities 这些东西：
 
-![](01-Nest基础概念扫盲.assets/23e5423fbe7a4aa0a97f0313d9427c53tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/23e5423fbe7a4aa0a97f0313d9427c53tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 - controller 是处理路由，解析请求参数的。
 - service 是处理业务逻辑的，比如操作数据库。
@@ -197,7 +197,7 @@ provider 有很多种写法，默认的`providers: [BookService]` 只是一种�
 
 nest 应用跑起来后，会从 AppModule 开始解析，初始化 IoC 容器，加载所有的 service 到容器里，然后解析 controller 里的路由，接下来就可以接收请求了。
 
-![image-20241030110822401](01-Nest基础概念扫盲.assets/image-20241030110822401.png)
+![image-20241030110822401](https://img.xiaojunnan.cn/image-20241030110822401.png)
 
 
 
@@ -209,19 +209,19 @@ controller 接收请求参数，交给 model 处理（model 就是处理 service
 
 这种在 Nest 提供了 AOP （Aspect Oriented Programming 面向切面编程）的机制
 
-![image-20241030110807948](01-Nest基础概念扫盲.assets/image-20241030110807948.png)
+![image-20241030110807948](https://img.xiaojunnan.cn/image-20241030110807948.png)
 
 
 
 具体来说，有 Middleware、Guard、Interceptor、Pipe、Exception Filter 这五种。
 
-![image-20241030110912421](01-Nest基础概念扫盲.assets/image-20241030110912421.png)
+![image-20241030110912421](https://img.xiaojunnan.cn/image-20241030110912421.png)
 
 它们都是在目标 controller 的 handler 前后，额外加一段逻辑的。
 
 比如你可以通过 interceptor 实现请求到响应的时间的记录：
 
-![](01-Nest基础概念扫盲.assets/350ebe2f02564227b512515d58f07afctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/350ebe2f02564227b512515d58f07afctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 
 
@@ -229,7 +229,7 @@ controller 接收请求参数，交给 model 处理（model 就是处理 service
 
 不适合，这种通用逻辑应该通过 interceptor 等方式抽离出来，然后需要用的时候在 controller 上声明一下：
 
-![](01-Nest基础概念扫盲.assets/aad3cc76e57246f9811b06d9865314d2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/aad3cc76e57246f9811b06d9865314d2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 当然后续也会有全局注入的方式
 

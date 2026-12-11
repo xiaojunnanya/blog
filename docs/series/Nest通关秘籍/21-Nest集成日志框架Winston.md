@@ -42,7 +42,7 @@ export class MyLogger implements LoggerService {
 
 然后在 main.ts 里引入：
 
-![](21-Nest集成日志框架Winston.assets/832f3c922d9a42ec9c72f4f3e6ae1e15tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/832f3c922d9a42ec9c72f4f3e6ae1e15tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 app.useLogger(new MyLogger());
@@ -54,19 +54,19 @@ app.useLogger(new MyLogger());
 npm run start:dev
 ```
 
-![](21-Nest集成日志框架Winston.assets/63a4ccef41024896984cc364a8ddae11tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/63a4ccef41024896984cc364a8ddae11tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 现在的 logger 就换成我们自己的了。
 
 然后在 AppController 里添加 logger：
 
-![](21-Nest集成日志框架Winston.assets/7f85411fb623487294b99ea259f8f329tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/7f85411fb623487294b99ea259f8f329tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 浏览器访问下：
 
-![](21-Nest集成日志框架Winston.assets/6a60d5d558794fe7b448267881887987tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6a60d5d558794fe7b448267881887987tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![](21-Nest集成日志框架Winston.assets/139cd0a1b1dd4178b250a24b12e85164tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/139cd0a1b1dd4178b250a24b12e85164tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样就完成了 logger 的自定义。
 
@@ -115,7 +115,7 @@ export class MyLogger implements LoggerService {
 
 再跑下：
 
-![](21-Nest集成日志框架Winston.assets/a6d7b41086534c52984e9b820425b72dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/a6d7b41086534c52984e9b820425b72dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 现在的日志就是 winston 的了。
 
@@ -188,13 +188,13 @@ export class MyLogger implements LoggerService {
 
 效果是这样的：
 
-![](21-Nest集成日志框架Winston.assets/5586d8f5b4cd4305bea2797bf2e459detplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/5586d8f5b4cd4305bea2797bf2e459detplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 是不是和 nest 原本的日志很像了？
 
 然后我们再加一个 File 的 transport。
 
-![](21-Nest集成日志框架Winston.assets/9db123bf4e974ca7a6e3cb0cf3ce8056tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/9db123bf4e974ca7a6e3cb0cf3ce8056tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 指定为 json 格式，加上时间戳：
 
@@ -211,17 +211,17 @@ new transports.File({
 
 console 的日志是这样的：
 
-![](21-Nest集成日志框架Winston.assets/f5a4bb470c244503ac0a6d9cd4cc6dc6tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/f5a4bb470c244503ac0a6d9cd4cc6dc6tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 file 的日志是这样的：
 
-![](21-Nest集成日志框架Winston.assets/ecb310931904490f8569e929cd5334fetplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ecb310931904490f8569e929cd5334fetplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样，我们就完成了 nest 和 winston 的集成。
 
 我们还可以进一步把它封装成一个动态模块。
 
-![](21-Nest集成日志框架Winston.assets/6e3b134ef6834e20af7011c1ddb674f2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/6e3b134ef6834e20af7011c1ddb674f2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 import { DynamicModule, Global, Module } from '@nestjs/common';
@@ -258,7 +258,7 @@ export class WinstonModule {
 
 这里的 MyLogger 是之前那个复制过来的，但需要改一下 constructor：
 
-![](21-Nest集成日志框架Winston.assets/064e62df7d7549fab47b1074d919548etplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/064e62df7d7549fab47b1074d919548etplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 constructor(options) {    
@@ -268,7 +268,7 @@ constructor(options) {
 
 然后在 AppModule 引入下：
 
-![](21-Nest集成日志框架Winston.assets/ad440d150d934da7aa711b62dce8e17dtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/ad440d150d934da7aa711b62dce8e17dtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 import { Module } from '@nestjs/common';
@@ -313,7 +313,7 @@ export class AppModule {}
 
 之后改一下 main.ts 里用的 logger：
 
-![](21-Nest集成日志框架Winston.assets/42d162c402d144e3b2f7d5f9268ef399tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/42d162c402d144e3b2f7d5f9268ef399tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 ```javascript
 app.useLogger(app.get(WINSTON_LOGGER_TOKEN));
@@ -321,11 +321,11 @@ app.useLogger(app.get(WINSTON_LOGGER_TOKEN));
 
 功能正常：
 
-![](21-Nest集成日志框架Winston.assets/2241720859204baaaf86b519c85e3273tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/2241720859204baaaf86b519c85e3273tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 只不过现在就没必要每次都 new 了：
 
-![](21-Nest集成日志框架Winston.assets/06cd31d3fde048e199b09f19a550c9f2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![](https://img.xiaojunnan.cn/06cd31d3fde048e199b09f19a550c9f2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 改成 inject 的方式，始终使用同一个实例，性能更好：
 

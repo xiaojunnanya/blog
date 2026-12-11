@@ -72,11 +72,11 @@ sss(@Session() session) {
 
     nest start --watch
 
-![](23-Nest里实现Session和JWT.assets/74f805d6f4954fba8bbf5a070e08c31etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/74f805d6f4954fba8bbf5a070e08c31etplv-k3u1fbpfcp-watermark.png)
 
 然后用 postman 测试下：
 
-![](23-Nest里实现Session和JWT.assets/a533a453fe45496fb61084e9409345f9tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a533a453fe45496fb61084e9409345f9tplv-k3u1fbpfcp-watermark.gif)
 
 可以看到每次请求返回的数据都不同，而且返回了一个 cookie 是 connect.sid，这个就是对应 session 的 id。
 
@@ -120,7 +120,7 @@ JwtModule 是一个动态模块，通过 register 传入 option。
 
 或者是 registerAsync，然后通过 useFactory 异步拿到 option 传入：
 
-![](23-Nest里实现Session和JWT.assets/0690af4482204510857f640ec11f1b9ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0690af4482204510857f640ec11f1b9ctplv-k3u1fbpfcp-watermark.png)
 
 这部分是动态模块的知识，忘了的同学可以看看动态模块那节。
 
@@ -128,7 +128,7 @@ JwtModule 是一个动态模块，通过 register 传入 option。
 
 然后在 controller 里注入 JwtModule 里的 JwtService：
 
-![](23-Nest里实现Session和JWT.assets/66c2384eacb14d4795d359f9f58f8f18tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/66c2384eacb14d4795d359f9f58f8f18tplv-k3u1fbpfcp-watermark.png)
 
 然后添加一个 handler：
 
@@ -150,7 +150,7 @@ ttt(@Res({ passthrough: true}) response: Response) {
 
 然后访问下试试看：
 
-![](23-Nest里实现Session和JWT.assets/2a622591c25041c2bec8b2c73630aa97tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2a622591c25041c2bec8b2c73630aa97tplv-k3u1fbpfcp-watermark.png)
 
 可以看到，返回的响应确实带上了这个 header。
 
@@ -196,19 +196,19 @@ ttt(@Headers('authorization') authorization: string, @Res({ passthrough: true}) 
 
 第一次访问，会返回 jwt token，把它复制下来：
 
-![](23-Nest里实现Session和JWT.assets/f40b87a16e344006a58a29a95e3dee33tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f40b87a16e344006a58a29a95e3dee33tplv-k3u1fbpfcp-watermark.png)
 
 放到请求的 header 里：
 
-![](23-Nest里实现Session和JWT.assets/825a4a3bba2c445a80ae0df3bb2316a9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/825a4a3bba2c445a80ae0df3bb2316a9tplv-k3u1fbpfcp-watermark.png)
 
 这时候响应为 2，并且返回一个新的 token：
 
-![](23-Nest里实现Session和JWT.assets/7a73e766c8b04e58a93d22fac74e7861tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7a73e766c8b04e58a93d22fac74e7861tplv-k3u1fbpfcp-watermark.png)
 
 把它复制下来放到 header 里再次请求：
 
-![](23-Nest里实现Session和JWT.assets/65a1cd5c2144432bb077c39faf7ffe11tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/65a1cd5c2144432bb077c39faf7ffe11tplv-k3u1fbpfcp-watermark.png)
 
 这时候返回的就是 3 了。
 
@@ -216,11 +216,11 @@ ttt(@Headers('authorization') authorization: string, @Res({ passthrough: true}) 
 
 那我们带一个错误的 token 呢？
 
-![](23-Nest里实现Session和JWT.assets/04d7d1d5150c445a92ce331dec24ebb1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/04d7d1d5150c445a92ce331dec24ebb1tplv-k3u1fbpfcp-watermark.png)
 
 这时候 jwtService.verify 方法就会抛异常，然后我们返回了 401 错误。
 
-![](23-Nest里实现Session和JWT.assets/bdf2a2485c3641e7ae0c8883f3825f34tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bdf2a2485c3641e7ae0c8883f3825f34tplv-k3u1fbpfcp-watermark.png)
 
 这样，我们就分别用 Nest 分别实现了 session + cookie 和 jwt 两种保存 http 状态的方式。
 
