@@ -51,11 +51,11 @@ keywords: [Nest]
 
 比如 PlaneGeometry 有 4 个顶点：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/b337b6b2194d4bdcba021175b9386bbbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/b337b6b2194d4bdcba021175b9386bbbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 BoxGeometry 有 8 个顶点：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/7b412df5cde1491483957957d9f3bdd7tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/7b412df5cde1491483957957d9f3bdd7tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 对，但不全对。
 
@@ -63,21 +63,21 @@ Mesh 是网格模型，网格是什么含义呢，就是三角形。
 
 平面几何体有 2 个三角形，所以是 6 个顶点：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/b7ecde92097f488d95ab2346310de4actplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/b7ecde92097f488d95ab2346310de4actplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 立方体有 6 个面，那就是 36 个顶点：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/5e3f2e07aef84baf872b90c685932d8ctplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/5e3f2e07aef84baf872b90c685932d8ctplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 其实 **3D 里所有的物体都是三角形组成的，也就是网格模型**。
 
 圆柱也是由多个三角形组成，当分段多了，看起来就比较圆了：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/fc5cd28eb2b646f38b2acfba35d919f8tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/fc5cd28eb2b646f38b2acfba35d919f8tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/5ee21337a2dd4d25b5938ea6664fae35tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/5ee21337a2dd4d25b5938ea6664fae35tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-后面我们会导入外部模型：![image.png](04-BufferGeometry顶点生成各种几何体.assets/3e4c75c01a26489e987466b7c7ea2582tplv-k3u1fbpfcp-jj-mark0000q75.png)
+后面我们会导入外部模型：![image.png](https://img.xiaojunnan.cn/3e4c75c01a26489e987466b7c7ea2582tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 形状再复杂的网格模型也是由三角形构成。
 
@@ -180,7 +180,7 @@ export default mesh;
 
 跑出来：
 
-![image-20250508231604759](04-BufferGeometry顶点生成各种几何体.assets/image-20250508231604759.png)
+![image-20250508231604759](https://img.xiaojunnan.cn/image-20250508231604759.png)
 
 可以看到 6 个顶点构成了 2 个三角形。
 
@@ -196,7 +196,7 @@ Three.js 提供的各种 Geometry 就是设置不同的顶点数据来画出来�
 
 平面几何体就是 2 个三角形，也就是 6 个顶点：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/b7ecde92097f488d95ab2346310de4actplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/b7ecde92097f488d95ab2346310de4actplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 我们先画一个三角形：
 
@@ -208,7 +208,7 @@ const vertices = new Float32Array([
 ]);
 ```
 
-看下效果：![image-20250508231910163](04-BufferGeometry顶点生成各种几何体.assets/image-20250508231910163-174671755065115.png)
+看下效果：![image-20250508231910163](https://img.xiaojunnan.cn/image-20250508231910163-174671755065115.png)
 
 再来画一个三角形：
 
@@ -224,25 +224,25 @@ const vertices = new Float32Array([
 ]);
 ```
 
-看下效果： ![image-20250508231953415](04-BufferGeometry顶点生成各种几何体.assets/image-20250508231953415.png)
+看下效果： ![image-20250508231953415](https://img.xiaojunnan.cn/image-20250508231953415.png)
 
 这样 PlaneGeometry 就实现了。
 
 可以在材质里开启 wireframe，展示线框：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/68b47f667a6f4bb38da51a448ca52c5btplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/68b47f667a6f4bb38da51a448ca52c5btplv-k3u1fbpfcp-jj-mark0000q75.png)
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/cdb056fa3568470e94e1de2e570c63ectplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/cdb056fa3568470e94e1de2e570c63ectplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到，确实是两个三角形构成的。
 
 这两个三角形的 6 个顶点，有两个是重合的：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/9540f91c0bcb4967830a98cbb5f82551tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/9540f91c0bcb4967830a98cbb5f82551tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 数据里也重复了两份：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/a787c3bd56524139b7e40eb1b05ec7a2tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/a787c3bd56524139b7e40eb1b05ec7a2tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 这样存的话，如果是一个很大的几何体，那是不是就重复存储了很多数据？
 
@@ -254,7 +254,7 @@ const vertices = new Float32Array([
 
 这样写：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/913f2963f58f4e2aa1208103dd79a503tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/913f2963f58f4e2aa1208103dd79a503tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 把 geometry.attributes.position 里重复的两个顶点删掉，然后加一份索引数据，设置到 geometry.index
 
@@ -290,7 +290,7 @@ geometry.index = new THREE.BufferAttribute(indexes, 1);
 
 页面打开 devtools 看下：
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/b652fb1483264ad8a645dbf91a1ea7dbtplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/b652fb1483264ad8a645dbf91a1ea7dbtplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 可以看到，网格模型的 geometry.attributes.position 存了顶点数据，geometry.index 存了顶点索引数据。
 
@@ -298,7 +298,7 @@ geometry.index = new THREE.BufferAttribute(indexes, 1);
 
 然后展开看下，可以看到，geometry.attributes.position 存了 4 个顶点数据。
 
-![image.png](04-BufferGeometry顶点生成各种几何体.assets/b7a9a02f9d5c4a978f433685b28fdca9tplv-k3u1fbpfcp-jj-mark0000q75.png)
+![image.png](https://img.xiaojunnan.cn/b7a9a02f9d5c4a978f433685b28fdca9tplv-k3u1fbpfcp-jj-mark0000q75.png)
 
 geometry.index 存了 6 个顶点索引，刚好构成 2 个三角形。
 

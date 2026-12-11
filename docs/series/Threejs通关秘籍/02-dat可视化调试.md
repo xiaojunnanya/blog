@@ -87,7 +87,7 @@ gui.add(mesh.position, 'z').step(10);
 
 看一下效果
 
-![image-20250508170718122](02-dat可视化调试.assets/image-20250508170718122.png)
+![image-20250508170718122](https://img.xiaojunnan.cn/image-20250508170718122.png)
 
 右上角出现了一个控制面板，可以可视化的调节立方体的颜色、位置等，你可以在这里调完之后，再把调好的数值更新到代码里。
 
@@ -113,7 +113,7 @@ gui.add(pointLight, 'intensity').step(10);
 
 但现在有个问题：
 
-![image-20250508171516309](02-dat可视化调试.assets/image-20250508171516309.png)
+![image-20250508171516309](https://img.xiaojunnan.cn/image-20250508171516309.png)
 
 调节立方体和调节灯光的控件混在一起，比较乱。我们分个组
 
@@ -135,7 +135,7 @@ lightFolder.add(pointLight, 'intensity').step(1000);
 
 效果：
 
-![image-20250508171649124](02-dat可视化调试.assets/image-20250508171649124.png)
+![image-20250508171649124](https://img.xiaojunnan.cn/image-20250508171649124.png)
 
 
 
@@ -169,7 +169,7 @@ otherFolder.add(obj, 'fff', { Aaa: 0, Bbb: 0.1, Ccc: 5 } );
 otherFolder.add(obj, 'logic');
 ```
 
-![2025-03-15 13.50.17.gif](02-dat可视化调试.assets/7d188123a18a429b93b1e9118ea1988atplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![2025-03-15 13.50.17.gif](https://img.xiaojunnan.cn/7d188123a18a429b93b1e9118ea1988atplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 可以看到，分别用输入框、下拉列表、单选框、range 条等来展示。
 
@@ -193,7 +193,7 @@ otherFolder.add(obj, 'aaa').onChange((value) => {
 
 可以给它添加一个 onChange 事件，在里面拿到 value 来修改三维场景的参数就可以了。
 
-![2025-03-15 13.58.03.gif](02-dat可视化调试.assets/ad3f17e299bb471786815e65774b778etplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![2025-03-15 13.58.03.gif](https://img.xiaojunnan.cn/ad3f17e299bb471786815e65774b778etplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 
 

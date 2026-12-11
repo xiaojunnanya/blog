@@ -5,7 +5,7 @@ read -p "请输入提交信息: " commit_message
 
 # 如果用户未输入，使用默认值
 if [ -z "$commit_message" ]; then
-  commit_message="feat: 更新 AI Agent 系列文章"
+  commit_message="feat: 图片上传 oss"
 fi
 
 # 执行git add
