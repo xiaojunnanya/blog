@@ -1,36 +1,38 @@
-## 个人博客
+# 鲸落的个人博客
 
-基于 Docusaurus 3.10.2、React 18 和 TypeScript 5。
+> 记录所学知识，领略编程之美。
 
-已启用官方 Faster 的 Rspack、持久缓存和压缩优化；JavaScript 继续通过 Babel 编译，以应用项目的 Emotion 配置。
+你好，我是鲸落，热爱前端，喜欢探索和分享。这里记录我在学习与开发中遇到的问题、尝试过的解决方案，以及对技术和生活的一些思考。希望这些笔记和实践，也能给你带来一点启发。
 
-### 本地开发
+**[进入博客](https://www.xiaojunnan.cn) · [关于我](https://www.xiaojunnan.cn/about) · [文章归档](https://www.xiaojunnan.cn/archive)**
 
-使用 Node.js 24（最低要求 Node.js 20）。项目提供 `.nvmrc`，可使用 `nvm use` 切换版本。
+## 我在这里记录什么
 
-```sh
-npm ci
-npm start
-```
+从 HTML、CSS、JavaScript 和 TypeScript 出发，整理 React、Vue、Next.js 等前端技术的学习笔记，也记录 Node.js、NestJS、数据库、计算机网络和前端工程化中的实践。随着学习深入，这里还收录了 Three.js、数据结构与算法、LLM 与 AI Agent 等方向的学习记录。
 
-### 构建与检查
+内容按不同的学习方式分成了几个栏目，可以从感兴趣的地方开始读：
 
-```sh
-npm run typecheck
-npm run build
-npm run serve
-```
+| 栏目 | 内容 |
+| --- | --- |
+| [笔记](https://www.xiaojunnan.cn/docs/notes) | 按技术栈整理的知识与示例，方便学习时查阅和回顾。 |
+| [探究](https://www.xiaojunnan.cn/docs/explore) | 围绕具体问题理解原理，例如页面布局、JavaScript 机制、浏览器与网络。 |
+| [使用](https://www.xiaojunnan.cn/docs/use) | 开发工具的用法、环境配置，以及文件上传、微前端等技术的实践记录。 |
+| [系列](https://www.xiaojunnan.cn/docs/series) | 前端调试、NestJS、Next.js、Three.js、代码随想录、AI Agent 等专题的学习记录。 |
+| [总结](https://www.xiaojunnan.cn/docs/summarize) | 学习过程中的阶段回顾与思考。 |
 
-生产部署使用 `build/` 目录。部署环境同样需要 Node.js 20 或以上版本，并使用 `npm ci` 按锁文件安装依赖。
+## 随处逛逛
 
-### 本地全文搜索
+- [首页](https://www.xiaojunnan.cn)：从自我介绍、推荐阅读和最新文章开始。
+- [项目](https://www.xiaojunnan.cn/project)：看看我的实战项目，了解相关介绍、演示与源码。
+- [归档](https://www.xiaojunnan.cn/archive)：按年份翻阅文章，回看一路积累的内容。
+- [统计](https://www.xiaojunnan.cn/statistics)：看看博客文章与知识文档的数量、字数、代码和图片，以及内容分布。
+- [友链](https://www.xiaojunnan.cn/friends)：去朋友们的博客坐坐。
 
-使用 `@easyops-cn/docusaurus-search-local`，支持中文和英文，索引范围包含文档、博客文章和独立页面。搜索索引在 `npm run build` 时自动生成，随 `build/` 一起部署，无需 Algolia 账号、API Key 或额外的搜索服务。
+想找某个知识点时，可以使用站内中英文全文搜索，也可以通过文章标签继续阅读相关内容。阅读时支持切换明暗主题；有疑问、补充或不同的想法，欢迎在文章下方留言交流。
 
-博客位于站点根路径，本地适配插件 `src/plugin/plugin-search-local` 使用构建时的文章地址区分博客、文档和独立页面；归档、分页、作者和标签聚合页不参与索引。
+## 找到我
 
-`npm start` 的开发模式不生成搜索索引。验证搜索功能时，先运行 `npm run build`，再运行 `npm run serve`。新增或修改文章后，需要重新构建并部署。索引文件名包含内容哈希，便于部署后更新浏览器缓存。
-
-当前全文索引约 19.8 MB，gzip 后约 5.3 MB，首次使用搜索时加载。部署服务器应对 JSON 启用 gzip 或 Brotli 压缩。
-
-按扩展名识别文章格式：`.md` 使用 CommonMark，`.mdx` 使用 MDX 3。需要导入 React 组件或使用 JSX 时，请使用 `.mdx` 文件。正文中的代码示例应放在行内代码或代码块里。
+- [GitHub · xiaojunnanya](https://github.com/xiaojunnanya)
+- [掘金](https://juejin.cn/user/3633256370537165)
+- [bilibili](https://space.bilibili.com/629793289)
+- 邮箱：[2376974436@qq.com](mailto:2376974436@qq.com)

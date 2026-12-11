@@ -198,7 +198,7 @@ If-None-Match：
 
 有GET、POST、DELETE、PUT、HEAD、OPTIONS、TRACE、PATCH、CONNECT 方法
 
-![image-20230803231037508](浏览器输入url会发生什么补充.assets/image-20230803231037508.png)
+![image-20230803231037508](https://img.xiaojunnan.cn/image-20230803231037508.png)
 
 
 
@@ -627,7 +627,7 @@ HTTP协议也就是超文本传输协议，是一种使用明文数据传输的�
 
 ![image-20230804151202083](https://img.xiaojunnan.cn/image-20230804151202083.png)
 
-![image-20230804151252085](浏览器输入url会发生什么补充.assets/image-20230804151252085.png)
+![image-20230804151252085](https://img.xiaojunnan.cn/image-20230804151252085.png)
 
 
 

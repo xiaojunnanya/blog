@@ -303,7 +303,7 @@ promise.then(
 
 #### 问题一
 
-第一个问题：原生promise的异步操作：![image-20230303094718445](Javascript高级.assets/image-20230303094718445.png)
+第一个问题：原生promise的异步操作：![image-20230303094718445](https://img.xiaojunnan.cn/image-20230303094718445.png)
 
 
 

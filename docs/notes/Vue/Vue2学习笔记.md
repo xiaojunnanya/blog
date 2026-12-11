@@ -1871,7 +1871,7 @@ devServer:{
 
    ![image-20221103182502183](https://img.xiaojunnan.cn/image-20221103182502183.png)
 
-   ![image-20221103182522240](img/image-20221103182522240.png)
+   ![image-20221103182522240](https://img.xiaojunnan.cn/image-20221103182522240.png)
 
 
 
