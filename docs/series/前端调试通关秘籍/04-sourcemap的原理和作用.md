@@ -80,7 +80,7 @@ sourcemap 的格式还是很容易理解的，就是一一映射编译后代码�
 
 运行时就会关联到源码：
 
-![](04-sourcemap的原理和作用.assets/35c2ccc72c774d0c8b8cf7e65ce2ed03tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/35c2ccc72c774d0c8b8cf7e65ce2ed03tplv-k3u1fbpfcp-watermark.png)
 
 除了调试的时候会使用 sourcemap，线上报错定位源码也需要用到：
 
@@ -92,11 +92,11 @@ sourcemap 的格式还是很容易理解的，就是一一映射编译后代码�
 
 sourcemap 只是位置的映射，可以用在任何代码上，比如 JS、TS、CSS 等，而且 TS 的类型也支持 sourcemap：
 
-![](04-sourcemap的原理和作用.assets/12c99c694f584c4f977ad4ed97cfe2b4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/12c99c694f584c4f977ad4ed97cfe2b4tplv-k3u1fbpfcp-watermark.png)
 
 指定了 declaration 会生成 d.ts 的声明文件，还可以指定 declarationMap 来生成 sourcemap：
 
-![](04-sourcemap的原理和作用.assets/65482a375f1348299c033cb3141b0330tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/65482a375f1348299c033cb3141b0330tplv-k3u1fbpfcp-watermark.gif)
 
 这样在 VSCode 里我们就可以直接点击某个类型来跳转到源码里对应的地方了。
 
@@ -110,21 +110,21 @@ sourcemap 只是位置的映射，可以用在任何代码上，比如 JS、TS�
 
 编译工具在生成代码的时候也会生成 sourcemap：
 
-![](04-sourcemap的原理和作用.assets/e78d2ed1de6941bd96947a156cbdc054tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e78d2ed1de6941bd96947a156cbdc054tplv-k3u1fbpfcp-watermark.png)
 
 其实 sourcemap 就是由一个个位置的映射组成的，关键就是要知道源码的哪个位置对应到了编译后代码的哪个位置：
 
 通过 [astexplorer.net](https://astexplorer.net/#/gist/19042bfa06784d0e1b2dcb2ecd3559d5/50898c658d8129dbe520cc515af169331082036b) 可以看到，AST 中保留了源码中的位置，这是 parser 在 parse 源码的时候记录的。
 
-![](04-sourcemap的原理和作用.assets/bcbe098dd4de45f490273d1dc2a031a9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bcbe098dd4de45f490273d1dc2a031a9tplv-k3u1fbpfcp-watermark.png)
 
 然后进行 AST 的各种转换之后会打印成目标代码，打印的时候是一行行一列列的拼接字符串，这时候就有了目标代码中的位置。
 
-![](04-sourcemap的原理和作用.assets/370d10b5e30f419998930710f54bf0b6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/370d10b5e30f419998930710f54bf0b6tplv-k3u1fbpfcp-watermark.png)
 
 这两个位置一关联，那不就是一个 mapping 么？
 
-![](04-sourcemap的原理和作用.assets/f808dbfa8dd5491e8c43d4ebe95364b5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f808dbfa8dd5491e8c43d4ebe95364b5tplv-k3u1fbpfcp-watermark.png)
 
 这样就生成了 sourcemap。
 
@@ -161,7 +161,7 @@ map.addMapping({
 console.log(map.toString());
 ```
 
-![](04-sourcemap的原理和作用.assets/a2c39a2c3f004bfcaa12f78a236bba63tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a2c39a2c3f004bfcaa12f78a236bba63tplv-k3u1fbpfcp-watermark.gif)
 
 消费 sourcemap 用 SourceMapConsumer 的 api。
 
@@ -209,7 +209,7 @@ const rawSourceMap = {
 })();
 ```
 
-![](04-sourcemap的原理和作用.assets/c57ec2f8d61c4a70b4936a10f133eef7tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/c57ec2f8d61c4a70b4936a10f133eef7tplv-k3u1fbpfcp-watermark.gif)
 
 这些 api 还是很容易理解的。
 

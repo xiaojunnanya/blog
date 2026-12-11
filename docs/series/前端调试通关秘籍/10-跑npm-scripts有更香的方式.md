@@ -22,11 +22,11 @@ keywords: [前端调试]
 
 这些命令行工具的 package.json 里都会有个 bin 字段，来声明有哪些命令：
 
-![](10-跑npm-scripts有更香的方式.assets/0ac946a9135341dcb8b3f4833ee9abe8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0ac946a9135341dcb8b3f4833ee9abe8tplv-k3u1fbpfcp-watermark.png)
 
 npm install 这个包以后，就会放到 node_modules/.bin 目录下：
 
-![](10-跑npm-scripts有更香的方式.assets/db96c12836cd4515928fc309fd9e4523tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/db96c12836cd4515928fc309fd9e4523tplv-k3u1fbpfcp-watermark.png)
 
 这样我们就可以通过 node ./node_modules/.bin/xx 来跑不同的工具了。
 
@@ -34,7 +34,7 @@ npm install 这个包以后，就会放到 node_modules/.bin 目录下：
 
 当然，最常用的还是放到 npm scripts 里：
 
-![](10-跑npm-scripts有更香的方式.assets/4a13e78a1329488b98d853860a18800ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4a13e78a1329488b98d853860a18800ctplv-k3u1fbpfcp-watermark.png)
 
 这样就直接 npm run xxx 跑就行了。
 
@@ -44,11 +44,11 @@ npm scripts 本质上还是用 node 来跑这些 script 代码，所以调试他
 
 在 .vscode/launch.json 的调试文件里，选择 node 的 launch program：
 
-![](10-跑npm-scripts有更香的方式.assets/3c72b13cd00148adbe46a4f5881695b0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3c72b13cd00148adbe46a4f5881695b0tplv-k3u1fbpfcp-watermark.png)
 
 用 node 执行 node_modules/.bin 下的文件，传入参数即可：
 
-![](10-跑npm-scripts有更香的方式.assets/a1f32ee8885b47f384c23a6092712061tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a1f32ee8885b47f384c23a6092712061tplv-k3u1fbpfcp-watermark.png)
 
 
 
@@ -56,11 +56,11 @@ npm scripts 本质上还是用 node 来跑这些 script 代码，所以调试他
 
 其实还有更简单的方式，VSCode Debugger 对 npm scripts 调试的场景做了封装，可以直接选择 npm 类型的调试配置：
 
-![](10-跑npm-scripts有更香的方式.assets/a2074cdd80624e5aba326dc3f2b6f4eetplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a2074cdd80624e5aba326dc3f2b6f4eetplv-k3u1fbpfcp-watermark.png)
 
 直接指定运行的命令即可：
 
-![](10-跑npm-scripts有更香的方式.assets/5140dc65ee8f4f17979f804b59c5c350tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5140dc65ee8f4f17979f804b59c5c350tplv-k3u1fbpfcp-watermark.png)
 
 
 
@@ -68,53 +68,53 @@ npm scripts 本质上还是用 node 来跑这些 script 代码，所以调试他
 
 先去 node_modules/.bin 下这个文件里打个断点：
 
-![](10-跑npm-scripts有更香的方式.assets/a043d37313b847f590bc734df0ca62f8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a043d37313b847f590bc734df0ca62f8tplv-k3u1fbpfcp-watermark.png)
 
 然后点击 debug 启动：
 
-![](10-跑npm-scripts有更香的方式.assets/be35965e992d4cf1b892d09348fd2f19tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/be35965e992d4cf1b892d09348fd2f19tplv-k3u1fbpfcp-watermark.png)
 
 你会发现会执行 scripts 下的 start 模块：
 
-![](10-跑npm-scripts有更香的方式.assets/df14e9c0db814185ba5c13c7461c3026tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/df14e9c0db814185ba5c13c7461c3026tplv-k3u1fbpfcp-watermark.png)
 
 我们再去 start 下打个断点：
 
 代码执行到这里断住：
 
-![](10-跑npm-scripts有更香的方式.assets/394d4dd4c2554591a2e571ea23176c1atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/394d4dd4c2554591a2e571ea23176c1atplv-k3u1fbpfcp-watermark.png)
 
 这个 config 就是 webpack 的配置：
 
-![](10-跑npm-scripts有更香的方式.assets/bcd54d52a4524b8382e73c898da39771tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bcd54d52a4524b8382e73c898da39771tplv-k3u1fbpfcp-watermark.png)
 
 再往下走，会发现启动了一个 server：
 
-![](10-跑npm-scripts有更香的方式.assets/a3d9572a0b7c407586db4125018e265btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a3d9572a0b7c407586db4125018e265btplv-k3u1fbpfcp-watermark.png)
 
 
 
 我们在 server 启动的回调函数里打个断点，看看浏览器是怎么打开的：
 
-![](10-跑npm-scripts有更香的方式.assets/0159a511a17a4e0ab1c04eb052c20ff3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0159a511a17a4e0ab1c04eb052c20ff3tplv-k3u1fbpfcp-watermark.png)
 
 点击 step into 进入这个断点：
 
-![](10-跑npm-scripts有更香的方式.assets/9a294c078d9c47fb9931870336583374tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/9a294c078d9c47fb9931870336583374tplv-k3u1fbpfcp-watermark.gif)
 
 然后单步执行，会走到这样的代码：
 
 依次通过 osascript 来启动这些浏览器，启动失败的话，try catch 里直接忽略了：
 
-![](10-跑npm-scripts有更香的方式.assets/a0d6513e0cce4d3da68c5220328d7a94tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a0d6513e0cce4d3da68c5220328d7a94tplv-k3u1fbpfcp-watermark.png)
 
 这些浏览器 hover 上去就可以看到：
 
-![](10-跑npm-scripts有更香的方式.assets/110440a341e94c148fc187e59b4a46c3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/110440a341e94c148fc187e59b4a46c3tplv-k3u1fbpfcp-watermark.png)
 
 释放断点，你就会发现浏览器打开了：
 
-![](10-跑npm-scripts有更香的方式.assets/f345353970dd48a199f8408bb6a0ae33tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/f345353970dd48a199f8408bb6a0ae33tplv-k3u1fbpfcp-watermark.gif)
 
 这样，我们不就梳理了一遍 react-scripts start 的流程么？
 
@@ -134,27 +134,27 @@ npm scripts 本质上还是用 node 来跑这些 script 代码，所以调试他
 
 默认调试模式下，输出的内容会在 Debug Console 面板显示：
 
-![](10-跑npm-scripts有更香的方式.assets/0bc33366866c4909ab7d61ea1d9f677dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0bc33366866c4909ab7d61ea1d9f677dtplv-k3u1fbpfcp-watermark.png)
 
 但这个也可以改：
 
-![](10-跑npm-scripts有更香的方式.assets/bbe36aff315c4fec80e4704a3e5ecafftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bbe36aff315c4fec80e4704a3e5ecafftplv-k3u1fbpfcp-watermark.png)
 
 可以切换成 integratedTerminal，那就会输出在 terminal 了：
 
-![](10-跑npm-scripts有更香的方式.assets/70d88292908d43958b06240061c80132tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/70d88292908d43958b06240061c80132tplv-k3u1fbpfcp-watermark.png)
 
 这样就和平时 npm run start 执行没了任何区别，而且还可以断点调试，它不香么？
 
 我们再来看个例子，比如 vue cli 创建的 vue 项目，在 vue.config.js 里可以改 webpack 配置：
 
-![](10-跑npm-scripts有更香的方式.assets/4e8bf7e2f931462ca51646dcc9dc6fe3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4e8bf7e2f931462ca51646dcc9dc6fe3tplv-k3u1fbpfcp-watermark.png)
 
 但如果你想知道默认的配置是啥呢？console.log 么？
 
 console.log 打印大对象可不是个好主意，它是这样的：
 
-![](10-跑npm-scripts有更香的方式.assets/889c3959499c44cf91990a354b41d007tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/889c3959499c44cf91990a354b41d007tplv-k3u1fbpfcp-watermark.png)
 
 有的同学说用 JSON.stringify，那个更难看，特别长的一串。
 
@@ -162,11 +162,11 @@ console.log 打印大对象可不是个好主意，它是这样的：
 
 你就可以加一个 npm 类型的调试配置：
 
-![](10-跑npm-scripts有更香的方式.assets/2f08b28861324fc78b92ed1ac42d4bc6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2f08b28861324fc78b92ed1ac42d4bc6tplv-k3u1fbpfcp-watermark.png)
 
 然后打个断点，debug 来跑：
 
-![](10-跑npm-scripts有更香的方式.assets/1092e937f79a4eaa97c063a5e2b59c62tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1092e937f79a4eaa97c063a5e2b59c62tplv-k3u1fbpfcp-watermark.png)
 
 啥配置都能看到，这不香么？
 

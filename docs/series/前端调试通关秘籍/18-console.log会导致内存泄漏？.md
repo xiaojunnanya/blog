@@ -18,7 +18,7 @@ keywords: [前端调试]
 
 我们准备这样一段代码：
 
-![](18-console.log会导致内存泄漏？.assets/6de7d6d5ed2f46e9bc4c9f809bceabe6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6de7d6d5ed2f46e9bc4c9f809bceabe6tplv-k3u1fbpfcp-watermark.png)
 
 一个按钮，点击之后创建一个数组，执行一些计算。
 
@@ -28,23 +28,23 @@ keywords: [前端调试]
 
 起个静态服务：
 
-![](18-console.log会导致内存泄漏？.assets/41f6ea92ded84e1eba22b4fdc3a94179tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/41f6ea92ded84e1eba22b4fdc3a94179tplv-k3u1fbpfcp-watermark.png)
 
 浏览器访问：
 
-![](18-console.log会导致内存泄漏？.assets/e1052d50626c4897a8dabb75ad7ae14btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e1052d50626c4897a8dabb75ad7ae14btplv-k3u1fbpfcp-watermark.png)
 
 点击 performance 下的垃圾回收按钮，手动触发一次 GC：
 
-![](18-console.log会导致内存泄漏？.assets/b684736ed5e045c6b85bc764564b18d9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b684736ed5e045c6b85bc764564b18d9tplv-k3u1fbpfcp-watermark.png)
 
 勾选 Memory，然后开始录制，点击 3 次按钮，再执行一次 GC：
 
-![](18-console.log会导致内存泄漏？.assets/a97487c30ca6465db0c668e0b297998ctplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a97487c30ca6465db0c668e0b297998ctplv-k3u1fbpfcp-watermark.gif)
 
 你会发现内存是这样的：
 
-![](18-console.log会导致内存泄漏？.assets/3c4f83f666e84d9fb4ef77c06a7b98f3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3c4f83f666e84d9fb4ef77c06a7b98f3tplv-k3u1fbpfcp-watermark.png)
 
 内存占用有三次增长，因为我们点击三次按钮的时候会创建 3 次大数组。
 
@@ -62,7 +62,7 @@ keywords: [前端调试]
 
 比如当这段代码执行个 9 次，内存占用就增长了 9 个大数组的内存：
 
-![](18-console.log会导致内存泄漏？.assets/46b4600005bf41c4981e9d9e44d98c20tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/46b4600005bf41c4981e9d9e44d98c20tplv-k3u1fbpfcp-watermark.png)
 
 再多执行几次呢？
 
@@ -72,13 +72,13 @@ keywords: [前端调试]
 
 我们来看看不用 console.log 是什么样的：
 
-![](18-console.log会导致内存泄漏？.assets/415ca1dbec1e4b75bf12e516448c33aetplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/415ca1dbec1e4b75bf12e516448c33aetplv-k3u1fbpfcp-watermark.png)
 
 注释掉 console.log，重新跑。
 
 你会发现现在的内存分配情况是这样的：
 
-![](18-console.log会导致内存泄漏？.assets/5451c547800344008bead118df14a509tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5451c547800344008bead118df14a509tplv-k3u1fbpfcp-watermark.png)
 
 分配了三次内存，但是 GC 后又会落下去了。
 
@@ -105,11 +105,11 @@ keywords: [前端调试]
 
 performance 工具就可以：
 
-![](18-console.log会导致内存泄漏？.assets/7c215d62874544888792618c05df078ctplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/7c215d62874544888792618c05df078ctplv-k3u1fbpfcp-watermark.gif)
 
 点击内存分配情况的某个点，就会定位到 performance 中的某个任务的代码，点击可以在下面看到详情：
 
-![](18-console.log会导致内存泄漏？.assets/44a3f73e7fe849b4bdb8299f8421c1c1tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/44a3f73e7fe849b4bdb8299f8421c1c1tplv-k3u1fbpfcp-watermark.gif)
 
 这样就定位到了分配内存的代码，分析一下哪里会有问题即可。
 
@@ -117,7 +117,7 @@ performance 工具就可以：
 
 这是从代码角度来分析内存泄漏，其实还可以从内存中对象的角度，这个是通过 Memory 工具：
 
-![](18-console.log会导致内存泄漏？.assets/6fd6ad941bab4b5b8187a6c947aba15atplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/6fd6ad941bab4b5b8187a6c947aba15atplv-k3u1fbpfcp-watermark.gif)
 
 先 GC，录制一次内存快照，再点击几次按钮，然后 GC，再录制一次内存快照。
 
@@ -125,37 +125,37 @@ performance 工具就可以：
 
 拿到两次内存快照也是可以分析出有内存泄漏的：
 
-![](18-console.log会导致内存泄漏？.assets/4acaf66591f94fbdaebb472af431116ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4acaf66591f94fbdaebb472af431116ctplv-k3u1fbpfcp-watermark.png)
 
 可以看到 GC 后内存占用依然增长了。
 
 快照记录着这个时刻内存中所有对象的状态：
 
-![](18-console.log会导致内存泄漏？.assets/eb2bdbfaa5ff4f9dae72bf6cf222b354tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/eb2bdbfaa5ff4f9dae72bf6cf222b354tplv-k3u1fbpfcp-watermark.png)
 
 对比两次快照，就可以找到变化的部分：
 
-![](18-console.log会导致内存泄漏？.assets/5863e3656f214f79b128f556d212b8aftplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/5863e3656f214f79b128f556d212b8aftplv-k3u1fbpfcp-watermark.gif)
 
 比如这时候可以看到最大的内存增长是 array 对象：
 
-![](18-console.log会导致内存泄漏？.assets/cf7ad5dbb2714b24835a25536f66eddatplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cf7ad5dbb2714b24835a25536f66eddatplv-k3u1fbpfcp-watermark.png)
 
 然后就可以从 array 的角度去思考是什么导致的内存泄漏了。
 
 此外，memory 还有实时分析的工具：
 
-![](18-console.log会导致内存泄漏？.assets/631adedd0b4a4c47b15f3a90803fdc16tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/631adedd0b4a4c47b15f3a90803fdc16tplv-k3u1fbpfcp-watermark.png)
 
 选择第二个，然后点几次按钮：
 
-![](18-console.log会导致内存泄漏？.assets/c6edf03347e34b839884dbd5943fe176tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/c6edf03347e34b839884dbd5943fe176tplv-k3u1fbpfcp-watermark.gif)
 
 其实不用手动 GC，JS 引擎会做 GC。
 
 去掉 console.log 再录制是这样的：
 
-![](18-console.log会导致内存泄漏？.assets/f910450bcec142f8997f20fbfdb2aee6tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/f910450bcec142f8997f20fbfdb2aee6tplv-k3u1fbpfcp-watermark.gif)
 
 除了最开始全局变量会分配一些内存以外，点击按钮之后的内存变蓝后又变灰了，也就是被 GC 了。
 
@@ -167,7 +167,7 @@ performance 工具就可以：
 
 你还可以看到每一次内存分配的对象是啥：
 
-![](18-console.log会导致内存泄漏？.assets/7d44aebcd20144228d73e3c4b1b5c47btplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/7d44aebcd20144228d73e3c4b1b5c47btplv-k3u1fbpfcp-watermark.gif)
 
 不管是用 Performance 工具还是 Memory 工具，都可以发现 console.log 有内存泄漏的问题。所以还是尽量不要用这个来调试了。
 
@@ -175,22 +175,22 @@ performance 工具就可以：
 
 用 debugger 呀，不管是 vscode debugger 还是 chrome devtools 的都可以：
 
-![](18-console.log会导致内存泄漏？.assets/01fadee1bc1e49d5938e9d32e8c632d7tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/01fadee1bc1e49d5938e9d32e8c632d7tplv-k3u1fbpfcp-watermark.gif)
 
 你可以添加一个 logpoint 来代替 console.log 打印：
 
-![](18-console.log会导致内存泄漏？.assets/b1dd4864cdec43548076eb874715b3e6tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/b1dd4864cdec43548076eb874715b3e6tplv-k3u1fbpfcp-watermark.gif)
 
 代码执行到这里就会打印：
 
-![](18-console.log会导致内存泄漏？.assets/50008e0930d54ccf8d45ef019fdecf8ftplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/50008e0930d54ccf8d45ef019fdecf8ftplv-k3u1fbpfcp-watermark.gif)
 
 而你的代码里不需要写 console.log。
 
 
 此外，很多地方可以用断点代替打印：
 
-![](18-console.log会导致内存泄漏？.assets/9f2e060768a34125a26bd51e8b7c7047tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/9f2e060768a34125a26bd51e8b7c7047tplv-k3u1fbpfcp-watermark.gif)
 
 可以看到代码执行路线和作用域，岂不是更高效？
 
@@ -200,11 +200,11 @@ performance 工具就可以：
 
 有 console.log 的时候，内存是这样的：
 
-![](18-console.log会导致内存泄漏？.assets/8675af65e0394403ad46dd3fedb42e3ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8675af65e0394403ad46dd3fedb42e3ctplv-k3u1fbpfcp-watermark.png)
 
 去掉之后是这样的：
 
-![](18-console.log会导致内存泄漏？.assets/a884087e19804e5a9533f2ef47c8501ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a884087e19804e5a9533f2ef47c8501ftplv-k3u1fbpfcp-watermark.png)
 
 我们得出结论，console.log 会导致内存泄漏。
 
@@ -260,7 +260,7 @@ performance 工具就可以：
 
 我们先打开 devtools 测试下：
 
-![](18-console.log会导致内存泄漏？.assets/e4bf7f9187004061a47b4391c1415597tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/e4bf7f9187004061a47b4391c1415597tplv-k3u1fbpfcp-watermark.gif)
 
 可以看到每次打印后内存都在增长，并且在内存达到 4G 的时候就崩溃了。
 
@@ -268,19 +268,19 @@ performance 工具就可以：
 
 那我们再关掉 devtools 测试下：
 
-![](18-console.log会导致内存泄漏？.assets/264efe34ca984abda4ad654081a70e5ctplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/264efe34ca984abda4ad654081a70e5ctplv-k3u1fbpfcp-watermark.gif)
 
 内存一直稳定不变，说明函数执行完之后，作用域销毁，打印的对象就被销毁了，没有内存泄漏。
 
 我们过程中打开 devtools 测试下：
 
-![](18-console.log会导致内存泄漏？.assets/26dcb75a85d54c218628acc20d52325ftplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/26dcb75a85d54c218628acc20d52325ftplv-k3u1fbpfcp-watermark.gif)
 
 可以看到一打开 devtools，再次执行 console.log 的时候，内存就增长了，说明这时候内存泄漏了。
 
 那如果我先打开 devtools，然后再关掉呢？
 
-![](18-console.log会导致内存泄漏？.assets/d5324973da8c4ce38e877cdeac7cf887tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/d5324973da8c4ce38e877cdeac7cf887tplv-k3u1fbpfcp-watermark.gif)
 
 可以看到，只要关闭了 devtools，内存就稳定了。但之前打印的对象依然被引用着，那部分内存不会被释放。
 
@@ -290,9 +290,9 @@ performance 工具就可以：
 
 我们直接打印字符串试一下：
 
-![](18-console.log会导致内存泄漏？.assets/ad3b477d2df747f699eca9da161a56d4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ad3b477d2df747f699eca9da161a56d4tplv-k3u1fbpfcp-watermark.png)
 
-![](18-console.log会导致内存泄漏？.assets/6417ec409a6344a8a68c5e5aeabf6cf8tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/6417ec409a6344a8a68c5e5aeabf6cf8tplv-k3u1fbpfcp-watermark.gif)
 
 可以看到，内存也是平稳的。
 
@@ -302,11 +302,11 @@ performance 工具就可以：
 
 录制一下内存快照：
 
-![](18-console.log会导致内存泄漏？.assets/a921bcba93c74ad6943a04fc71c391dbtplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a921bcba93c74ad6943a04fc71c391dbtplv-k3u1fbpfcp-watermark.gif)
 
 看一下字符串占用的内存：
 
-![](18-console.log会导致内存泄漏？.assets/20d027ee350b420e8e1eb97806beba55tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/20d027ee350b420e8e1eb97806beba55tplv-k3u1fbpfcp-watermark.png)
 
 是 @91 的地址。
 
@@ -318,19 +318,19 @@ performance 工具就可以：
 
 这种方式就不一样了：
 
-![](18-console.log会导致内存泄漏？.assets/d030f75174aa42b79a24ea2eb4fcaa65tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d030f75174aa42b79a24ea2eb4fcaa65tplv-k3u1fbpfcp-watermark.png)
 
 这时候创建的是一个堆中的对象，然后引用了常量池中的 string。
 
-![](18-console.log会导致内存泄漏？.assets/cdf00dda30e64e72903022491be41058tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cdf00dda30e64e72903022491be41058tplv-k3u1fbpfcp-watermark.png)
 
 这也是为啥字符串字面量是 string，而 new String 是 object：
 
-![](18-console.log会导致内存泄漏？.assets/cc373996c17f48dfb68e5c4cfe7c466ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cc373996c17f48dfb68e5c4cfe7c466ftplv-k3u1fbpfcp-watermark.png)
 
 因为会不断在堆中创建对象，所以这时候 console.log 的内存泄漏依然会使堆内存上升：
 
-![](18-console.log会导致内存泄漏？.assets/9fe7838f922b4188bfbb3d210bc2692ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9fe7838f922b4188bfbb3d210bc2692ctplv-k3u1fbpfcp-watermark.png)
 
 那 node.js 的 console.log 有没有内存泄漏呢？
 
@@ -354,7 +354,7 @@ function log() {
 
 执行一下：
 
-![](18-console.log会导致内存泄漏？.assets/f19f72ef028542b5a0794d611bbb2bd2tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/f19f72ef028542b5a0794d611bbb2bd2tplv-k3u1fbpfcp-watermark.gif)
 
 可以看到内存是稳定的，并不会内存泄漏。
 

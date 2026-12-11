@@ -23,7 +23,7 @@ webpack 的 sourcemap 配置是比较麻烦的，比如这两个配置的区别�
 
 你把配置写错的时候，webpack 会提示你一个正则：
 
-![](05-Webpack的sourcemap配置.assets/555a210e48dc483ab153df2e33e166datplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/555a210e48dc483ab153df2e33e166datplv-k3u1fbpfcp-watermark.png)
 
 `^(inline-|hidden-|eval-)?(nosources-)?(cheap-(module-)?)?source-map$`
 
@@ -43,7 +43,7 @@ webpack 的 sourcemap 配置是比较麻烦的，比如这两个配置的区别�
 
 eval 的 api 是动态执行 JS 代码的。比如：
 
-![](05-Webpack的sourcemap配置.assets/cfb062059b1741e499aca44408da3019tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cfb062059b1741e499aca44408da3019tplv-k3u1fbpfcp-watermark.png)
 
 但有个问题，eval 的代码打不了断点。
 
@@ -53,32 +53,32 @@ eval 的 api 是动态执行 JS 代码的。比如：
 
 比如这样：
 
-![](05-Webpack的sourcemap配置.assets/9534f582a155414db5121065298ebde6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9534f582a155414db5121065298ebde6tplv-k3u1fbpfcp-watermark.png)
 
 执行以后，你会发现 sources 多了`光.js`的文件：
 
 
-![](05-Webpack的sourcemap配置.assets/719333197c224b3fba0db4c98f44a3aftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/719333197c224b3fba0db4c98f44a3aftplv-k3u1fbpfcp-watermark.png)
 
 它是可以打断点的，比如在 add 里打个断点，然后再执行 eval。
 
 你会发现它断住了！
 
-![](05-Webpack的sourcemap配置.assets/415163517c8e421598a195d5effe565btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/415163517c8e421598a195d5effe565btplv-k3u1fbpfcp-watermark.png)
 
 除了指定 source 文件外，还可以进一步指定 sourcemap 来映射到源码：
 
-![](05-Webpack的sourcemap配置.assets/c2289e65624b48fdaedafeaf56bfc0catplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c2289e65624b48fdaedafeaf56bfc0catplv-k3u1fbpfcp-watermark.png)
 
 这样，动态 eval 的代码也能关联到源码，并且能打断点了！
 
 webpack 就利用了 eval 这个特性来优化的 sourcemap 生成的性能，比如你可以指定 devtool 为 eval：
 
-![](05-Webpack的sourcemap配置.assets/26e7cfbd507044ac9403acb39fbc0f45tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/26e7cfbd507044ac9403acb39fbc0f45tplv-k3u1fbpfcp-watermark.png)
 
 生成的代码就是每个模块都被 eval 包裹的，并且有 sourceUrl 来指定文件名：
 
-![](05-Webpack的sourcemap配置.assets/27e7f3f2de76496a92955e48f76a1e29tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/27e7f3f2de76496a92955e48f76a1e29tplv-k3u1fbpfcp-watermark.png)
 
 这样有啥好处呢？
 
@@ -86,19 +86,19 @@ webpack 就利用了 eval 这个特性来优化的 sourcemap 生成的性能，�
 
 每个模块的代码都被 eval 包裹，那么执行的时候就会在 sources 里生成对应的文件，这样就可以打断点了：
 
-![](05-Webpack的sourcemap配置.assets/7bade1e87023423bad0f8516b2f926ddtplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/7bade1e87023423bad0f8516b2f926ddtplv-k3u1fbpfcp-watermark.gif)
 
 不过这样只是把每个模块的代码分了出去，并没有做源码的关联，如果相关联源码，可以再开启 sourcemap：
 
-![](05-Webpack的sourcemap配置.assets/7b21957ef0ef4bd68259df27b31e7992tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7b21957ef0ef4bd68259df27b31e7992tplv-k3u1fbpfcp-watermark.png)
 
 你会发现生成的代码也是用 eval 包裹的，但除了 sourceUrl 外，还有 sourceMappingUrl：
 
-![](05-Webpack的sourcemap配置.assets/7bfbd8e348a94a4398f3a190c95ccae5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7bfbd8e348a94a4398f3a190c95ccae5tplv-k3u1fbpfcp-watermark.png)
 
 再运行的时候除了 eval 的代码会生成文件放在 sources 外，还会做 sourcemap 的映射：
 
-![](05-Webpack的sourcemap配置.assets/90bcbd9707b24b0b89f9a6ddae502202tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/90bcbd9707b24b0b89f9a6ddae502202tplv-k3u1fbpfcp-watermark.png)
 
 webpack 的 sourcemap 的配置就利用了浏览器对 eval 代码的调试支持。
 
@@ -114,29 +114,29 @@ webpack 的 sourcemap 的配置就利用了浏览器对 eval 代码的调试支�
 
 source-map 的配置是生成独立的 sourcemap 文件：
 
-![](05-Webpack的sourcemap配置.assets/c0818a2d08d5412d8b4d006e36ba2b55tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c0818a2d08d5412d8b4d006e36ba2b55tplv-k3u1fbpfcp-watermark.png)
 
 
-![](05-Webpack的sourcemap配置.assets/969d8694aa104f0f98807a1e5ad238b1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/969d8694aa104f0f98807a1e5ad238b1tplv-k3u1fbpfcp-watermark.png)
 
 
-![](05-Webpack的sourcemap配置.assets/5c25d125ecce41b4a9335fae5c31b77etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5c25d125ecce41b4a9335fae5c31b77etplv-k3u1fbpfcp-watermark.png)
 
 可以关联，也可以不关联，比如加上 hidden，就是生成 sourcemap 但是不关联：
 
-![](05-Webpack的sourcemap配置.assets/ac79cd4bd1a24d3cb70a9d4636528362tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ac79cd4bd1a24d3cb70a9d4636528362tplv-k3u1fbpfcp-watermark.png)
 
-![](05-Webpack的sourcemap配置.assets/8276d39ffab449398c299621f3c8aa22tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8276d39ffab449398c299621f3c8aa22tplv-k3u1fbpfcp-watermark.png)
 
 生产环境就不需要关联 sourcemap，但是可能要生成 sourcemap 文件，把它上传到错误管理平台之类的，用来映射线上代码报错位置到对应的源码。
 
 此外，还可以配置成 inline 的：
 
-![](05-Webpack的sourcemap配置.assets/7b8cac66934140abb3b6773420a1004ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7b8cac66934140abb3b6773420a1004ftplv-k3u1fbpfcp-watermark.png)
 
 这个就是通过 dataUrl 的方式内联在打包后的文件里：
 
-![](05-Webpack的sourcemap配置.assets/03686b8c584045f2b26de6ea9ae8728ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/03686b8c584045f2b26de6ea9ae8728ctplv-k3u1fbpfcp-watermark.png)
 
 这几个配置还是很好懂的，我们来看下一个基础配置：
 
@@ -148,7 +148,7 @@ sourcemap 慢主要是处理映射比较慢，很多情况下我们不需要映�
 
 不精确到列能提升 souremap 生成速度，但是会牺牲一些精准度：
 
-![](05-Webpack的sourcemap配置.assets/11a26ae3ad444cfc80df5b65b9c60f91tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/11a26ae3ad444cfc80df5b65b9c60f91tplv-k3u1fbpfcp-watermark.png)
 
 我们再来看下一个基础配置：
 
@@ -160,17 +160,17 @@ webpack 中对一个模块会进行多次处理，比如经过 loader A 做一�
 
 每次转换都会生成 sourcemap，那也就是有多个 sourcemap：
 
-![](05-Webpack的sourcemap配置.assets/f92b061529304c71a2e169da4f6ac93dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f92b061529304c71a2e169da4f6ac93dtplv-k3u1fbpfcp-watermark.png)
 
 默认 sourcemap 只是能从 bundle 关联到模块的代码，也就是只关联了最后那个 sourcemap。
 
-![](05-Webpack的sourcemap配置.assets/ced5fcb58ed84ffdbe31f4bcaab4dbc4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ced5fcb58ed84ffdbe31f4bcaab4dbc4tplv-k3u1fbpfcp-watermark.png)
 
 那如果你想调试最初的源码怎么办呢？
 
 那就把每一次的 loader 的 sourcemap 也关联起来，这就是 module 配置的作用。这样就能一次性映射回最初的源码：
 
-![](05-Webpack的sourcemap配置.assets/c530d7469a4642898d2f9a3abf9f0bb5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c530d7469a4642898d2f9a3abf9f0bb5tplv-k3u1fbpfcp-watermark.png)
 
 当你想调试最初的源码的时候，module 的配置就很有用了。
 
@@ -186,11 +186,11 @@ sourcemap 里是有 sourceContent 部分的，也就是直接把源码贴在这�
 
 比如 devtool 配置为 source-map，生成的 sourcemap 是这样的：
 
-![](05-Webpack的sourcemap配置.assets/60fd5402a0734779b0fae682dbee1e25tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/60fd5402a0734779b0fae682dbee1e25tplv-k3u1fbpfcp-watermark.png)
 
 当你加上 nosources 之后，生成的 sourcemap 就没有 sourceContent 部分了：
 
-![](05-Webpack的sourcemap配置.assets/b54fdd4d533d4db19d29e0d2ac6d7640tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b54fdd4d533d4db19d29e0d2ac6d7640tplv-k3u1fbpfcp-watermark.png)
 
 sourcemap 文件大小会小很多。
 
@@ -205,13 +205,13 @@ sourcemap 文件大小会小很多。
 
 它有很多 option，比如 module、columns、noSources 等：
 
-![](05-Webpack的sourcemap配置.assets/fea11c70fe37498696496cec52711d56tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fea11c70fe37498696496cec52711d56tplv-k3u1fbpfcp-watermark.png)
 
 相当于是 devtool 的另一种配置方式，启用它需要把 devtool 设置为 false。
 
 而且它可以控制更多东西，比如修改 sourcemap 的 url 和文件名等：
 
-![](05-Webpack的sourcemap配置.assets/59b46b602b684b9e950cb253398d2b69tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/59b46b602b684b9e950cb253398d2b69tplv-k3u1fbpfcp-watermark.png)
 
 当你需要做更多的 sourcemap 生成方式的控制的时候，可以使用这个 webpack 插件。
 

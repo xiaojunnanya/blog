@@ -14,11 +14,11 @@ VSCode Debugger 调试的时候需要创建调试配置，默认生成的配置�
 
 比如调试 Vue 项目时，默认生成的调试配置是这样的：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/c5e1b0b22b3b4b939569f4c39d9b2e60tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/c5e1b0b22b3b4b939569f4c39d9b2e60tplv-k3u1fbpfcp-watermark.gif)
 
 而我们最终用的是这样：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/07b9c5fd102945378ca19a0052b56a4ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/07b9c5fd102945378ca19a0052b56a4ftplv-k3u1fbpfcp-watermark.png)
 
 那能不能像生成默认配置一样，快速生成我们需要的调试配置呢？
 
@@ -26,25 +26,25 @@ VSCode Debugger 调试的时候需要创建调试配置，默认生成的配置�
 
 Snippets 是代码片段的意思，输入前缀就可以快速填入代码片段。
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/dc3cf1c32c774820b112f12f23c76c6ftplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/dc3cf1c32c774820b112f12f23c76c6ftplv-k3u1fbpfcp-watermark.gif)
 
 我们如何自己写一个 Snipppets 呢？
 
 按住 cmd + shift + p 调出 VSCode 命令面板，输入 snippets，选择 Configure User Snippets：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/bcc32a28b53a4465ba9e3f6ca0bd2624tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bcc32a28b53a4465ba9e3f6ca0bd2624tplv-k3u1fbpfcp-watermark.png)
 
 创建一个项目级别的 Snippets：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/c0f3581574b848408e24391b57bf24c6tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/c0f3581574b848408e24391b57bf24c6tplv-k3u1fbpfcp-watermark.gif)
 
 在 .vscode 下就会多出一个 xx.code-snippets 的文件：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/f843eef9b3064bfc85615a9ff9d43443tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f843eef9b3064bfc85615a9ff9d43443tplv-k3u1fbpfcp-watermark.png)
 
 注释的部分就是 demo 配置，我们把它打开：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/042e7e7665d64053810499e8feb8dd3ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/042e7e7665d64053810499e8feb8dd3ctplv-k3u1fbpfcp-watermark.png)
 
 - prefix 就是这个 snippets 生效的前缀
 
@@ -56,7 +56,7 @@ Snippets 是代码片段的意思，输入前缀就可以快速填入代码片�
 
 这个 snippets 的作用就是在这个项目目录下的 js、ts 文件里，输入 log 的时候会提示，选中之后就会插入 body 部分的内容。
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/f7ec854f921a4953a56cd20991c83956tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/f7ec854f921a4953a56cd20991c83956tplv-k3u1fbpfcp-watermark.gif)
 
 body 部分是待插入的代码，支持很多语法，也是一种 DSL（领域特定语言）。
 
@@ -67,7 +67,7 @@ body 部分是待插入的代码，支持很多语法，也是一种 DSL（领�
 "yyyy $2"
 ```
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/73dee9d5da2c46859573c1f0b62aaf22tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/73dee9d5da2c46859573c1f0b62aaf22tplv-k3u1fbpfcp-watermark.gif)
 
 可以多光标同时编辑：
 
@@ -75,7 +75,7 @@ body 部分是待插入的代码，支持很多语法，也是一种 DSL（领�
 "$1  xxxx $1"
 ```
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/ed35db4d59004fa1ad3208986f766792tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/ed35db4d59004fa1ad3208986f766792tplv-k3u1fbpfcp-watermark.gif)
 
 可以加上 placeholader，也可以做默认值：
 
@@ -84,7 +84,7 @@ body 部分是待插入的代码，支持很多语法，也是一种 DSL（领�
 "yyyy ${2:bbb}"
 ```
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/11362e30db9344b296fada45e96420e6tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/11362e30db9344b296fada45e96420e6tplv-k3u1fbpfcp-watermark.gif)
 
 可以提供多个值来选择：
 
@@ -92,7 +92,7 @@ body 部分是待插入的代码，支持很多语法，也是一种 DSL（领�
 "你好${1|光光,东东|}"
 ```
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/8f7d79702ab94eaa9ac2fced34890b34tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/8f7d79702ab94eaa9ac2fced34890b34tplv-k3u1fbpfcp-watermark.gif)
 
 还提供了一些变量可以取：
 
@@ -101,7 +101,7 @@ body 部分是待插入的代码，支持很多语法，也是一种 DSL（领�
 "当前日期： $CURRENT_YEAR/$CURRENT_MONTH/$CURRENT_DATE"
 ```
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/9e6f26da95114b66a1eb96347ccf4ab6tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/9e6f26da95114b66a1eb96347ccf4ab6tplv-k3u1fbpfcp-watermark.gif)
 
 所有可用变量可以在 [VSCode 文档](https://code.visualstudio.com/docs/editor/userdefinedsnippets#_variables)里看到。
 
@@ -111,7 +111,7 @@ body 部分是待插入的代码，支持很多语法，也是一种 DSL（领�
 "${TM_FILENAME/(.*)\\.[a-z]+/${1:/upcase}/i}"
 ```
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/a05e4333aeda48829cc791377217049btplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a05e4333aeda48829cc791377217049btplv-k3u1fbpfcp-watermark.gif)
 
 一共就这些语法：
 
@@ -147,11 +147,11 @@ React 项目的调试配置可能是这样的：
 
 不过有[工具网站 snippet-generator.app ](https://snippet-generator.app/)来做这件事情，只需要把内容贴在左边，那么在右边就会展示变为 snippets 之后的配置。
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/29519009346443d1a50842e3b413e1e8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/29519009346443d1a50842e3b413e1e8tplv-k3u1fbpfcp-watermark.png)
 
 把它复制出来然后再做一些修改：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/8e58931dabae40398074883fce9547a9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8e58931dabae40398074883fce9547a9tplv-k3u1fbpfcp-watermark.png)
 
 注意 ${workspaceFolder} 这部分和 snippets 的语法有冲突，所以需要加上个 \\ 来转义。
 
@@ -161,25 +161,25 @@ jsonc 是 json with comments，带注释的 json，因为 json 语法是不支�
 
 点击右下角的语言部分：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/fb30084074224ea2958559368125677dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fb30084074224ea2958559368125677dtplv-k3u1fbpfcp-watermark.png)
 
 可以切换文件的语言：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/d9c31435450f49f390762091c90fb688tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/d9c31435450f49f390762091c90fb688tplv-k3u1fbpfcp-watermark.gif)
 
 会发现 json 文件对应两种语言，所以这里 scope 都要填上。
 
 这样创建 React 调试配置的时候就方便了。
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/12ed5de19d3240e0ba9af782c6462db2tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/12ed5de19d3240e0ba9af782c6462db2tplv-k3u1fbpfcp-watermark.gif)
 
 上面的 snippets 还可以进一步优化，比如端口的部分可以指定光标输入，默认是 8080：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/b1fe972dc8594ce8b241b67e3e4e99d8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b1fe972dc8594ce8b241b67e3e4e99d8tplv-k3u1fbpfcp-watermark.png)
 
 这样在创建调试配置的时候能顺便把端口也改了：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/46655d54da5e4865bbfc5b2355fcac0btplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/46655d54da5e4865bbfc5b2355fcac0btplv-k3u1fbpfcp-watermark.gif)
 
 当然，前面提到的 snippets 的语法都可以用起来，封装适合自己的创建调试配置的 snippets。
 
@@ -187,9 +187,9 @@ jsonc 是 json with comments，带注释的 json，因为 json 语法是不支�
 
 其实 snippets 一共三种范围：
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/ebbf118868d24d06b9766f9b1e459d80tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ebbf118868d24d06b9766f9b1e459d80tplv-k3u1fbpfcp-watermark.png)
 
-![](08-用VSCodeSnippets快速创建调试配置.assets/c2705b9316eb4ef2a683b5327f989864tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c2705b9316eb4ef2a683b5327f989864tplv-k3u1fbpfcp-watermark.png)
 
 全局级别是全局生效的，项目级别只在当前项目生效，语言级别是某种语言的文件里生效。
 

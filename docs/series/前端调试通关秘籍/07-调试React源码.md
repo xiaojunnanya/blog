@@ -14,23 +14,23 @@ keywords: [前端调试]
 
 你会发现调试的是 react-dom.development.js
 
-![](07-调试React源码.assets/09efe920c2514c6cad70fe10f2935ffdtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/09efe920c2514c6cad70fe10f2935ffdtplv-k3u1fbpfcp-watermark.png)
 
 这是因为 react-dom 包下就是编译后的 react-dom.development.js 文件：
 
-![](07-调试React源码.assets/822e3524ba53404d893594cecf19db14tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/822e3524ba53404d893594cecf19db14tplv-k3u1fbpfcp-watermark.png)
 
 而源码里这些逻辑是分散在不同的包里的，所以就算搞懂了逻辑，也不知道这些逻辑在哪些包里，只能靠搜索来定位。
 
-![](07-调试React源码.assets/2194483a5cb64e709dcd0544e7d79511tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2194483a5cb64e709dcd0544e7d79511tplv-k3u1fbpfcp-watermark.png)
 
 那怎么能够调试 React 最初的源码呢？
 
 也就是这样的效果：
 
-![](07-调试React源码.assets/7418d16f7c874f9cb25912f40deef10atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7418d16f7c874f9cb25912f40deef10atplv-k3u1fbpfcp-watermark.png)
 
-![](07-调试React源码.assets/d41e2219fd3546cda7a30bbe231cac3etplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/d41e2219fd3546cda7a30bbe231cac3etplv-k3u1fbpfcp-watermark.gif)
 
 这就需要用到我们刚学的 sourcemap 的知识了：
 
@@ -42,23 +42,23 @@ keywords: [前端调试]
 
 这时候浏览器访问就可以用 Chrome DevTools 调试了：
 
-![](07-调试React源码.assets/ab07f72ab99c47f686d6c20d5f134fd5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ab07f72ab99c47f686d6c20d5f134fd5tplv-k3u1fbpfcp-watermark.png)
 
 但我们的目标是在 VSCode 里调试，所以要添加一个 VSCode 的 debugger 配置：
 
-![](07-调试React源码.assets/9435be67eb764b4682034ce187c4466atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9435be67eb764b4682034ce187c4466atplv-k3u1fbpfcp-watermark.png)
 
 然后点击 debug 启动：
 
-![](07-调试React源码.assets/c3b5ed86cd76417291424b8312e5f26ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c3b5ed86cd76417291424b8312e5f26ctplv-k3u1fbpfcp-watermark.png)
 
 这时候就可以在 VSCode 里直接打断点调试了：
 
-![](07-调试React源码.assets/22a890f4e5d246b2b8a96b161f338fdftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/22a890f4e5d246b2b8a96b161f338fdftplv-k3u1fbpfcp-watermark.png)
 
 用 VSCode 调试比 Chrome DevTools 方便一些，但现在调试的依然是 react-dom.development.js：
 
-![](07-调试React源码.assets/7bac7f31b42d4667bbd0793710b60ef5tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/7bac7f31b42d4667bbd0793710b60ef5tplv-k3u1fbpfcp-watermark.gif)
 
 那怎么调试 react 最初的源码呢？
 
@@ -70,11 +70,11 @@ keywords: [前端调试]
 
 用 npm 下载的 react 包是这样的：
 
-![](07-调试React源码.assets/0930bf68605f4c269a721678ba511333tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0930bf68605f4c269a721678ba511333tplv-k3u1fbpfcp-watermark.png)
 
 而我们需要的是带有 sourcemap 的代码，也就是这样的：
 
-![](07-调试React源码.assets/0b7088ece3d24c279297e8aeebf675c1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0b7088ece3d24c279297e8aeebf675c1tplv-k3u1fbpfcp-watermark.png)
 
 这就要下载 react 源码自己 build 了：
 
@@ -92,23 +92,23 @@ git reset --hard 80f3d88190c07c2da11b5cac58a44c3b90fbc296
 
 下载下来的代码执行 npm run build 就能看到 build 的产物（先不用跑这一步）：
 
-![](07-调试React源码.assets/41d1883794b54d1f816c67019127d363tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/41d1883794b54d1f816c67019127d363tplv-k3u1fbpfcp-watermark.png)
 
 这里的 build/node_modules 下的 react 和 react-dom 包就是我们需要的。
 
 但是现在 build 出的代码并没有带 sourcemap，需要改造下 build 流程。
 
-![](07-调试React源码.assets/27bc3fb2de0e4c3e820705e14add4453tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/27bc3fb2de0e4c3e820705e14add4453tplv-k3u1fbpfcp-watermark.png)
 
 build 命令执行的是 ./scripts/rollup/build.js，打开这个文件做一些修改。
 
 找到 rollup 的配置，添加一行 sourcemap: true，这个很容易理解，就是让 rollup 在构建时产生 sourcemap：
 
-![](07-调试React源码.assets/3b325bb4d64c484e95fa2a848955d7b8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3b325bb4d64c484e95fa2a848955d7b8tplv-k3u1fbpfcp-watermark.png)
 
 再跑 npm run build，会报这样的错误：
 
-![](07-调试React源码.assets/d2aab90372c548a7b798e170cf9057a5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d2aab90372c548a7b798e170cf9057a5tplv-k3u1fbpfcp-watermark.png)
 
 某个转换的插件没有生成 sourcemap。
 
@@ -118,32 +118,32 @@ build 命令执行的是 ./scripts/rollup/build.js，打开这个文件做一些
 
 在 getPlugins 方法里，把这样 5 个插件给注释掉：
 
-![](07-调试React源码.assets/0d3e7a66705147aeab5f172384155a2btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0d3e7a66705147aeab5f172384155a2btplv-k3u1fbpfcp-watermark.png)
 
 这个是删除 use strict 用的，可以去掉。
 
-![](07-调试React源码.assets/e37f2cda23c84ee19a89dd6799927830tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e37f2cda23c84ee19a89dd6799927830tplv-k3u1fbpfcp-watermark.png)
 
 这个是生产环境压缩代码的，也可以去掉。
 
-![](07-调试React源码.assets/437749ca94a245e391e6e7415646bbebtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/437749ca94a245e391e6e7415646bbebtplv-k3u1fbpfcp-watermark.png)
 
 这个是用 prettier 格式化代码的，也可以去掉。
 
 
-![](07-调试React源码.assets/bd2bdadee106476696b8a1e0afacd699tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bd2bdadee106476696b8a1e0afacd699tplv-k3u1fbpfcp-watermark.png)
 
 这个是添加一些头部的代码的，比如 Lisence 等，也没啥用，可以去掉。
 
 还有这个：
 
-![](07-调试React源码.assets/a63e1a3e15494b02be66619cea1ed541tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a63e1a3e15494b02be66619cea1ed541tplv-k3u1fbpfcp-watermark.png)
 
 去掉这 5 个插件之后，再运行 npm run build，这时候就能正常进行构建了，然后产生的代码就是带有 sourcemap 的：
 
-![](07-调试React源码.assets/b83161186ba7482bb0c51e7650f29d67tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b83161186ba7482bb0c51e7650f29d67tplv-k3u1fbpfcp-watermark.png)
 
-![](07-调试React源码.assets/636c3ba1ec334eba8fe2c0245ffec58btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/636c3ba1ec334eba8fe2c0245ffec58btplv-k3u1fbpfcp-watermark.png)
 
 这样我们就成功的 build 出了带有 sourcemap 的 react 包！
 
@@ -159,7 +159,7 @@ build 命令执行的是 ./scripts/rollup/build.js，打开这个文件做一些
 
 为什么呢？
 
-![](07-调试React源码.assets/fd6e6ae6e0454916b772d7f6402f2143tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fd6e6ae6e0454916b772d7f6402f2143tplv-k3u1fbpfcp-watermark.png)
 
 因为我们虽然 build React 源码生成了 sourcemap，但是 webpack 打包的时候没有关联它啊，这样 webpack 的 sourcemap 就只能映射到 react-dom.development.js 不能进一步映射到源码了。
 
@@ -183,21 +183,21 @@ webpack 支持 externals 来配置一些模块使用全局变量而不进行打�
 
 修改 webpack 配置，在 externals 下添加 react 和 react-dom 包对应的全局变量：
 
-![](07-调试React源码.assets/6e8674e738e145a6af6dcf5d43afe909tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6e8674e738e145a6af6dcf5d43afe909tplv-k3u1fbpfcp-watermark.png)
 
 然后把 react.development.js 和 react-dom.development.js  放到 public 下，并在 index.html 里面加载这俩文件：
 
-![](07-调试React源码.assets/2e61ecf9060d49fabad9699b06b85a3etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2e61ecf9060d49fabad9699b06b85a3etplv-k3u1fbpfcp-watermark.png)
 
 这样再重新 debug，你就会发现 sourcemap 映射到 React 最初的源码了：
 
-![](07-调试React源码.assets/e4328e0c24784289ae518d4164f89a88tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e4328e0c24784289ae518d4164f89a88tplv-k3u1fbpfcp-watermark.png)
 
 不再是 react-dom.development.js 下的代码，而是具体 react-xxx 包下的。
 
 这就达到了最开始的目的，能直接调试 React 最初的源码！
 
-![](07-调试React源码.assets/e163d261da134940bd68841d2e9fc08etplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/e163d261da134940bd68841d2e9fc08etplv-k3u1fbpfcp-watermark.gif)
 
 还记得我们这样做的意义么？
 
@@ -211,7 +211,7 @@ webpack 支持 externals 来配置一些模块使用全局变量而不进行打�
 
 看我最初演示的效果，点击调用栈是能直接定位到 react 源码项目的文件的：
 
-![](07-调试React源码.assets/d41e2219fd3546cda7a30bbe231cac3etplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/d41e2219fd3546cda7a30bbe231cac3etplv-k3u1fbpfcp-watermark.gif)
 
 这是怎么做到的呢？
 
@@ -219,31 +219,31 @@ webpack 支持 externals 来配置一些模块使用全局变量而不进行打�
 
 现在 sourcemap 已经生效了，只不过 react 项目没有在 workspace 下。所以，如果想直接定位 react 源码项目的话，可以这样做：
 
-![](07-调试React源码.assets/4586e1e6847e49f7ad4d778070513f30tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4586e1e6847e49f7ad4d778070513f30tplv-k3u1fbpfcp-watermark.png)
 
 创建一个新的目录，把 react 源码项目和测试的项目放到一个 workspace 下，这样再调试的时候，map 到的文件就能在 workspace 找到了，也就会打开相应的文件。
 
 只不过现在 sourcemap 下都是这样的相对路径，会导致映射到的文件路径不对：
 
-![](07-调试React源码.assets/a9ce66f6c7e547c890c5e15fe4bb2e71tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a9ce66f6c7e547c890c5e15fe4bb2e71tplv-k3u1fbpfcp-watermark.png)
 
 所以再去修改下 react build 流程，在 ./script/rollup/build.js 下，添加一个 sourcemap 的路径映射，把 ../../../packages 映射到 react 项目的绝对路径/packages ：
 
-![](07-调试React源码.assets/f9d9b961d876407db6b81efd8653cc3atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f9d9b961d876407db6b81efd8653cc3atplv-k3u1fbpfcp-watermark.png)
 
 这时候再重新 build，生成的 sourcemap 就是绝对路径了：
 
-![](07-调试React源码.assets/5853b6cbfec641f592519215ad9bd741tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5853b6cbfec641f592519215ad9bd741tplv-k3u1fbpfcp-watermark.png)
 
 把 build 出的带有 sourcemap 的代码复制到项目的 node_modules 下，覆盖一下。这四个文件 react.development.js、react.development.js.map、react-dom.development.js、react-dom.development.js.map
 
 在新的 workspace 里 debug，你就会发现，路径映射对了：
 
-![](07-调试React源码.assets/bfbd1497d3744398869ca78d7c40ad43tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bfbd1497d3744398869ca78d7c40ad43tplv-k3u1fbpfcp-watermark.png)
 
 点击调用栈能直接打开 react 源码项目的对应文件了！
 
-![](07-调试React源码.assets/f336e59289b646dbb0bf557f9f9d6c1btplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/f336e59289b646dbb0bf557f9f9d6c1btplv-k3u1fbpfcp-watermark.gif)
 
 因为只要 sourcemap 映射到的文件在 workspace 下能找到，VSCode 就会把它打开并定位到对应行列号。
 
@@ -261,13 +261,13 @@ webpack 支持 externals 来配置一些模块使用全局变量而不进行打�
 
 记得上节讲 webpack 配置的时候，讲到了 module 相关的配置么？
 
-![](07-调试React源码.assets/882f1fd0c1904a02b40cbe58df429dfftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/882f1fd0c1904a02b40cbe58df429dfftplv-k3u1fbpfcp-watermark.png)
 
 module 配置的作用就是让 webpack 在生成模块的 sourcemap 的时候，读取下每个 loader 的 sourcemap，关联起来。
 
 但是只有这样还不够，我们现在是 react 和 react-dom 包的代码本身有了 sourcemap，而且这些代码也不用经过 babel 的编译，所以还需要一个 source-map-loader 来把这些 sourcemap 读取出来，传递给后续的 loader：
 
-![](07-调试React源码.assets/3bb94acd55b342749e0b081e85b1da8etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3bb94acd55b342749e0b081e85b1da8etplv-k3u1fbpfcp-watermark.png)
 
 这样，webpack 的 sourcemap 就是直接映射到 React 源码的了。
 
@@ -350,15 +350,15 @@ root.render(React.createElement(Aaa));
 
 然后添加一个调试配置：
 
-![](07-调试React源码.assets/6197a3e79e784122b89e8ed0f6f7fc47tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6197a3e79e784122b89e8ed0f6f7fc47tplv-k3u1fbpfcp-watermark.png)
 
 把生成的 react、react-dom 的产物复制到 node_modules 下：
 
-![](07-调试React源码.assets/750a0ff014574b6ea3332acdf086e5c0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/750a0ff014574b6ea3332acdf086e5c0tplv-k3u1fbpfcp-watermark.png)
 
 点击 Debug 启动：
 
-![](07-调试React源码.assets/ca2297dcead64cb9b70e414c38683626tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/ca2297dcead64cb9b70e414c38683626tplv-k3u1fbpfcp-watermark.gif)
 
 这时候调用栈中的就是 React 的源码。
 
@@ -366,7 +366,7 @@ root.render(React.createElement(Aaa));
 
 只不过因为现在 workspace 中没有对应的文件，可以用同样的方式把 react 源码项目和 demo 项目放到一个 workspace，然后再调试：
 
-![](07-调试React源码.assets/f336e59289b646dbb0bf557f9f9d6c1btplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/f336e59289b646dbb0bf557f9f9d6c1btplv-k3u1fbpfcp-watermark.gif)
 
 这样就能调试 React 源码，并且直接在编辑器里打开对应的文件了。
 
@@ -376,7 +376,7 @@ root.render(React.createElement(Aaa));
 
 执行 npx patch-package react-dom，就会生成这样的目录：
 
-![](07-调试React源码.assets/a03f8793737a4a4fb5df7d794b46c448tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a03f8793737a4a4fb5df7d794b46c448tplv-k3u1fbpfcp-watermark.png)
 
 patches 目录下的就是每个包的 diff，在哪个文件添加了删除了什么代码。
 

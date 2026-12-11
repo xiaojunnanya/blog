@@ -29,19 +29,19 @@ yarn create react-app antd-react-test
 
 创建成功后，进入到项目里，把 dev server 跑起来。
 
-![](14-实战案例：调试Ant-Design组件源码.assets/c5edcbc8d6bd4cbfb60b1fab88b7bb77tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c5edcbc8d6bd4cbfb60b1fab88b7bb77tplv-k3u1fbpfcp-watermark.png)
 
 浏览器访问可以看到渲染出的页面：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/e2ad7ecaa74e44f9a7b6f39c6253b780tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e2ad7ecaa74e44f9a7b6f39c6253b780tplv-k3u1fbpfcp-watermark.png)
 
 然后我们安装 antd，在入口组件里引入样式和 Button 组件：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/580004c0963a4f7f9f751d8990a6981btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/580004c0963a4f7f9f751d8990a6981btplv-k3u1fbpfcp-watermark.png)
 
 页面会显示这个 Button：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/090b9202b7554b1abe778161e50ea0a9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/090b9202b7554b1abe778161e50ea0a9tplv-k3u1fbpfcp-watermark.png)
 
 那怎么调试这个 Button 组件的源码呢？
 
@@ -49,19 +49,19 @@ yarn create react-app antd-react-test
 
 首先，创建一个 VSCode 调试配置：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/06d00ecc08424b92904d86f8b771faaetplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/06d00ecc08424b92904d86f8b771faaetplv-k3u1fbpfcp-watermark.png)
 
 指定调试的 URL，然后启动调试。
 
 在组件里打个断点，代码会在这里断住：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/42630455be204e3fa9c9a99f97ed095etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/42630455be204e3fa9c9a99f97ed095etplv-k3u1fbpfcp-watermark.png)
 
 可以看到调用栈中上一帧是 renderWithHooks，这就是 react 源码里调用函数组件的地方。
 
 点击那个调用栈，你就会看到：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/27bb45bd9697475482467c15b5fd0cedtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/27bb45bd9697475482467c15b5fd0cedtplv-k3u1fbpfcp-watermark.png)
 
 它调用了 App 的函数组件，传入了参数，拿到渲染后的 children 做后续处理。
 
@@ -71,17 +71,17 @@ yarn create react-app antd-react-test
 
 右键选择添加条件断点：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/8b78d519594745ad82b9b868e62fd9e3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8b78d519594745ad82b9b868e62fd9e3tplv-k3u1fbpfcp-watermark.png)
 
 输入断住的条件：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/f898d245230e45cea83cf52b2dff7160tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f898d245230e45cea83cf52b2dff7160tplv-k3u1fbpfcp-watermark.png)
 
 当组件名字包含 Button 的时候才断住。
 
 然后刷新：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/380913abe42748e1965b667b0792d53atplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/380913abe42748e1965b667b0792d53atplv-k3u1fbpfcp-watermark.gif)
 
 你会看到 App 组件明明也是函数组件，却没有在这里断住，而 InternalButton 在这里断住了。
 
@@ -91,11 +91,11 @@ yarn create react-app antd-react-test
 
 step into 进入函数内部：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/6fd4847777e5476c8e1f28b72e2544a7tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/6fd4847777e5476c8e1f28b72e2544a7tplv-k3u1fbpfcp-watermark.gif)
 
 你会发现这确实是 Button 组件的源码，但却是被编译后的，比如 jsx 都被编译成了 React.createElement：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/013f8b594fcc47098061254bafc5fbe3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/013f8b594fcc47098061254bafc5fbe3tplv-k3u1fbpfcp-watermark.png)
 
 这样是可以调试 Button 组件源码的，但是比较别扭。
 
@@ -119,7 +119,7 @@ antd 下载下来，安装完依赖之后，我们开始 build。
 
 去 react 项目的 node_modules 下，找到 antd 的 package.json 看一下，你会发现它有三种入口：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/a4149cf082614376a80c511466607a1btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a4149cf082614376a80c511466607a1btplv-k3u1fbpfcp-watermark.png)
 
 - main 是 commonjs 的入口，也就是 require('antd') 的时候会走这个。
 
@@ -135,19 +135,19 @@ antd 下载下来，安装完依赖之后，我们开始 build。
 
 执行 npm run dist，就会构建出 dist 目录，下面是 UMD 的代码：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/8a1b6580d0564b58adb118516d8027e8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8a1b6580d0564b58adb118516d8027e8tplv-k3u1fbpfcp-watermark.png)
 
-![](14-实战案例：调试Ant-Design组件源码.assets/4035e640277f4dc38cafd24d87897879tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4035e640277f4dc38cafd24d87897879tplv-k3u1fbpfcp-watermark.png)
 
 你会发现默认的构建就是会生成 sourcemap 的，其实你去那个 react 测试项目里看下，从 npm 下载的 antd 包也带了 sourcemap：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/95b6de880b3946adbbde8bb0e9162b40tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/95b6de880b3946adbbde8bb0e9162b40tplv-k3u1fbpfcp-watermark.png)
 
 那直接用 dist 入口的代码就能调试源码了么？
 
 我们试一下：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/2884f766bf464ff2b72b06d562040635tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2884f766bf464ff2b72b06d562040635tplv-k3u1fbpfcp-watermark.png)
 
 把引入组件的地方换成 dist 目录下，也就是用 UMD 形式的入口。
 
@@ -157,11 +157,11 @@ antd 下载下来，安装完依赖之后，我们开始 build。
 
 之前前面是这样的：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/416b90dedfe44a43a1365c303c87f039tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/416b90dedfe44a43a1365c303c87f039tplv-k3u1fbpfcp-watermark.png)
 
 现在是这样：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/52b35096ca87411299d3f4951a4d7214tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/52b35096ca87411299d3f4951a4d7214tplv-k3u1fbpfcp-watermark.png)
 
 也就是没了 babel runtime 的代码，这明显是源码了。
 
@@ -169,10 +169,10 @@ antd 下载下来，安装完依赖之后，我们开始 build。
 
 之前是这样的：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/6a11926873524c60afb482efbef97917tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6a11926873524c60afb482efbef97917tplv-k3u1fbpfcp-watermark.png)
 
 现在是这样：
-![](14-实战案例：调试Ant-Design组件源码.assets/bad94a64d110428497be3f55d74be02etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bad94a64d110428497be3f55d74be02etplv-k3u1fbpfcp-watermark.png)
 
 依然还是 React.createElement，而不是 jsx，也没有 ts 的代码。
 
@@ -182,7 +182,7 @@ antd 下载下来，安装完依赖之后，我们开始 build。
 
 因为它的编译流程是这样的：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/ea239ead77974ea5bfe0f21a8f09bdc3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ea239ead77974ea5bfe0f21a8f09bdc3tplv-k3u1fbpfcp-watermark.png)
 
 代码经过了 tsc 的编译，然后又经过了 babel 的编译，最后再通过 webpack 打包成 bundle.js。
 
@@ -204,17 +204,17 @@ devtool 可以设置 soruce-map，就是生成 sourcemap，但是这个不会关
 
 antd 的编译工具链在 @ant-design/tools 这个包里，从 antd/node_modules/@antd-design/tools/lib/getWebpackConfig.js 就可以找到 webpack 的配置：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/a563792958264bc0894fd2ae3dc7914ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a563792958264bc0894fd2ae3dc7914ctplv-k3u1fbpfcp-watermark.png)
 
 搜一下 ts-loader，你就会看到这段配置：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/a87e44b989e84182a94fbadae88b00e6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a87e44b989e84182a94fbadae88b00e6tplv-k3u1fbpfcp-watermark.png)
 
 确实就像我们分析的，tsx 会经过 ts-loader 和 babel-loader 的处理。
 
 搜一下 devtool，你会发现它的配置是 source-map：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/dca68066fce84506971d31e8b6e92deatplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/dca68066fce84506971d31e8b6e92deatplv-k3u1fbpfcp-watermark.png)
 
 这就是 antd 虽然有 sourcemap，但是关联不到 tsx 源码的原因。
 
@@ -224,37 +224,37 @@ antd 的编译工具链在 @ant-design/tools 这个包里，从 antd/node_module
 
 并且改一下 babel 配置，设置 sourceMap 为 true，让它生成 sourcemap。 
 
-![](14-实战案例：调试Ant-Design组件源码.assets/dae0c63384904921b49a3932aab8286dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/dae0c63384904921b49a3932aab8286dtplv-k3u1fbpfcp-watermark.png)
 
 ts也同样要生成 sourcemap，不过那个是在根目录的 tsconfig.json里改：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/8ea02551cef7480684fa8ac0b2b55664tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8ea02551cef7480684fa8ac0b2b55664tplv-k3u1fbpfcp-watermark.png)
 
 改完这三点之后，再重新跑 npm run dist。
 
 dist 目录下会生成新的 antd.js 和 antd.js.map。
 
-![](14-实战案例：调试Ant-Design组件源码.assets/bfc155ace2a64817bc76930cf0688912tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bfc155ace2a64817bc76930cf0688912tplv-k3u1fbpfcp-watermark.png)
 
 把它复制到 react 项目的 node_modules/antd/dist 下，覆盖之前的。
 
 清一下 babel-loader 的缓存，删除整个 .cache 目录：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/77ca1e6d79b5411b8c250032b6501056tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/77ca1e6d79b5411b8c250032b6501056tplv-k3u1fbpfcp-watermark.png)
 
 重新跑 dev server。
 
 注意，这里要用 dist 下的代码：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/a00e5b1f034e4e43a3defbede3fa1fabtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a00e5b1f034e4e43a3defbede3fa1fabtplv-k3u1fbpfcp-watermark.png)
 
 然后再跑到断点的位置，进入组件源码，你会进入一个新世界：
 
-![](14-实战案例：调试Ant-Design组件源码.assets/a1285723e2374833b29d492754c5637ctplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a1285723e2374833b29d492754c5637ctplv-k3u1fbpfcp-watermark.gif)
 
 ts 类型、jsx 的语法，熟悉的感觉又回来了，这不就是 antd 组件的源码么！
 
-![](14-实战案例：调试Ant-Design组件源码.assets/da58cdf18a4b47a88134e19a81e36393tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/da58cdf18a4b47a88134e19a81e36393tplv-k3u1fbpfcp-watermark.gif)
 
 你可以断点调试 antd 的参数是怎么处理的，什么参数会走什么逻辑等。
 
@@ -268,7 +268,7 @@ ts 类型、jsx 的语法，熟悉的感觉又回来了，这不就是 antd 组�
 
 这个也不是问题，可以执行下 npx patch-package  antd，会生成这样一个 patch 文件:
 
-![](14-实战案例：调试Ant-Design组件源码.assets/548502b7a9124ec6a2913189a9740436tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/548502b7a9124ec6a2913189a9740436tplv-k3u1fbpfcp-watermark.png)
 
 patch 文件里记录了你对 antd 包的改动，这个可以上传到 git 仓库，其他小伙伴拉下来再执行 npx patch-package 就会自动应用这些改动。
 

@@ -22,7 +22,7 @@ Performance 是 Chrome DevTools 内置的用来分析代码执行耗时的工具
 
 比如这就是一个长任务：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/f563fcd3253243b18d29bde07ed25b83tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f563fcd3253243b18d29bde07ed25b83tplv-k3u1fbpfcp-watermark.png)
 
 优化 js 运行性能的目标就是消除它。
 
@@ -61,7 +61,7 @@ Performance 是 Chrome DevTools 内置的用来分析代码执行耗时的工具
 
 用 npx http-server . 跑一个静态服务器
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/4e865db1743f41b5a95000c5bb6ab85dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4e865db1743f41b5a95000c5bb6ab85dtplv-k3u1fbpfcp-watermark.png)
 
 然后浏览器访问。
 
@@ -69,27 +69,27 @@ Performance 是 Chrome DevTools 内置的用来分析代码执行耗时的工具
 
 点击 reload，录制几秒：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/b8be151660bc45ce97bcfff5cf8917a5tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/b8be151660bc45ce97bcfff5cf8917a5tplv-k3u1fbpfcp-watermark.gif)
 
 Main 的部分就是主线程，向下拖动放大就可以看到代码执行情况也就是 Event Loop 的详情。
 
 你可能首先会注意到这些一个个很细的 task：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/40f874f2b8614322be5bc04ed25c962atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/40f874f2b8614322be5bc04ed25c962atplv-k3u1fbpfcp-watermark.png)
 
 放大可以看到是渲染的 repaint：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/5acf1a2cc6274171a6ed3da4702dba38tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5acf1a2cc6274171a6ed3da4702dba38tplv-k3u1fbpfcp-watermark.png)
 
 或者是 reflow 和 repaint：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/0d1d7499e78e4b3a85f703761218e163tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0d1d7499e78e4b3a85f703761218e163tplv-k3u1fbpfcp-watermark.png)
 
 也就是重新计算样式和重新渲染的过程，这些是宏任务。
 
 再往前，可以看到 parse html 的那个 task：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/c65c7f2452414816840a100a827fdecftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c65c7f2452414816840a100a827fdecftplv-k3u1fbpfcp-watermark.png)
 
 这就是我们的 js 代码执行的部分了。
 
@@ -105,11 +105,11 @@ Main 的部分就是主线程，向下拖动放大就可以看到代码执行情
 
 比如这样：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/6586fe7892604854a3f6067e65a60667tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6586fe7892604854a3f6067e65a60667tplv-k3u1fbpfcp-watermark.png)
 
 再重新录制一下，就这样了：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/d3a6be246421463b958fca41427b6c4ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d3a6be246421463b958fca41427b6c4ctplv-k3u1fbpfcp-watermark.png)
 
 现在是不是就明显多了。
 
@@ -123,7 +123,7 @@ Main 的部分就是主线程，向下拖动放大就可以看到代码执行情
 
 倒是可以点击查看详情，然后定位到对应的代码：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/02618e45554f499598d03f37177c7972tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/02618e45554f499598d03f37177c7972tplv-k3u1fbpfcp-watermark.gif)
 
 但还是不够直观。
 
@@ -131,11 +131,11 @@ Main 的部分就是主线程，向下拖动放大就可以看到代码执行情
 
 就是这样，换成有名字的函数：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/7bca12fb4ca64a8eae0e37ab598833cftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7bca12fb4ca64a8eae0e37ab598833cftplv-k3u1fbpfcp-watermark.png)
 
 然后再分析：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/61801f661079490b8d5f650dcefb2806tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/61801f661079490b8d5f650dcefb2806tplv-k3u1fbpfcp-watermark.png)
 
 现在是不是就很清楚了。
 
@@ -171,7 +171,7 @@ console.log('start');
 
 最后执行了 timer2 的宏任务。
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/98d9cb60e8e84db6ae220b824b0887d1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/98d9cb60e8e84db6ae220b824b0887d1tplv-k3u1fbpfcp-watermark.png)
 
 这样我们就通过 Performance 看到了真实的宏微任务的划分以及执行顺序。
 
@@ -179,11 +179,11 @@ console.log('start');
 
 MutationObserver 是监听 dom 变化的，比如属性、子节点等：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/57a80af6a26649e7a67547c862040d01tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/57a80af6a26649e7a67547c862040d01tplv-k3u1fbpfcp-watermark.png)
 
 试一下：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/b88ed9e744224fb2a3f741a6f0d77dd5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b88ed9e744224fb2a3f741a6f0d77dd5tplv-k3u1fbpfcp-watermark.png)
 
 可以看到，MutationObserver 确实是微任务。
 
@@ -191,11 +191,11 @@ MutationObserver 是监听 dom 变化的，比如属性、子节点等：
 
 把 setTimeout 换成 rAF：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/479a8a7bbc7d4d58a59ec1dc5ee40e40tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/479a8a7bbc7d4d58a59ec1dc5ee40e40tplv-k3u1fbpfcp-watermark.png)
 
 可以看到，rAF 也是宏任务：
 
-![](21-面试必问的异步顺序问题，用Performance轻松理清.assets/4d19f1dd89bf4db7bd1a37777bc21ea6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4d19f1dd89bf4db7bd1a37777bc21ea6tplv-k3u1fbpfcp-watermark.png)
 
 全部测试代码：
 

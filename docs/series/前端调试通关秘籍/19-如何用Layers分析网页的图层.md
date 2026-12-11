@@ -14,13 +14,13 @@ keywords: [前端调试]
 
 用 Performance 分析页面运行流程的时候，你可能会主线程发现这样的任务：
 
-![](19-如何用Layers分析网页的图层.assets/5a2d31a814e24ace995b277eff44edf4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5a2d31a814e24ace995b277eff44edf4tplv-k3u1fbpfcp-watermark.png)
 
 回流、重绘、绘制，然后再合并图层。
 
 下面还有 Compositor 线程，专门用来合并图层：
 
-![](19-如何用Layers分析网页的图层.assets/685a96defae64744adc26d2f2808bf63tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/685a96defae64744adc26d2f2808bf63tplv-k3u1fbpfcp-watermark.png)
 
 
 说明网页前面的绘制是在绘制在不同的图层上的。
@@ -39,21 +39,21 @@ keywords: [前端调试]
 
 在 more tools 里开启 Layers：
 
-![](19-如何用Layers分析网页的图层.assets/f33a742bcc0e47f9b99b62c7abfc2a46tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f33a742bcc0e47f9b99b62c7abfc2a46tplv-k3u1fbpfcp-watermark.png)
 
 就可以看到所有的图层，就是被黑框框出的那些：
 
-![](19-如何用Layers分析网页的图层.assets/b02e477e87fa47fc81e6aaad3b0b2522tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b02e477e87fa47fc81e6aaad3b0b2522tplv-k3u1fbpfcp-watermark.png)
 
 选中某一个图层后，会展示图层的详细信息：
 
-![](19-如何用Layers分析网页的图层.assets/32f893f81f944a01b1f227090ee50978tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/32f893f81f944a01b1f227090ee50978tplv-k3u1fbpfcp-watermark.png)
 
 图层大小、创建图层的原因、内存估计等。
 
 点击下面的 Paint Profiler 可以看到这个图层绘制的过程：
 
-![](19-如何用Layers分析网页的图层.assets/2c9a180817a14f45b23cb2e1cf124f8ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2c9a180817a14f45b23cb2e1cf124f8ctplv-k3u1fbpfcp-watermark.png)
 
 你会看到一些类似 canvas 的 api，这就是浏览器实现网页渲染的底层流程。这个我们不大需要关注。
 
@@ -65,15 +65,15 @@ Layers 工具最有用的是可以分析图层创建的原因，不过 Chrome De
 
 首先，Safari 的 DevTools 要在 偏好设置 > 高级 里手动开启下，：
 
-![](19-如何用Layers分析网页的图层.assets/c01e585f0bee43ae818815a69bf8ba45tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c01e585f0bee43ae818815a69bf8ba45tplv-k3u1fbpfcp-watermark.png)
 
 打开 DevTools，这个层就是用于图层分析的：
 
-![](19-如何用Layers分析网页的图层.assets/15b1de5a6d314b50b9223144bf48419ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/15b1de5a6d314b50b9223144bf48419ftplv-k3u1fbpfcp-watermark.png)
 
 还是以掘金为例：
 
-![](19-如何用Layers分析网页的图层.assets/86b276acea164350bc645e1ae010528etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/86b276acea164350bc645e1ae010528etplv-k3u1fbpfcp-watermark.png)
 
 中间区域展示的就是页面中的图层。
 
@@ -81,25 +81,25 @@ Layers 工具最有用的是可以分析图层创建的原因，不过 Chrome De
 
 **显示图层边框**就是会给每个图层加上绿色边框，可以直观地看到有哪些区域是在单独的图层渲染的。
 
-![](19-如何用Layers分析网页的图层.assets/cc8f352c1be749b193e0ab1a00a52e19tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/cc8f352c1be749b193e0ab1a00a52e19tplv-k3u1fbpfcp-watermark.gif)
 
 **启用绘图闪烁**就是在每帧渲染都会闪一下，能直观看出哪块做了新一帧的渲染。
 
-![](19-如何用Layers分析网页的图层.assets/691f862a4ba543cf880ef75afb8ff0fftplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/691f862a4ba543cf880ef75afb8ff0fftplv-k3u1fbpfcp-watermark.gif)
 
 **显示页面中所有的层**会在右边列出页面中所有的图层，可以看到页面上有 19 个图层。
 
-![](19-如何用Layers分析网页的图层.assets/1ef4f6277bd44b8481b79fb998dfb57ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1ef4f6277bd44b8481b79fb998dfb57ftplv-k3u1fbpfcp-watermark.png)
 
 而且点击图层可以看到每个图层创建的原因：
 
 比如 html，是因为是根元素创建的图层。
 
-![](19-如何用Layers分析网页的图层.assets/b2f59337e9a946ed96e5a243d5a6c5e0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b2f59337e9a946ed96e5a243d5a6c5e0tplv-k3u1fbpfcp-watermark.png)
 
 导航栏是因为 2 个原因创建的图层：元素有 3D 转换，有 position:fixed 的样式。
 
-![](19-如何用Layers分析网页的图层.assets/ff88c59ae04b404daf019ebe15b07605tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ff88c59ae04b404daf019ebe15b07605tplv-k3u1fbpfcp-watermark.png)
 
 3D 转换会创建图层是因为会专门用 GPU 做计算和渲染；position：fixed 会创建图层是因为脱离了文档流。
 
@@ -107,17 +107,17 @@ Layers 工具最有用的是可以分析图层创建的原因，不过 Chrome De
 
 那么我们试一下，我们找个元素加上 will-change 的样式：
 
-![](19-如何用Layers分析网页的图层.assets/a31f684fad9e4986982a307262c54a18tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/a31f684fad9e4986982a307262c54a18tplv-k3u1fbpfcp-watermark.gif)
 
 看，绿框了，这说明新建了图层，我们去 Layers 看下原因。
 
-![](19-如何用Layers分析网页的图层.assets/48e9c31091a0451a93543f65b3ef127etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/48e9c31091a0451a93543f65b3ef127etplv-k3u1fbpfcp-watermark.png)
 
 创建图层的原因就是 will-change。
 
 如果层这里没更新，关掉再打开层就好了：
 
-![](19-如何用Layers分析网页的图层.assets/7ea9f4f70fdc46c497d242dbd4c9e3catplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/7ea9f4f70fdc46c497d242dbd4c9e3catplv-k3u1fbpfcp-watermark.png)
 
 will-change 只有 opacity、transform、transform-style、perspective、filter、backdrop-filter 这 6 个属性值的时候才会新建图层。
 
@@ -125,7 +125,7 @@ will-change 只有 opacity、transform、transform-style、perspective、filter�
 
 而且图层之间的上下关系也可以直观的看出来：
 
-![](19-如何用Layers分析网页的图层.assets/aa2d25daa6414feea9e2c9fbcdcdc820tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/aa2d25daa6414feea9e2c9fbcdcdc820tplv-k3u1fbpfcp-watermark.gif)
 
 
 

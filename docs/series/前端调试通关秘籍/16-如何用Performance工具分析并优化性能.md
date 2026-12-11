@@ -63,15 +63,15 @@ Chrome DevTools 的 Performance 工具是性能分析和优化的利器，因为
 
 打开 chrome devtools 的 Performance 面板，点击 reload 按钮，会重新加载页面并开始记录耗时：
 
-![](16-如何用Performance工具分析并优化性能.assets/ca45ac441bd04db683793db8c4401a33tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ca45ac441bd04db683793db8c4401a33tplv-k3u1fbpfcp-watermark.png)
 
 过几秒点击结束。
 
-![](16-如何用Performance工具分析并优化性能.assets/53a1671072e240c9afb445e468c03e79tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/53a1671072e240c9afb445e468c03e79tplv-k3u1fbpfcp-watermark.png)
 
 这时候界面就会展示出记录的信息：
 
-![](16-如何用Performance工具分析并优化性能.assets/25bd01e6e0954ffaa4b15dc9bb0f9a7atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/25bd01e6e0954ffaa4b15dc9bb0f9a7atplv-k3u1fbpfcp-watermark.png)
 
 图中标出的 Main 就是主线程。其余的 Frames、Network 等是浏览器的其他线程。
 
@@ -81,11 +81,11 @@ Chrome DevTools 的 Performance 工具是性能分析和优化的利器，因为
 
 当你点击某个宏任务的时候，在下面的面板会显示调用栈的详情（选择 bottom-up 是列表展示， call tree 是树形展示）
 
-![](16-如何用Performance工具分析并优化性能.assets/0717d1b36fa84c4986996aa01d4fc755tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0717d1b36fa84c4986996aa01d4fc755tplv-k3u1fbpfcp-watermark.png)
 
 每个函数的耗时也都显示在左侧，右侧有源码地址，点击就可以跳到 Sources 对应的代码。
 
-![](16-如何用Performance工具分析并优化性能.assets/e96d39a5639b44acbefa947e79f7e678tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e96d39a5639b44acbefa947e79f7e678tplv-k3u1fbpfcp-watermark.png)
 
 直接展示了每行代码的耗时，太方便了！
 
@@ -95,7 +95,7 @@ Chrome DevTools 的 Performance 工具是性能分析和优化的利器，因为
 
 在 Performance 中也可以看到 Task 被标红了，下面的 summary 面板也显示了 long task 的警告。
 
-![](16-如何用Performance工具分析并优化性能.assets/9c2ae86a348242e080d90259b5083734tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9c2ae86a348242e080d90259b5083734tplv-k3u1fbpfcp-watermark.png)
 
 有同学可能会问：为什么要优化 long task 呢？
 
@@ -157,13 +157,13 @@ addEventListener('message', function(evt) {
 
 完美。我们再跑一下试试：
 
-![](16-如何用Performance工具分析并优化性能.assets/c48972ec59e247c091ff0842eaa4923btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c48972ec59e247c091ff0842eaa4923btplv-k3u1fbpfcp-watermark.png)
 
 哇，long task 一个都没有了！
 
 然后你还会发现 Main 线程下面多了两个 Worker 线程：
 
-![](16-如何用Performance工具分析并优化性能.assets/d80d8487fb8d4da193aa3a6440f1f1bbtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d80d8487fb8d4da193aa3a6440f1f1bbtplv-k3u1fbpfcp-watermark.png)
 
 虽然 Worker 还有 long task，但是不重要，毕竟计算量在那，只要主线程没有 long task 就行。
 
@@ -171,11 +171,11 @@ addEventListener('message', function(evt) {
 
 我们再看下 Sources 面板：
 
-![](16-如何用Performance工具分析并优化性能.assets/e0fc206691674b45bb873fa283bd7a93tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e0fc206691674b45bb873fa283bd7a93tplv-k3u1fbpfcp-watermark.png)
 
 对比下之前的：
 
-![](16-如何用Performance工具分析并优化性能.assets/e96d39a5639b44acbefa947e79f7e678tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e96d39a5639b44acbefa947e79f7e678tplv-k3u1fbpfcp-watermark.png)
 
 这优化力度，肉眼可见！
 

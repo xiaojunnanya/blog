@@ -10,11 +10,11 @@ keywords: [前端调试]
 
 用 Performance 工具分析网页的时候，你可能会看到 FP、DCL、FCP、L、LCP 这些东西：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/f6bd8ffa32284548bbd4e6a34d19ab1ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f6bd8ffa32284548bbd4e6a34d19ab1ftplv-k3u1fbpfcp-watermark.png)
 
 勾选 web vitals 的话，还能看到具体的时间：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/edd9d9bb22af4e888f6cc29e0ee1e2a0tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/edd9d9bb22af4e888f6cc29e0ee1e2a0tplv-k3u1fbpfcp-watermark.png)
 
 这是什么呢？
 
@@ -96,7 +96,7 @@ Largest Contentful Paint，最大的内容（文字/图片）渲染的时间。
 
 计算方式是从网页开始渲染到渲染完成，每次渲染内容都对比下大小，如果是更大的内容，就更新下 LCP 的值：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/09d9b1e47dc34e4fb6eee7e55b9c16a3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/09d9b1e47dc34e4fb6eee7e55b9c16a3tplv-k3u1fbpfcp-watermark.png)
 
 可以通过 PerformanceObserver 的 api 来拿到计算结果：
 
@@ -216,7 +216,7 @@ Total Blocking Time，记录在首次内容渲染（FCP）到可以处理交互�
 
 Cumulative Layout Shift，累计布局偏移，记录了页面上非预期的位移波动。计算方式为：位移影响的面积 * 位移距离（完整计算过程感兴趣可以看[官方文档](https://web.dev/cls/#%E5%B8%83%E5%B1%80%E5%81%8F%E7%A7%BB%E5%88%86%E6%95%B0)）
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/ca840716a4bb4256b7300467aefebdc2tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ca840716a4bb4256b7300467aefebdc2tplv-k3u1fbpfcp-watermark.png)
 
 举个例子，比如一个图片没加载完的时候是 50 * 50 的大小，但是加载完之后变为了 100 * 100，这就是布局的波动，会影响体验。
 
@@ -230,7 +230,7 @@ Speed Index，页面可见部分的显示速度, 单位是时间
 
 这个指标也有快、适度、慢的区间，用性能测试工具测量时会转为相应的分数：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/740af5fb73eb4bc8b7aa6d546c592f1etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/740af5fb73eb4bc8b7aa6d546c592f1etplv-k3u1fbpfcp-watermark.png)
 
 指标这么多，哪些指标是要重点关注的呢？谷歌选出了 3 个核心指标：
 
@@ -250,19 +250,19 @@ CLS 是布局稳定性，是能反应用户体验的一个指标。
 
 我们可以通过 LightHouse 工具来测量性能指标：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/c11fe1b78b084e8aa510c5fb9a794543tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c11fe1b78b084e8aa510c5fb9a794543tplv-k3u1fbpfcp-watermark.png)
 
 点击 analyze page load 就会开始测量。
 
 会给出 FCP、LCP、SI、TTI、TBT、CLS 性能指标的值，并根据值的区间计算得分：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/c3bf5ae0c95a427392b74ac83f9dd9c5tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c3bf5ae0c95a427392b74ac83f9dd9c5tplv-k3u1fbpfcp-watermark.png)
 
 下面还会给出针对不同指标的优化建议：
 
 比如我们前面提到的图片设置 width 和 height 来优化 CLS：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/63421766cb4f4166856181e6da9b4964tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/63421766cb4f4166856181e6da9b4964tplv-k3u1fbpfcp-watermark.png)
 
 有的同学可能会说怎么没有 Core Web Vitals 的 FID，确实，LighoutHouse 的指标里没这个，但是可以用 TBT 代替。
 
@@ -274,11 +274,11 @@ TBT 是阻塞总时长，是从首次内容渲染（FCP）到可交互（TTI）�
 
 至于为什么没有 FID，lighouthouse 的文档里有解释：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/f09cdc0de6c14192acd94351569a7bd3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f09cdc0de6c14192acd94351569a7bd3tplv-k3u1fbpfcp-watermark.png)
 
 至于得分是怎么算出来的，什么时候标红、标绿、标黄，自然是有区间的：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/eec87cf24bb340b9be5c43a8c66ee6f8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/eec87cf24bb340b9be5c43a8c66ee6f8tplv-k3u1fbpfcp-watermark.png)
 
 比如 LCP 小于 2.5s 是 good，标绿，大于 4s 标红等。
 
@@ -286,7 +286,7 @@ LightHouse 还提供了一个[可视化的计算器](https://googlechrome.github
 
 可以看到指标在不同值的时候的分数和颜色，或者看达到多少分数需要把指标优化到多少：
 
-![](17-Web-Vitals如何计算？如何衡量网页性能？.assets/780b1a2e96a7416bae3f8a67aeefc5c9tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/780b1a2e96a7416bae3f8a67aeefc5c9tplv-k3u1fbpfcp-watermark.gif)
 
 当你有优化目标的时候，可以通过这个计算器看看要达到多少分需要把指标优化到什么程度。
 

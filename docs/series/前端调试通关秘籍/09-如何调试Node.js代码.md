@@ -26,7 +26,7 @@ const fs = require('fs/promises');
 
 就是简单的文件读写，先用 node index.js 跑一下：
 
-![](09-如何调试Node.js代码.assets/4ad44d4b369c44aeb1b027fa1c0ef187tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/4ad44d4b369c44aeb1b027fa1c0ef187tplv-k3u1fbpfcp-watermark.gif)
 
 然后以调试模式启动，加个 --inspect-brk 参数：
 
@@ -38,7 +38,7 @@ node --inspect-brk ./index.js
 
 然后你就会发现它打印了 ws 的地址：
 
-![](09-如何调试Node.js代码.assets/6924c300b2a4465d824be62a09aff58ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6924c300b2a4465d824be62a09aff58ctplv-k3u1fbpfcp-watermark.png)
 
 这就是调试的服务端。
 
@@ -52,25 +52,25 @@ Node.js 可以用 Chrome DevTools 来调试：
 
 打开 [chrome://inspect/#devices](chrome://inspect/#devices)，下面列出的是所有可以调试的目标，也就是 ws 服务端：
 
-![](09-如何调试Node.js代码.assets/366f98f2790d4e48978b0ac010c0bfbftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/366f98f2790d4e48978b0ac010c0bfbftplv-k3u1fbpfcp-watermark.png)
 
 你会发现这里列出了我们启动的跑的那个 node 脚本。
 
 这是因为我在网络端口里加上了 node 的 ws 调试服务的端口：
 
-![](09-如何调试Node.js代码.assets/f8ca24ccbcae45d8a452570ef70c1ad3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f8ca24ccbcae45d8a452570ef70c1ad3tplv-k3u1fbpfcp-watermark.png)
 
 node 调试服务默认是跑在 9229 端口，但是也可以换：
 
-![](09-如何调试Node.js代码.assets/bdf99777bc5146429e6ca33964a9d06etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bdf99777bc5146429e6ca33964a9d06etplv-k3u1fbpfcp-watermark.png)
 
 只要把它的端口加入到配置里就可以了：
 
-![](09-如何调试Node.js代码.assets/b8e06a498bed4aa9970aca8ee89e3ea1tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/b8e06a498bed4aa9970aca8ee89e3ea1tplv-k3u1fbpfcp-watermark.gif)
 
 点击 inspect 就可以调试这个 node 脚本了：
 
-![](09-如何调试Node.js代码.assets/d59d2a9dfef84987bff9d3cfcf7c3d8ftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d59d2a9dfef84987bff9d3cfcf7c3d8ftplv-k3u1fbpfcp-watermark.png)
 
 但是这样也是和调试网页一样的问题，在 Chrome DevTools 里调试，在 VSCode 里写代码，这俩是分离开的，切来切去也挺不方便的。
 
@@ -84,19 +84,19 @@ node 调试服务默认是跑在 9229 端口，但是也可以换：
 
 我们创建 .vscode/launch.json 的调试配置文件：
 
-![](09-如何调试Node.js代码.assets/01a493e66c044a08a1db582d482c837atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/01a493e66c044a08a1db582d482c837atplv-k3u1fbpfcp-watermark.png)
 
 添加一个 node 类型的 attach 的调试配置：
 
-![](09-如何调试Node.js代码.assets/8ba365c024b64cb29ffd7bc03a107338tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8ba365c024b64cb29ffd7bc03a107338tplv-k3u1fbpfcp-watermark.png)
 
 端口改成 ws 服务启动的端口 8888:
 
-![](09-如何调试Node.js代码.assets/a6da10b859a242c8b7016ff23823713etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a6da10b859a242c8b7016ff23823713etplv-k3u1fbpfcp-watermark.png)
 
 然后点击 debug 启动：
 
-![](09-如何调试Node.js代码.assets/85322b982c194281ae6316cde09c62c2tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/85322b982c194281ae6316cde09c62c2tplv-k3u1fbpfcp-watermark.gif)
 
 VSCode Debugger 就会连接上 8888 的调试端口开始调试，可以边调试边修改代码。
 
@@ -106,31 +106,31 @@ VSCode Debugger 就会连接上 8888 的调试端口开始调试，可以边调�
 
 当然是可以的：
 
-![](09-如何调试Node.js代码.assets/0f7ab6af77824b7ba5bf0c279b50fc6atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0f7ab6af77824b7ba5bf0c279b50fc6atplv-k3u1fbpfcp-watermark.png)
 
 创建调试配置的时候选择 launch program，指定 program 的路径：
 
-![](09-如何调试Node.js代码.assets/13660bbc88344b7e9cdb630c8113b184tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/13660bbc88344b7e9cdb630c8113b184tplv-k3u1fbpfcp-watermark.png)
 
 VSCode Debugger 就会自动以调试模式跑这个 node 脚本，并且自动 attach 上：
 
-![](09-如何调试Node.js代码.assets/6e36ca648c5b441d8c8d2694fd4936aftplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/6e36ca648c5b441d8c8d2694fd4936aftplv-k3u1fbpfcp-watermark.gif)
 
 这样就方便多了。
 
 如果你也想首行断住，可以加一个 stopOnEntry 的配置：
 
-![](09-如何调试Node.js代码.assets/d8a30e1d3d9e450db0de50b45ba26291tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d8a30e1d3d9e450db0de50b45ba26291tplv-k3u1fbpfcp-watermark.png)
 
 和 node --inspect-brk 启动一样的效果：
 
-![](09-如何调试Node.js代码.assets/0af21fd24edc4fdfb85463d461fa93bbtplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/0af21fd24edc4fdfb85463d461fa93bbtplv-k3u1fbpfcp-watermark.gif)
 
 回过头来我们看一下，为什么 VSCode Debugger 和 Chrome DevTools 都可以调试 node 代码呢？
 
 这是因为都对接了 node 的调试协议，只是实现了各自的 UI：
 
-![](09-如何调试Node.js代码.assets/ee1c4a38e33c4f70aeabb27dbe8c550btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ee1c4a38e33c4f70aeabb27dbe8c550btplv-k3u1fbpfcp-watermark.png)
 
 有的同学可能会问，为啥图上画的是 Chrome Devtools Protocol 呢？node 也是用 CDP 作为调试协议么？
 
@@ -148,17 +148,17 @@ VSCode Debugger 就会自动以调试模式跑这个 node 脚本，并且自动 
 
 通过 node debug 来跑 js 文件，会在首行断住：
 
-![](09-如何调试Node.js代码.assets/e37669f98647414cb49101c5d0758a83tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/e37669f98647414cb49101c5d0758a83tplv-k3u1fbpfcp-watermark.png)
 
 然后可以通过 run、cont、next、step 等命令来实现单步调试，通过 backtrace 打印调用栈，通过 setBreakPoint 等设置断点：
 
 比如用 setBreakPoint（sb）命令在第四行打个断点：
 
-![](09-如何调试Node.js代码.assets/cccf6ccb6f3c42d1ba6e21729461bcbbtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/cccf6ccb6f3c42d1ba6e21729461bcbbtplv-k3u1fbpfcp-watermark.png)
 
 然后 cont(c) 命令继续执行，backtrace(bt) 打印调用栈：
 
-![](09-如何调试Node.js代码.assets/f7092059ba5546a18eefa62ba3593ef1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f7092059ba5546a18eefa62ba3593ef1tplv-k3u1fbpfcp-watermark.png)
 
 虽然该有的调试功能都有，但是这样调试还是比较费劲的。
 
@@ -170,7 +170,7 @@ VSCode Debugger 就会自动以调试模式跑这个 node 脚本，并且自动 
 
 其实还挺容易想到的，就是加一个中间的服务来做转换：
 
-![](09-如何调试Node.js代码.assets/09db8c36ef444c4fab5a2fec9a933b4dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/09db8c36ef444c4fab5a2fec9a933b4dtplv-k3u1fbpfcp-watermark.png)
 
 这个服务是 node-inspector 这个包提供的。
 
@@ -180,7 +180,7 @@ VSCode Debugger 就会自动以调试模式跑这个 node 脚本，并且自动 
 
 当时就有了这样一个 pr，把 v8 inspector 集成到 Node.js 中：
 
-![](09-如何调试Node.js代码.assets/5d52712367cf435b886cbf8cd6756ef7tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/5d52712367cf435b886cbf8cd6756ef7tplv-k3u1fbpfcp-watermark.png)
 
 这个 v8 inspector 就是从 chrome 的内核 blink 里剥离出来的让 v8 支持 chrome devtools protocol 的部分。
 
@@ -188,7 +188,7 @@ VSCode Debugger 就会自动以调试模式跑这个 node 脚本，并且自动 
 
 之后 Node.js 就在 v6.3 中加入了这个功能：
 
-![](09-如何调试Node.js代码.assets/c0d03538aed94ba9805eabae1d8c48e6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c0d03538aed94ba9805eabae1d8c48e6tplv-k3u1fbpfcp-watermark.png)
 
 并且在成熟之后去掉了对 v8 debug protocol 的支持，也就是废弃了 node debug 命令，改为了 node inspect。
 
@@ -196,7 +196,7 @@ VSCode Debugger 就会自动以调试模式跑这个 node 脚本，并且自动 
 
 当然，之前作为两个协议的中转的服务 node-inspector 也就退出了历史舞台。
 
-![](09-如何调试Node.js代码.assets/a7a0001990da4f6aa238c7f795415aa8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/a7a0001990da4f6aa238c7f795415aa8tplv-k3u1fbpfcp-watermark.png)
 
 所以今天，我们可以轻易的用 Chrome DevTools 来调试 Node.js 代码。
 
@@ -210,7 +210,7 @@ VSCode 是一个通用的编辑器，是要支持多种语言的，也就是它�
 
 可以加一个中间层，VSCode 的调试 UI 只要支持这个中间的调试协议就可以了，其余的调试协议适配到这个调试协议上来：
 
-![](09-如何调试Node.js代码.assets/b1385a2ba0734218943690a0495a8513tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b1385a2ba0734218943690a0495a8513tplv-k3u1fbpfcp-watermark.png)
 
 这就是 DAP 协议，debugger adpater protocol。
 
@@ -218,7 +218,7 @@ Node.js 在把调试工具的协议换成 Chrome Devtools Protocol 之后，只�
 
 这样我们就可以在 VSCode 里调试 Node.js 了。
 
-![](09-如何调试Node.js代码.assets/d97b87356f6e412b814dcd100ac43731tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d97b87356f6e412b814dcd100ac43731tplv-k3u1fbpfcp-watermark.png)
 
 
 

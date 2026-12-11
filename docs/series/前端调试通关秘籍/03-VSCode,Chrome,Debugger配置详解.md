@@ -12,7 +12,7 @@ keywords: [前端调试]
 
 首先，调试配置文件不用自己创建，可以直接点击 Debug 窗口的 `create a launch.json file` 快速创建：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/00039d6dbc2b41c3bcad8a9d3c7942bctplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/00039d6dbc2b41c3bcad8a9d3c7942bctplv-k3u1fbpfcp-watermark.gif)
 
 
 
@@ -20,15 +20,15 @@ keywords: [前端调试]
 
 创建 Chrome Debug 配置有两种方式：launch 和 attach：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/9eb056709f19465b99ba6461a3793f76tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/9eb056709f19465b99ba6461a3793f76tplv-k3u1fbpfcp-watermark.png)
 
 它们只是 request 的配置不同：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/d448792e02224ebab00592c1c157d5c9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/d448792e02224ebab00592c1c157d5c9tplv-k3u1fbpfcp-watermark.png)
 
 我们知道，调试就是把浏览器跑起来，访问目标网页，这时候会有一个 ws 的调试服务，我们用 frontend 的 ws 客户端连接上这个 ws 服务，就可以进行调试了。
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/ab654aeeb1b44368a4ebb11a47aabcf1tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ab654aeeb1b44368a4ebb11a47aabcf1tplv-k3u1fbpfcp-watermark.png)
 
 VSCode 的 Debugger 会多一层适配器协议的转换，但是原理差不多。
 
@@ -46,7 +46,7 @@ launch 的意思是把 url 对应的网页跑起来，指定调试端口，然�
 
 Chrome 跑起来之后，你可以打开几个网页，比如百度、掘金，然后你访问 localhost:9222/json，这时候你就会发现所有的 ws 服务的地址了：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/34b33f777f6f440aad6d178d27059841tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/34b33f777f6f440aad6d178d27059841tplv-k3u1fbpfcp-watermark.png)
 
 为什么每个页面有单独的 ws 服务呢？
 
@@ -54,15 +54,15 @@ Chrome 跑起来之后，你可以打开几个网页，比如百度、掘金，�
 
 然后你创建一个 attach 的 Chrome Debug 配置：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/ccee7b4e00f34a6caca16b29e90e3cd6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ccee7b4e00f34a6caca16b29e90e3cd6tplv-k3u1fbpfcp-watermark.png)
 
 点击启动，就会看到 VSCode Debugger 和每一个页面的 ws 调试服务建立起了链接：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/8746bd0c22a84b72b8ff35b9e09c6e5dtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/8746bd0c22a84b72b8ff35b9e09c6e5dtplv-k3u1fbpfcp-watermark.png)
 
 比如访问之前的 React 项目，就可以进行调试了：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/941051639fa242499cf4be34d486c21etplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/941051639fa242499cf4be34d486c21etplv-k3u1fbpfcp-watermark.png)
 
 可以多个页面一起调试，每个页面都有独立的调试上下文。
 
@@ -86,7 +86,7 @@ user data dir 是保存用户数据的地方，比如你的浏览记录、cookie
 open ~/Library/Application\ Support/Google/Chrome/Default/Bookmarks
 ```
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/fc9f337a6af24d23a48fb734050dc402tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/fc9f337a6af24d23a48fb734050dc402tplv-k3u1fbpfcp-watermark.png)
 
 你还可以删掉 Deault/Cookies，之后再访问之前登陆过的网站试一下，是不是都需要登录了？
 
@@ -98,13 +98,13 @@ open ~/Library/Application\ Support/Google/Chrome/Default/Bookmarks
 
 如果用户数据目录已经跑了一个 Chrome 实例，再跑一个候会报这样的错误：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/b7bf00421bea44de9774c429698685f6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/b7bf00421bea44de9774c429698685f6tplv-k3u1fbpfcp-watermark.png)
 
 所以我们用调试模式启动 Chrome 的时候，需要单独指定一下 user data dir 的位置。或者你也把之前的 Chrome 实例关掉，这样才能用默认的。
 
 launch 的配置项里也有 userDataDir 的配置：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/4cb3e64b2f2e496d83531b587af42b2btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4cb3e64b2f2e496d83531b587af42b2btplv-k3u1fbpfcp-watermark.png)
 
 默认是 true，代表创建一个临时目录来保存用户数据。
 
@@ -112,25 +112,25 @@ launch 的配置项里也有 userDataDir 的配置：
 
 这样的好处就是登录状态、历史记录啥的都有：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/8174d69349814d39b02884754834b856tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/8174d69349814d39b02884754834b856tplv-k3u1fbpfcp-watermark.gif)
 
 把 userDataDir 设置为 true 就每次都需要登录了：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/71087ca612904d0f97cf6c2186747de3tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/71087ca612904d0f97cf6c2186747de3tplv-k3u1fbpfcp-watermark.gif)
 
 你也可以指定一个自定义的路径，这样用户数据就会保存在那个目录下：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/2cc4e9bcf67e47b7a1a079a4d7419bf4tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/2cc4e9bcf67e47b7a1a079a4d7419bf4tplv-k3u1fbpfcp-watermark.png)
 
 更重要的是，你安装的 React DevTools、Vue DevTools 插件都是在默认用户数据目录的，要是用临时数据目录跑调试，那这些不都没了？
 
 比如你 userDataDir 设置为 true 的时候，React DevTools 插件是没有的，需要再安装：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/1a0ff3234335421fbf1de1634c5a6966tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/1a0ff3234335421fbf1de1634c5a6966tplv-k3u1fbpfcp-watermark.png)
 
 userDataDir 设置为 false 的时候，安装过的插件都可以直接用：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/6679f7e4cb414288a137a9246c4defc8tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/6679f7e4cb414288a137a9246c4defc8tplv-k3u1fbpfcp-watermark.png)
 
 但是除了调试用之外，平时也会用到 Chrome 呀，同一个 user data dir 只能跑一个 Chrome 实例的话，那不就冲突了？
 
@@ -142,7 +142,7 @@ userDataDir 设置为 false 的时候，安装过的插件都可以直接用：
 
 调试网页的 JS，需要先把 Chrome 跑起来，默认跑的是 Google Chrome，其实它还有另外一个版本 Canary：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/34dcb4210fcc43a99ab7f1bf1827cb4btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/34dcb4210fcc43a99ab7f1bf1827cb4btplv-k3u1fbpfcp-watermark.png)
 
 这是给开发者用的每日构建版，能够快速体验新特性，但是不稳定。
 
@@ -154,10 +154,10 @@ userDataDir 设置为 false 的时候，安装过的插件都可以直接用：
 
 然后指定 runtimeExecutable 为 canary，使用默认的用户数据目录启动：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/ff15afb548584879a545373721cb5df6tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ff15afb548584879a545373721cb5df6tplv-k3u1fbpfcp-watermark.png)
 
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/66cbf73a76864dadb521d9b6a059d081tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/66cbf73a76864dadb521d9b6a059d081tplv-k3u1fbpfcp-watermark.gif)
 
 这样你就可以调试用 canary，平时用 chrome 了，两者都有各自的默认数据目录。
 
@@ -165,7 +165,7 @@ userDataDir 设置为 false 的时候，安装过的插件都可以直接用：
 
 当然，runtimeExecutable 还可以指定用别的浏览器跑：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/f5594c11a60748a5bcbb55e1f0c7136ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/f5594c11a60748a5bcbb55e1f0c7136ctplv-k3u1fbpfcp-watermark.png)
 
 可以是 stable，也就是稳定的 Google Chrome，或者 canary，也就是每日构建版的 Google Chrome Canary，还可以是 custom，然后用 CHROME_PATH 环境变量指定浏览器的地址。
 
@@ -177,19 +177,19 @@ userDataDir 设置为 false 的时候，安装过的插件都可以直接用：
 
 启动 Chrome 的时候，可以指定启动参数，比如每次打开网页都默认调起 Chrome DevTools，就可以加一个 --auto-open-devtools-for-tabs 的启动参数：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/21f888286ffe45398cfec5a23ae8a7eatplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/21f888286ffe45398cfec5a23ae8a7eatplv-k3u1fbpfcp-watermark.png)
 
 效果就是这样的：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/c4502d4fa52041a7bf4c477ca850de76tplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/c4502d4fa52041a7bf4c477ca850de76tplv-k3u1fbpfcp-watermark.gif)
 
 想要无痕模式启动，也就是不加载插件，没有登录状态，就可以加一个 --incognito 的启动参数：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/3497609cca8c4648bec7e01d68020894tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/3497609cca8c4648bec7e01d68020894tplv-k3u1fbpfcp-watermark.png)
 
 调试用的浏览器就会以无痕模式启动了：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/69c9e34e897c46fbb1414e399769c25dtplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/69c9e34e897c46fbb1414e399769c25dtplv-k3u1fbpfcp-watermark.gif)
 
 其实我们设置的 userDataDir 就是指定了 --user-data-dir 的启动参数。
 
@@ -199,51 +199,51 @@ userDataDir 设置为 false 的时候，安装过的插件都可以直接用：
 
 代码是经过编译打包然后在浏览器运行的，比如这样：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/02702be2b689431695c92ae00107463atplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/02702be2b689431695c92ae00107463atplv-k3u1fbpfcp-watermark.png)
 
 但我们却可以直接调试源码，这是通过 sourcemap 做到的。
 
 调试工具都支持 sourcemap，并且是默认开启的：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/ca7f08796cca40c7925648f12aa2a746tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ca7f08796cca40c7925648f12aa2a746tplv-k3u1fbpfcp-watermark.png)
 
 当然也可以关掉:
 
 Chrome DevTools 里这么关（command + shift + p）：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/c234eab021e943c5a5b7c8e1b68292d9tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/c234eab021e943c5a5b7c8e1b68292d9tplv-k3u1fbpfcp-watermark.png)
 
 VSCode Debugger 这么关：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/4ccd5e07eaa4420484ebbae36660cd7ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/4ccd5e07eaa4420484ebbae36660cd7ctplv-k3u1fbpfcp-watermark.png)
 
 这样调试的就是编译后的代码了：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/11c46b323caf45f2b1151d545f3f93f3tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/11c46b323caf45f2b1151d545f3f93f3tplv-k3u1fbpfcp-watermark.png)
 
 在开启 sourcemap 的情况下，用 Chrome DevTools 可以看到，源文件的路径是 /static/js/bundle.js
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/80e2fc692c6e4f97bf2cf26e917daa79tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/80e2fc692c6e4f97bf2cf26e917daa79tplv-k3u1fbpfcp-watermark.png)
 
 被 sourcemap 到了 /Users/guang/code/test-react-debug/src/index.js
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/0fd237cbe82944d6a6db4b4b44f953fdtplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/0fd237cbe82944d6a6db4b4b44f953fdtplv-k3u1fbpfcp-watermark.png)
 
 而在 VSCode 里，这个路径是有对应的文件的，所以就会打开对应文件的编辑器，这样就可以边调试边修改代码。
 
 但有的时候，sourcemap 到的文件路径在本地里找不到，这时候代码就只读了，因为没有地方保存：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/bf78d4af25f7459c956d5164cc6b2b2ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/bf78d4af25f7459c956d5164cc6b2b2ctplv-k3u1fbpfcp-watermark.png)
 
 这种情况就需要对 sourcemap 到的路径再做一次映射：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/841aabf5f3754dd8a8cfe8bc225aa393tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/841aabf5f3754dd8a8cfe8bc225aa393tplv-k3u1fbpfcp-watermark.png)
 
 通过 sourceMapPathOverrides 这个配置项。
 
 默认有这么三个配置：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/af692dc83a8242fa83629058048eae5ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/af692dc83a8242fa83629058048eae5ctplv-k3u1fbpfcp-watermark.png)
 
 分别是把 meteor、webpack 开头的 path 映射到了本地的目录下。
 
@@ -253,7 +253,7 @@ VSCode Debugger 这么关：
 
 把调试的文件 sourcemap 到的路径映射到本地的文件，这样调试的代码就不再只读了：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/695d9b4a95ad4ed38c49a9165252d40atplv-k3u1fbpfcp-watermark.gif)
+![](https://img.xiaojunnan.cn/695d9b4a95ad4ed38c49a9165252d40atplv-k3u1fbpfcp-watermark.gif)
 
 
 
@@ -261,21 +261,21 @@ VSCode Debugger 这么关：
 
 除了启动开发服务器然后连上 url 调试之外，也可以直接指定某个文件，VSCode Debugger 会启动静态服务器提供服务：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/439210ed856d4579a0da178b6bcbe846tplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/439210ed856d4579a0da178b6bcbe846tplv-k3u1fbpfcp-watermark.png)
 
 index.html 的内容如下：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/995bc01c5dd844b486516443c2b601cftplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/995bc01c5dd844b486516443c2b601cftplv-k3u1fbpfcp-watermark.png)
 
 打了个断点，然后启动调试：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/ee44c176af7743559ff9f4d03feb7d5ctplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/ee44c176af7743559ff9f4d03feb7d5ctplv-k3u1fbpfcp-watermark.png)
 
 这样就可以直接调试静态网页了。
 
 同样，要修改调试的内容需要把 url 映射到本地文件才行，所以有这样一个 pathMapping 的配置：
 
-![](03-VSCode,Chrome,Debugger配置详解.assets/105d794394d040bda13061eb02ef067btplv-k3u1fbpfcp-watermark.png)
+![](https://img.xiaojunnan.cn/105d794394d040bda13061eb02ef067btplv-k3u1fbpfcp-watermark.png)
 
 webRoot 其实就相当于把 / 的 url 映射到了 ${workspaceFoder}/。
 
