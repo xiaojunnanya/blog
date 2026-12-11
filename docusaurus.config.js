@@ -60,8 +60,8 @@ const config = {
       title: '鲸落',
       logo: {
         alt: '鲸落',
-        src: 'img/logo.webp',
-        srcDark: 'img/logo.webp',
+        src: 'img/logo.png',
+        srcDark: 'img/logo.png',
       },
       hideOnScroll: true,
       items: [

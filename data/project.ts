@@ -11,7 +11,7 @@ export const projects: Project[] = [
   {
     title: '鲸落',
     description: '基于 Docusaurus 静态网站生成器实现个人博客',
-    preview: '/img/project/blog.png',
+    preview: 'https://img.xiaojunnan.cn/blog.png',
     website: 'http://www.xiaojunnan.cn/',
     source: 'https://github.com/xiaojunnanya/blog',
     tags: ['personal', 'opensource', 'design'],
@@ -20,7 +20,7 @@ export const projects: Project[] = [
   {
     title: '鲸落',
     description: 'Hexo + Github搭建个人静态博客',
-    preview: '/img/project/hexoGithub.png',
+    preview: 'https://img.xiaojunnan.cn/hexoGithub.png',
     website: 'https://xiaojunnanya.github.io/',
     source: 'https://github.com/xiaojunnanya/xiaojunnanya.github.io',
     tags: ['opensource', 'design', 'personal'],
@@ -29,7 +29,7 @@ export const projects: Project[] = [
   {
     title: '精灵开发低代码平台',
     description: '低代码产品',
-    preview: '/img/project/whaledev.png',
+    preview: 'https://img.xiaojunnan.cn/whaledev.png',
     website: 'http://whaledev.xiaojunnan.cn/',
     source: 'https://github.com/xiaojunnanya',
     tags: ['opensource', 'personal'],
@@ -38,7 +38,7 @@ export const projects: Project[] = [
   {
     title: '实时聊天前端',
     description: '基于React的实时聊天前端部分',
-    preview: '/img/project/chatFrontEnd.png',
+    preview: 'https://img.xiaojunnan.cn/chatFrontEnd.png',
     website: 'https://github.com/xiaojunnanya/chat-frontEnd',
     source: 'https://github.com/xiaojunnanya/chat-frontEnd',
     tags: ['opensource', 'personal'],
@@ -47,7 +47,7 @@ export const projects: Project[] = [
   {
     title: '实时聊天后端',
     description: '基于Node/Express的实时聊天后端部分',
-    preview: '/img/project/null.png',
+    preview: 'https://img.xiaojunnan.cn/null.png',
     website: 'https://github.com/xiaojunnanya/chat-backEnd',
     source: 'https://github.com/xiaojunnanya/chat-backEnd',
     tags: ['opensource', 'personal'],
@@ -56,7 +56,7 @@ export const projects: Project[] = [
   {
     title: '网易云音乐',
     description: '基于TS+React实现网易云音乐部分内容',
-    preview: '/img/project/wyyyy.png',
+    preview: 'https://img.xiaojunnan.cn/wyyyy.png',
     website: 'https://github.com/xiaojunnanya/cloud_music',
     source: 'https://github.com/xiaojunnanya/cloud_music',
     tags: ['opensource', 'personal'],
@@ -65,7 +65,7 @@ export const projects: Project[] = [
   {
     title: 'Easy云盘',
     description: '网盘项目',
-    preview: '/img/project/easy.png',
+    preview: 'https://img.xiaojunnan.cn/easy.png',
     website: 'https://github.com/xiaojunnanya/easy_pan',
     source: 'https://github.com/xiaojunnanya/easy_pan',
     tags: ['opensource', 'personal'],
@@ -74,7 +74,7 @@ export const projects: Project[] = [
   {
     title: '仿爱彼迎页面',
     description: '初学React仿爱彼迎页面',
-    preview: '/img/project/airbnbReact.png',
+    preview: 'https://img.xiaojunnan.cn/airbnbReact.png',
     website: 'https://github.com/xiaojunnanya/airbnbReact',
     source: 'https://github.com/xiaojunnanya/airbnbReact',
     tags: ['opensource', 'personal'],
@@ -83,7 +83,7 @@ export const projects: Project[] = [
   {
     title: 'whale-design',
     description: '个人组件库',
-    preview: '/img/project/whale-design.png',
+    preview: 'https://img.xiaojunnan.cn/whale-design.png',
     website: 'https://github.com/xiaojunnanya/whale-design',
     source: 'https://github.com/xiaojunnanya/whale-design',
     tags: ['opensource', 'personal'],
