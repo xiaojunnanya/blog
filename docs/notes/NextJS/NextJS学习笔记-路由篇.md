@@ -893,12 +893,12 @@ export default function Page() {
 此时访问 `/`，效果如下：
 
 
-![parallel-routers-1.gif](NextJS学习笔记-路由篇.assets/03bf7c7e81bc444283375b880e052a39tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![parallel-routers-1.gif](https://img.xiaojunnan.cn/03bf7c7e81bc444283375b880e052a39tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 到这里其实还只是上节例子的样式美化版。现在，点击 `Visitors` 链接导航至 `/visitors` 路由，然后刷新页面，此时你会发现，页面出现了 404 错误：
 
 
-![parallel-routers-2.gif](NextJS学习笔记-路由篇.assets/73952768f78c47eea8a04ead5db4d09dtplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![parallel-routers-2.gif](https://img.xiaojunnan.cn/73952768f78c47eea8a04ead5db4d09dtplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 这是为什么呢？为什么我们从首页导航至 `/visitors` 的时候可以正常显示？而直接进入 `/visitors` 就会出现 404 错误呢？
 
@@ -941,7 +941,7 @@ export default function Page() {
 
 此时效果如下：
 
-![parallel-routers-4.gif](NextJS学习笔记-路由篇.assets/04a4460dc66b4ecabbd5117198fe5039tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![parallel-routers-4.gif](https://img.xiaojunnan.cn/04a4460dc66b4ecabbd5117198fe5039tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 
 
@@ -1107,7 +1107,7 @@ export default function Default() {
 
 最终的效果如下：
 
-![intercepting-routers-5.gif](NextJS学习笔记-路由篇.assets/a60151ea58a24313aca456e9aa90814atplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![intercepting-routers-5.gif](https://img.xiaojunnan.cn/a60151ea58a24313aca456e9aa90814atplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 你可以看到，在 `/`路由下，访问 `/photo/5`，路由会被拦截，并使用 `@modal/(.)photo/[id]/page.js` 的样式。
 
@@ -1264,12 +1264,12 @@ export async function GET() {
 注意：在开发模式下，并不会被缓存，每次刷新时间都会改变：
 
 
-![get-cache.gif](NextJS学习笔记-路由篇.assets/d95418beb1214522a86c15aebde94538tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![get-cache.gif](https://img.xiaojunnan.cn/d95418beb1214522a86c15aebde94538tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 现在我们部署生产版本，运行 `npm run build && npm run start`：
 
 
-![get-cache-1.gif](NextJS学习笔记-路由篇.assets/114035e161cb479b9aa4e12cc036ba94tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![get-cache-1.gif](https://img.xiaojunnan.cn/114035e161cb479b9aa4e12cc036ba94tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 你会发现，无论怎么刷新，时间都不会改变。这就是被缓存了。
 
@@ -1304,7 +1304,7 @@ export async function GET(request) {
 
 运行效果如下：
 
-![get-cache-2.gif](NextJS学习笔记-路由篇.assets/0bfa4f4e118343c795d4f377826f525etplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![get-cache-2.gif](https://img.xiaojunnan.cn/0bfa4f4e118343c795d4f377826f525etplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 此时会动态渲染，也就是在请求的时候再进行服务端渲染，所以时间会改变。
 
@@ -1404,7 +1404,7 @@ export async function GET() {
 让我们在开发模式下打开这个页面：
 
 
-![get-cache-3.gif](NextJS学习笔记-路由篇.assets/d24ddaaf8cf74ecd89f7209696210260tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![get-cache-3.gif](https://img.xiaojunnan.cn/d24ddaaf8cf74ecd89f7209696210260tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 你会发现与之前的 `/api/time` 不同，`/api/image` 接口返回的数据在开发模式下刷新就已经不会改变了，即使 console.log 每次都会打印，返回的结果却还是一样。
 
@@ -1425,7 +1425,7 @@ export async function GET() {
 在本地多次刷新页面，你会发现数据发生了更新：
 
 
-![get-cache-4.gif](NextJS学习笔记-路由篇.assets/61b01c30135e4776919b1eaab0e0f375tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![get-cache-4.gif](https://img.xiaojunnan.cn/61b01c30135e4776919b1eaab0e0f375tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 如果你使用生产版本，虽然在构建的时候，`/api/image` 显示的是静态渲染，但是数据会更新。具体更新的规律和第一种方案是一样的，这里就不多赘述了。
 

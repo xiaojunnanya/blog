@@ -444,7 +444,7 @@ Suspense 是 Next.js 项目中常用的一个组件，了解其原理和背景�
 
  Next.js 是怎么实现的呢？
 
-![suspense.gif](NextJS学习笔记-渲染篇.assets/&b=1a1a1a.gif)
+![suspense.gif](https://img.xiaojunnan.cn/&b=1a1a1a.gif)
 
 让我们观察下 dashboard 这个 HTML 文件的加载情况，你会发现它一开始是 2.03s，然后变成了 5.03s，最后变成了 8.04s，这不就正是我们设置的 sleep 时间吗？
 

@@ -687,7 +687,7 @@ Next.js 会自动插入一个 `<input type="hidden">`，其值为 `$ACTION_ID_xx
 1.  代码更简洁。你也不需要手动创建接口，而且 Server Actions 是函数，这意味着它们可以在应用程序的任意位置中复用。
 2.  当结合 form 使用的时候，支持渐进式增强。也就是说，即使禁用 JavaScript，表单也可以正常提交：
 
-![actions-4.gif](NextJS学习笔记-数据获取篇.assets/&b=292929.gif)
+![actions-4.gif](https://img.xiaojunnan.cn/&b=292929.gif)
 
 如果使用 Pages Router 下的监听事件的方式，表单就无法正常工作了。但是 Server Actions 即使禁用 JS，也可以正常工作。
 
@@ -769,7 +769,7 @@ export async function createToDoDirectly(value) {
 交互效果如下：
 
 
-![actions-5.gif](NextJS学习笔记-数据获取篇.assets/561fa0b46ab241f9be6b03ec45622244tplv-k3u1fbpfcp-jj-mark0000q75.gif)
+![actions-5.gif](https://img.xiaojunnan.cn/561fa0b46ab241f9be6b03ec45622244tplv-k3u1fbpfcp-jj-mark0000q75.gif)
 
 这里的 Server Actions 是怎么实现的呢？
 
@@ -984,7 +984,7 @@ export async function createToDo(prevState, formData) {
 }
 ```
 
-![actions-6.gif](NextJS学习笔记-数据获取篇.assets/&b=fefefe.gif)
+![actions-6.gif](https://img.xiaojunnan.cn/&b=fefefe.gif)
 
 注意：
 
@@ -1433,7 +1433,7 @@ export async function createToDo(prevState, formData) {
 
 交互效果如下：
 
-![actions-7.gif](NextJS学习笔记-数据获取篇.assets/&b=fefefe-175437993611325.gif)
+![actions-7.gif](https://img.xiaojunnan.cn/&b=fefefe-175437993611325.gif)
 
 注：乐观更新是一种面向未来的 UI 更新方式。如何在接口错误的时候撤回数据？如果接口实在是太慢了，乐观更新的时候，用户要离开该怎么办？
 
