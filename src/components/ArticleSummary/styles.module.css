@@ -1,0 +1,80 @@
+.summary {
+  --summary-radius: 1rem;
+
+  margin-block-end: 1.25rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--summary-radius);
+  background: var(--ifm-card-background-color);
+  box-shadow: var(--ifm-global-shadow-lw);
+  overflow: hidden;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--summary-radius);
+  color: var(--ifm-color-emphasis-800);
+  font-weight: var(--ifm-font-weight-semibold);
+  cursor: pointer;
+  list-style: none;
+}
+
+.trigger::-webkit-details-marker {
+  display: none;
+}
+
+.trigger:hover {
+  background: var(--ifm-hover-overlay);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: -2px;
+}
+
+.trigger::after {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-start: auto;
+  margin-inline-end: 0.2rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-0.1rem) rotate(45deg);
+  content: '';
+}
+
+.summary[open] > .trigger {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.summary[open] > .trigger::after {
+  transform: translateY(0.1rem) rotate(225deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trigger {
+    transition: background-color 150ms ease;
+  }
+
+  .trigger::after {
+    transition: transform 150ms ease;
+  }
+}
+
+.icon {
+  color: var(--ifm-color-primary);
+}
+
+.summary > .body {
+  margin: 0;
+  padding: 0.5rem 0.875rem 0.75rem;
+  border-block-start: 1px solid var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

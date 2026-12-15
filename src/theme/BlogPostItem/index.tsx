@@ -6,21 +6,25 @@ import BlogPostItemHeader from '@theme/BlogPostItem/Header'
 import BlogPostItemContent from '@theme/BlogPostItem/Content'
 import BlogPostItemFooter from '@theme/BlogPostItem/Footer'
 import type { Props } from '@theme/BlogPostItem'
-
-// apply a bottom margin in list view
-function useContainerClassName() {
-  const { isBlogPostPage } = useBlogPost()
-  return !isBlogPostPage ? 'blogPost-container margin-bottom--lg' : undefined
-}
+import ArticleSummary from '@site/src/components/ArticleSummary'
 
 export default function BlogPostItem({
   children,
   className,
 }: Props): JSX.Element {
-  const containerClassName = useContainerClassName()
+  const { isBlogPostPage, metadata } = useBlogPost()
+  const containerClassName =
+    !isBlogPostPage && 'blogPost-container margin-bottom--lg'
+
   return (
     <BlogPostItemContainer className={clsx(containerClassName, className)}>
       <BlogPostItemHeader />
+      {isBlogPostPage && (
+        <ArticleSummary
+          key={metadata.permalink}
+          summary={metadata.frontMatter.summary}
+        />
+      )}
       <BlogPostItemContent>{children}</BlogPostItemContent>
       <BlogPostItemFooter />
     </BlogPostItemContainer>

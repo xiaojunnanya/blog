@@ -254,6 +254,7 @@ const config = {
         docs: {
           path: 'docs',
           sidebarPath: 'sidebars.js',
+          remarkPlugins: [require('./src/plugin/remark-article-summary')],
         },
         blog: false,
         theme: {
