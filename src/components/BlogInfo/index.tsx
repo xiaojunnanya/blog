@@ -1,0 +1,95 @@
+import React from 'react'
+import { usePluginData } from '@docusaurus/useGlobalData'
+import type { BlogPost } from '@docusaurus/plugin-content-blog'
+import Link from '@docusaurus/Link'
+import { Icon } from '@iconify/react'
+import { SocialLinks } from '@site/src/components/Hero'
+import { useThemeConfig } from '@docusaurus/theme-common'
+import useBaseUrl from '@docusaurus/useBaseUrl'
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext'
+import { Fade } from 'react-awesome-reveal'
+import { projects } from '@site/data/project'
+
+type Count = {
+  blog: number
+  doc: number
+  project: number
+}
+
+export function BlogUser({ isNavbar = false }: { isNavbar?: boolean }) {
+  const {
+    siteConfig: { tagline },
+  } = useDocusaurusContext()
+  const {
+    navbar: { title, logo = { src: '' } },
+  } = useThemeConfig()
+
+  const logoLink = useBaseUrl(logo.src || '/')
+
+  const blogPluginData = usePluginData('docusaurus-plugin-content-blog') as any
+  const docData = (usePluginData('docusaurus-plugin-content-docs') as any)
+    ?.versions[0].docs
+  const blogData = blogPluginData?.blogs as BlogPost[]
+
+  const count: Count = {
+    blog: blogData.length,
+    doc: docData?.length ?? 0,
+    project: projects?.length ?? 0,
+  }
+
+  return (
+    <div
+      className={`row ${isNavbar ? 'bloginfo__card-navbar' : 'bloginfo__card'}`}
+    >
+      <Link href="/about">
+        <img className="bloginfo__img" src={logoLink} alt="logo"></img>
+      </Link>
+      <div>
+        <Link className="bloginfo__name" href="about">
+          {title}
+        </Link>
+      </div>
+      <div className="bloginfo__description">{tagline}</div>
+      <div className="bloginfo__num">
+        <Link className="bloginfo__num-item" href="/archive">
+          <Icon icon="carbon:blog" width="20" height="20" />
+          {count.blog}
+        </Link>
+        <Link className="bloginfo__num-item" href="/docs/notes">
+          <Icon icon="carbon:notebook" width="20" height="20" />
+          {count.doc}
+        </Link>
+        <Link
+          className="bloginfo__num-item"
+          href="/project"
+          data-tips="project count"
+        >
+          <Icon icon="ph:projector-screen" width="20" height="20" />
+          {count.project}
+        </Link>
+      </div>
+      <SocialLinks
+        style={{
+          maxWidth: '100%',
+          padding: '0.5em 0',
+          justifyContent: 'space-evenly',
+          ...(isNavbar ? { borderBottom: '1px solid #eee' } : null),
+        }}
+      />
+    </div>
+  )
+}
+
+export default function BlogInfo() {
+  return (
+    <div className="bloginfo col col--3 margin-bottom--md">
+      <section className="bloginfo__content">
+        <Fade direction="up" triggerOnce={true}>
+          <div className="bloghome__posts-card bloginfo__user margin-bottom--md">
+            <BlogUser />
+          </div>
+        </Fade>
+      </section>
+    </div>
+  )
+}
