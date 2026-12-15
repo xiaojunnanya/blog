@@ -30,6 +30,34 @@
 
 想找某个知识点时，可以使用站内中英文全文搜索，也可以通过文章标签继续阅读相关内容。阅读时支持切换明暗主题；有疑问、补充或不同的想法，欢迎在文章下方留言交流。
 
+## 文章头部字段（Front Matter）
+
+`docs/` 下的文章可以在文件开头用两行 `---` 包住 YAML 元数据。例如：
+
+```yaml
+---
+id: aiagent01
+slug: /aiagent01
+title: 01-AI Agent 开发要学什么？
+date: 2002-09-26
+summary: summary123
+authors: 鲸落
+tags: [AI]
+keywords: [AI]
+---
+```
+
+| 字段 | 用途 |
+| --- | --- |
+| `id` | 文档标识。`sidebars.js` 用文档目录和这个标识引用文章，例如 `series/前端转AI_Agent全栈/aiagent01`。 |
+| `slug` | 自定义文章的访问路径。这里的 `/aiagent01` 对应站内地址 `/docs/aiagent01`。 |
+| `title` | 文档标题，用于页面标题，也是侧边栏条目的默认名称。 |
+| `date` | 记录文章的发布日期，使用 `YYYY-MM-DD` 格式。 |
+| `summary` | 文章总结，用几句话概括正文要点。 |
+| `authors` | 记录文章署名，例如 `鲸落`。 |
+| `tags` | 文章的主题标签，用于站内分类和标签页浏览，可以填写多个。 |
+| `keywords` | 写入网页 `<meta name="keywords">` 的关键词列表。 |
+
 ## 找到我
 
 - [GitHub · xiaojunnanya](https://github.com/xiaojunnanya)
