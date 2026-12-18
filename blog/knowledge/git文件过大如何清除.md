@@ -2,6 +2,7 @@
 slug: /cleargit
 title: .git文件过大如何清除
 date: 2024-10-30
+summary: 大文件就算后来删了，也还留在提交历史里，.git 照样很大。可以用 git filter-repo，或者更老的 filter-branch，把这些文件从历史里清掉。
 authors: jl
 tags: [知识点, git ]
 keywords: [知识点, git ]

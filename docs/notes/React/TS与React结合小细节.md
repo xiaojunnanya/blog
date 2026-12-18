@@ -3,6 +3,7 @@ id: tsreact
 slug: /tsreact
 title: TS与React结合小细节
 date: 2002-09-26
+summary: 用 TypeScript 写 React 时的零碎约定。函数组件和类组件的参数怎么标类型，Redux 的状态和异步怎么推类型，useRef 也要指定它指着什么。
 authors: 鲸落
 tags: [React, TypeScript]
 keywords: [React, TypeScript]

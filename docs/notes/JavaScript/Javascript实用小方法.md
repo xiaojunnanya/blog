@@ -3,6 +3,7 @@ id: javascripttip
 slug: /javascripttip
 title: Javascript实用小方法
 date: 2002-09-26
+summary: 就一个时间显示的小函数。传入一个时间，按距离现在多久，显示刚刚、几分钟前、几天前，太久了再按指定格式输出，还可以选择数字要不要补零。
 authors: 鲸落
 tags: [JavaScript]
 keywords: [JavaScript]

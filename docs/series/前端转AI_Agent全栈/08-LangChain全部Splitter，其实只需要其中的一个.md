@@ -3,6 +3,7 @@ id: aiagent08
 slug: /aiagent08
 title: 08-LangChain全部Splitter，其实只需要其中的一个
 date: 2002-09-26
+summary: 切文档的办法看了一圈，平时用递归按字符切就够了。先按分隔符拆，装不下再继续拆，相邻两块留一点重叠，免得一句话被切断。按词元硬切容易把意思拆碎。处理代码时，也可以按语言来切。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

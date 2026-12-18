@@ -3,6 +3,7 @@ id: aiagent04
 slug: /aiagent04
 title: 04-MCP可跨进程调用的Tool
 date: 2002-09-26
+summary: 前面的工具都写在自己的程序里。MCP 是把工具单独做成一个进程，本地用标准输入输出通信，远程走 HTTP。接到 LangChain 里还是普通工具，模型自己决定怎么调。这样不限语言，写好了别的客户端也能用。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

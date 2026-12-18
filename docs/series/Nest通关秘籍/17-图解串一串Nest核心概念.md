@@ -3,6 +3,7 @@ id: nestseries17
 slug: /nestseries17
 title: 17-图解串一串Nest核心概念
 date: 2002-09-26
+summary: 前面的依赖注入、切面、全局模块、生命周期比较散。这节用图把它们串起来：模块怎么把对象注进来，对象按什么顺序创建和销毁，一个请求又会经过哪些切面。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

@@ -3,6 +3,7 @@ id: nodeuse
 slug: /nodeuse
 title: Node使用纪录
 date: 2002-09-26
+summary: 两件实际用过的事。一个是在 Node 里生成不重复的编号，可以用内置模块，也可以用 uuid 包。另一个是在 Express 里用 JWT 做登录验证，从 token 是什么写到怎么接到路由上。
 authors: 鲸落
 tags: [Node]
 keywords: [Node]

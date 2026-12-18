@@ -3,6 +3,7 @@ id: nextjs01
 slug: /nextjs01
 title: NextJS学习笔记 - 路由篇
 date: 2002-09-26
+summary: 路由跟着文件夹走。这篇从创建项目开始，对比旧的 pages 和新的 app，再写页面、布局、模板分别放哪个文件。内容比较长，后面还有嵌套和更细的路由规则。
 authors: 鲸落
 tags: [React, NextJs]
 keywords: [Node, NextJs]

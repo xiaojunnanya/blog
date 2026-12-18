@@ -3,6 +3,7 @@ id: usegit
 slug: /usegit
 title: git指令大全
 date: 2002-09-26
+summary: 先分清工作区、暂存区和本地仓库，再按这个顺序记命令。改完的文件先放进暂存区，提交后才进仓库。这份笔记把配置、提交和更多操作按这个流程整理了一遍。
 authors: 鲸落
 tags: [前端工程化, git]
 keywords: [前端工程化, git]

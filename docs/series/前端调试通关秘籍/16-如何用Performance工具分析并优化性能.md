@@ -3,6 +3,7 @@ id: frontenddebug16
 slug: /frontenddebug16
 title: 16-如何用Performance工具分析并优化性能
 date: 2002-09-26
+summary: Performance 能记下每段代码花了多久，慢在哪里就看哪里。这节用一个具体页面先找出耗时，再对着改，算是把这个工具用起来。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

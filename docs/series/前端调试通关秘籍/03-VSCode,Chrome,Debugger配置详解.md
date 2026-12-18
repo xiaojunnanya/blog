@@ -3,6 +3,7 @@ id: frontenddebug03
 slug: /frontenddebug03
 title: 03-VSCode,Chrome,Debugger配置详解
 date: 2002-09-26
+summary: 调试配置不用手写，可以让 VSCode 生成一份再改。这节把启动还是连上已有页面、用哪个浏览器、参数、源码路径怎么对上这些选项过了一遍。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

@@ -3,6 +3,7 @@ id: nestseries03
 slug: /nestseries03
 title: 03-5种HTTP数据传输方式
 date: 2002-09-26
+summary: 前端把数据传给后端，常见就五种：路径里、问号后面、两种表单，以及 JSON。这节先看浏览器怎么发，再看 Nest 里分别用什么接。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

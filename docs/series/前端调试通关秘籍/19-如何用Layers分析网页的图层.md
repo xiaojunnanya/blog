@@ -3,6 +3,7 @@ id: frontenddebug19
 slug: /frontenddebug19
 title: 19-如何用Layers分析网页的图层
 date: 2002-09-26
+summary: 页面不是画在一层上的。动画、视频这种要经常重画的部分会单独一层，最后再合到一起。什么样式真的建了新层，用 Layers 看，比只靠听说靠谱。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

@@ -3,6 +3,7 @@ id: tsaxios
 slug: /technology/tsaxios
 title: 用ts对axios进行一个简单的封装
 date: 2002-09-26
+summary: 用 TypeScript 把 axios 包了一层，常量、类型和实例分开放，再拿一个请求试一下。篇幅不长，就是一份能直接套的结构。
 authors: 鲸落
 tags: [tool, axios]
 keywords: [tool, axios]

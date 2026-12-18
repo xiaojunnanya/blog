@@ -3,6 +3,7 @@ id: nestseries15
 slug: /nestseries15
 title: 15-如何使用ValidationPipe验证post请求参数
 date: 2002-09-26
+summary: 上一节的管道多半在处理查询参数。POST 过来的是一整份 JSON，可以先写成一个类，再用校验装饰器标上规则，全局打开 ValidationPipe 就会按这个类来卡。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

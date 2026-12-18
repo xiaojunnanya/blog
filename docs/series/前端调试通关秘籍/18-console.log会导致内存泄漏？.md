@@ -3,6 +3,7 @@ id: frontenddebug18
 slug: /frontenddebug18
 title: 18-console.log会导致内存泄漏？
 date: 2002-09-26
+summary: 打印一个大数组之后，就算这段代码跑完了，内存也不掉下来。因为控制台还握着它。打开调试工具本身也可能让本该回收的东西留着。文章用内存录制把这两件事看了一遍。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

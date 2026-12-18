@@ -3,6 +3,7 @@ id: nestseries28
 slug: /nestseries28
 title: 28-class-validator的内置装饰器，如何自定义装饰器
 date: 2002-09-26
+summary: 校验规则很多：不能空、必须是邮箱、必须在某几个值里、数组里要包含什么。这节把常用装饰器过一遍，不够用时再自己写一个。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

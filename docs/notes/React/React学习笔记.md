@@ -3,6 +3,7 @@ id: react
 slug: /react
 title: React
 date: 2002-09-26
+summary: 一份从零开始的长笔记。先是要装什么、和 Babel 的关系，再写第一个组件，类组件怎么带数据。适合当入门记录，后面的章节会越来越细。
 authors: 鲸落
 tags: [React]
 keywords: [React]

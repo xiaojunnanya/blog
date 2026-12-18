@@ -3,6 +3,7 @@ id: javascript4
 slug: /javascript/write
 title: Javascript手写源码
 date: 2002-09-26
+summary: 把面试里常让手写的东西自己实现一遍。有格式化时间、Object.create、继承，重点是一个 Promise：状态、then、出错和异步分别是怎么接上的。
 authors: 鲸落
 tags: [JavaScript]
 keywords: [JavaScript]

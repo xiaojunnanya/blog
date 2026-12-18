@@ -3,6 +3,7 @@ id: aiagent95
 slug: /aiagent95
 title: 95-Agent面试题精讲：LangChain、LangGraph篇
 date: 2002-09-26
+summary: LangChain 提供模型、提示词、工具这些积木，适合快搭。LangGraph 管循环、分支、暂停和恢复，复杂流程才用得上，而且现在上面的 Agent 也跑在它上面。LlamaIndex 则更偏向把资料接进来、建索引。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

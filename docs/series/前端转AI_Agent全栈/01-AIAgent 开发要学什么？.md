@@ -3,7 +3,7 @@ id: aiagent01
 slug: /aiagent01
 title: 01-AI Agent 开发要学什么？
 date: 2002-09-26
-summary: 面向前端开发者的 AI Agent 学习路线。从大模型和 Prompt 入门，学习如何调用工具执行任务、用记忆保留上下文、用 RAG 查询知识库。先手写一个单 Agent，再用 LangChain 搭建应用、用 LangGraph 编排多 Agent 协作。文章还介绍如何结合 Node.js 和 NestJS 做工程化落地，并提供 AI 日报、知识库问答等分级实战项目。
+summary: 调一下大模型还算不上 Agent。它记不住上周的对话，也没法自己改文件、跑命令，公司内部的文档它同样不知道。补上记忆和工具，再让它自己决定怎么用，这才是 Agent。Cursor 改代码、理财助手查基金，靠的都是这个。单个用 LangChain，多个一起配合再用 LangGraph。前端别只学调用，连着 Node 和 Nest 把后端补上，产品才能真正跑起来。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

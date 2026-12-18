@@ -3,6 +3,7 @@ id: windowcmd
 slug: /tool/windowcmd
 title: window cmd命令大全
 date: 2002-09-26
+summary: 几条常用命令的备忘，比如查看和删除全局包、清缓存，以及本机相关的几条。
 authors: 鲸落
 tags: [tool, cmd]
 keywords: [tool, cmd]

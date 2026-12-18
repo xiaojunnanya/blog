@@ -3,6 +3,7 @@ id: removeeffect
 slug: /react/removeeffect
 title: 在React中移除不必要的 Effect
 date: 2002-09-26
+summary: 很多写进 useEffect 的事其实不该在那儿。跟着 props 改另一份 state、把算过的结果再存一遍、发请求、把数据回传给父组件，都有更合适的地方。开发环境里它跑两次，就是为了帮你发现这种写法。
 authors: 鲸落
 tags: [React]
 keywords: [React]

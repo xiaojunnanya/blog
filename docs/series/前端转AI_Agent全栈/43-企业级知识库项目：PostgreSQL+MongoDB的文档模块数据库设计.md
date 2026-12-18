@@ -3,6 +3,7 @@ id: aiagent43
 slug: /aiagent43
 title: 43-企业级知识库项目：PostgreSQL+MongoDB的文档模块数据库设计
 date: 2002-09-26
+summary: 上传的文件可能有错，或者夹着不该公开的内容，所以要先审核，状态分草稿、待审核、已发布、已驳回。原文件放对象存储，标题和状态放 PostgreSQL，解析出的正文放 MongoDB。审核通过后才会切块、做索引。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

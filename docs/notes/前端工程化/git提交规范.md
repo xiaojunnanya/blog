@@ -3,6 +3,7 @@ id: gitcommit
 slug: /git-commit
 title: git 提交规范
 date: 2002-09-26
+summary: 提交说明加上类型，以后翻历史能看出这次是在加功能、修问题还是改文档。公司里用的是类型前缀，GitHub 上还常见用表情来标。两种格式都记下来了。
 authors: 鲸落
 tags: [前端工程化, git]
 keywords: [前端工程化, git]

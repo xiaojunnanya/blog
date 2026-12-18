@@ -3,6 +3,7 @@ id: redis
 slug: /redis
 title: Redis学习笔记
 date: 2002-09-26
+summary: 它是放在内存里的键值数据库，读得很快，用来补关系库，不是来替换它。常见用途是缓存、排队和加锁。笔记从它有哪些数据结构、怎么安装写起。
 authors: 鲸落
 tags: [Node, redis]
 keywords: [Node, redis]

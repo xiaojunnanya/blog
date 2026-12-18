@@ -3,6 +3,7 @@ id: mcpdev
 slug: /mcpdev
 title: MCP开发
 date: 2002-09-26
+summary: 很短的一份记录。留了一个现成的 MCP 服务仓库，以及用官方 SDK 起一个走标准输入输出的服务，工具参数用 zod 来描述。
 authors: 鲸落
 tags: [AI, MCP]
 keywords: [AI, MCP]

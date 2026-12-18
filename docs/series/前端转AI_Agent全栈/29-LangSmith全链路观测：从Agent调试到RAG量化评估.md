@@ -3,6 +3,7 @@ id: aiagent29
 slug: /aiagent29
 title: 29-LangSmith 全链路观测：从 Agent 调试到 RAG 量化评估.md
 date: 2002-09-26
+summary: Agent 跑起来像个盲盒，调了哪个工具、花了多久、哪一步出错，事后不好查。LangSmith 配几个环境变量就能记下每一步的输入输出，不用改代码。还可以准备问题和标准答案，给回答和检索打分。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

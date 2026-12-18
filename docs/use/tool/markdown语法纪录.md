@@ -3,6 +3,7 @@ id: markdown
 slug: /tool/markdown
 title: markdown语法纪录
 date: 2002-09-26
+summary: 一页很短的备忘：标题、加粗、列表、引用、代码、链接和图片在 Markdown 里怎么写。
 authors: 鲸落
 tags: [tool, markdown]
 keywords: [tool, markdown]

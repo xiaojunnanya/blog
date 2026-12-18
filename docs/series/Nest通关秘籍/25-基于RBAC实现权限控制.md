@@ -3,6 +3,7 @@ id: nestseries25
 slug: /nestseries25
 title: 25-基于RBAC实现权限控制
 date: 2002-09-26
+summary: 人一多，一个个授权很烦。可以先把权限放进角色，再把角色给用户。管理员要加一项权限时，改角色就行，不用逐个改人。这节用 Nest 把这套角色权限做出来。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

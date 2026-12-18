@@ -3,6 +3,7 @@ id: aiagent33
 slug: /aiagent33
 title: 33-Redis：实现Agent短期记忆存储的最佳方案
 date: 2002-09-26
+summary: 单机把对话放内存就行。线上有多台机器，最近几轮又要读写快、闲一会儿能过期，这种短期记忆适合放 Redis。每条消息再写入 PostgreSQL 当永久记录。这节用它接上了摘要和截断。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

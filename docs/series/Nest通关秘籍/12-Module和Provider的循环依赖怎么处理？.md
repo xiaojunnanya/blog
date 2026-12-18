@@ -3,6 +3,7 @@ id: nestseries12
 slug: /nestseries12
 title: 12-Module和Provider的循环依赖怎么处理？
 date: 2002-09-26
+summary: 两个模块互相引用时，框架递归创建会拿到空的。可以先把两边分别创建好，再用 forwardRef 把关系接上。Provider 互相依赖也是同样的处理。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

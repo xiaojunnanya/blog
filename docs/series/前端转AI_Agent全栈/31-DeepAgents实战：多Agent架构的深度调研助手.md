@@ -3,6 +3,7 @@ id: aiagent31
 slug: /aiagent31
 title: 31-DeepAgents实战：多Agent架构的深度调研助手
 date: 2002-09-26
+summary: 这节用 DeepAgents 做了个深度调研助手。你给一个主题，主 Agent 先列待办，再分给三个帮手：一个上网查资料，一个在沙箱里算数，一个只审稿、不直接改。记忆、技能和聊太长时的压缩，配一下就能用。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

@@ -3,6 +3,7 @@ id: frontenddebug14
 slug: /frontenddebug14
 title: 14-实战案例：调试Ant Design组件源码
 date: 2002-09-26
+summary: 只用过按钮的参数，不算真懂这个组件。这节用 VSCode 连上页面，从自己的组件断进去，再顺着调用栈看到 antd 和 React 里真正跑到的地方。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

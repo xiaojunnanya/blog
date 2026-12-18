@@ -3,6 +3,7 @@ id: javascript2
 slug: /javascript/high
 title: Javascript高级
 date: 2002-09-26
+summary: 同一份函数，谁来调用，this 就可能不同。笔记把默认、谁点的、new 出来的、用 call 绑死的这几种规则和优先级写清，再单独说箭头函数不看调用者、只看它写在哪。
 authors: 鲸落
 tags: [JavaScript]
 keywords: [JavaScript]

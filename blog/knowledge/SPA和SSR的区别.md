@@ -2,6 +2,7 @@
 slug: /spassr
 title: SPA和SSR的区别
 date: 2023-07-15
+summary: 单页应用第一次只回来一个空页面，后面的界面都是浏览器里的 JS 画出来的，切换时不用整页刷新。服务器渲染是页面在服务器上先拼好再发下来。笔记还对比了提前生成静态页的做法。
 authors: jl
 tags: [知识点, SPA, SSR ]
 keywords: [知识点, SPA, SSR  ]

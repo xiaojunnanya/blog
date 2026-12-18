@@ -3,6 +3,7 @@ id: frontenddebug20
 slug: /frontenddebug20
 title: 20-Chrome DevTools小功能集锦
 date: 2002-09-26
+summary: 一些用得少但省事的功能放在一起。比如重放一个请求、从请求或元素跳回源码、按文件夹分组、自己加一列、把监听卸掉。知道有这些，排查时会少绕路。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

@@ -3,6 +3,7 @@ id: frontenddebug05
 slug: /frontenddebug05
 title: 05-Webpack的sourcemap配置
 date: 2002-09-26
+summary: Webpack 的 sourcemap 名字很长，其实是几段选项拼起来的。这节把这些名字拆开，看懂每一段在控制什么，配错时它提示的规则也就对得上了。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

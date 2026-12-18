@@ -3,6 +3,7 @@ id: reactwebsite
 slug: /reactwebsite
 title: 研读React官网
 date: 2002-09-26
+summary: 跟着官网把 React 再过一遍。先是怎么用 state 把界面描述清楚，再是 props、条件、列表和保持组件纯粹，然后才是交互。笔记里也留了文档和类型定义的地址，方便对着看。
 authors: 鲸落
 tags: [React]
 keywords: [React]

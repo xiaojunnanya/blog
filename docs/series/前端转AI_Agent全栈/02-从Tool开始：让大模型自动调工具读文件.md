@@ -3,6 +3,7 @@ id: aiagent02
 slug: /aiagent02
 title: 02-从 Tool 开始：让大模型自动调工具读文件
 date: 2002-09-26
+summary: 大模型聊天只能告诉你怎么做，文件它自己读写不了。这节就是给它做一个读文件的工具：写好函数，再用名字、描述和参数格式告诉它。问到代码，它就会自己去读文件再回答。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

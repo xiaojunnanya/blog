@@ -3,6 +3,7 @@ id: nestseries01
 slug: /nestseries01
 title: 01-Nest基础概念扫盲
 date: 2002-09-26
+summary: 一个接口先落到 Controller 上，用装饰器声明路径和请求方法。真正的业务放在 Service 里。Module 再把它们收成一块，决定谁能被外面用。这篇先把这三个角色对上。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

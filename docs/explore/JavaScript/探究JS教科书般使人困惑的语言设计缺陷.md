@@ -3,6 +3,7 @@ id: jslanguagedesign
 slug: /javascript/jslanguagedesign
 title: 探究JS教科书般使人困惑的语言设计缺陷
 date: 2002-09-26
+summary: null 和 0 用等号比是假的，用小于等于却是真的，因为两条比较走的不是同一套转换。数组和数字、NaN 和自己比，也有类似让人愣住的结果。文章按规范把这几处是怎么算的拆开了。
 authors: 鲸落
 tags: [Javascript]
 keywords: [Javascript]

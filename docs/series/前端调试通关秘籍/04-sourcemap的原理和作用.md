@@ -3,6 +3,7 @@ id: frontenddebug04
 slug: /frontenddebug04
 title: 04-sourcemap的原理和作用
 date: 2002-09-26
+summary: 线上跑的是压缩后的代码，断点却想打在自己写的文件上，靠的就是 sourcemap。这节讲它是什么，以及怎么生成，有了它才能直接调试源码。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

@@ -3,6 +3,7 @@ id: aiagent98
 slug: /aiagent98
 title: 98-Agent面试题精讲：原理篇
 date: 2002-09-26
+summary: 从 Transformer 为什么能看到很远，讲到分词、训练、温度和取样，以及为什么已经算过的部分可以缓存。后面还有提示词、一步步想的好处和局限、混合专家，以及项目里为什么选某个模型。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

@@ -3,6 +3,7 @@ id: canvas
 slug: /htmlAndCss/canvas
 title: Canvas
 date: 2002-09-26
+summary: Canvas 就是页面上一块可以画的区域。笔记从拿到绘图上下文开始，画直线、三角形、矩形和圆，后面还有更复杂的图形和用法。适合当一份边查边画的记录。
 authors: 鲸落
 tags: [Canvas]
 keywords: [Canvas]

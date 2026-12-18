@@ -2,6 +2,7 @@
 slug: /frontendseo
 title: 前端进阶：SEO 全方位解决方案
 date: 2024-07-01
+summary: 想在搜索结果里靠前，先把标题和描述写清楚，再保证页面本身有内容。文章从这几层展开，还包括提交收录、站点地图、robots。配完不是结束，还得持续更新，不然排名也留不住。
 authors: jl
 tags: [ 前端, 基建 ]
 keywords: [ 前端, 基建 ]

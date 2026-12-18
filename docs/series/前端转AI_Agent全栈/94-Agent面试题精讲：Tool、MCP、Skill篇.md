@@ -3,6 +3,7 @@ id: aiagent94
 slug: /aiagent94
 title: 94-Agent面试题精讲：Tool、MCP、Skill篇
 date: 2002-09-26
+summary: 模型只决定调哪个工具、参数是什么，真正执行还是你的代码。这篇把函数调用怎么来的、MCP 由什么组成、它和函数调用怎么选，以及 Skill 又是另一层，分开说清楚。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

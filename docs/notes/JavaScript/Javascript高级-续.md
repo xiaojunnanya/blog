@@ -3,6 +3,7 @@ id: javascript3
 slug: /javascript/highCon
 title: Javascript高级 - 续
 date: 2002-09-26
+summary: 监听对象如果只用属性描述符，新增和删除就照顾不到。Proxy 能拦住更多操作，Reflect 则把这些操作做成对应的方法，两个一起用才完整。后半部分转到 Promise 的状态。
 authors: 鲸落
 tags: [JavaScript]
 keywords: [JavaScript]

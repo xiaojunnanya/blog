@@ -3,6 +3,7 @@ id: aiagent10
 slug: /aiagent10
 title: 10-Milvus + RAG 实战：电子书语义检索助手
 date: 2002-09-26
+summary: 把加载、切分和 Milvus 串起来，做了个电子书语义检索。书切成小块存进去，提问时按意思找出最相关的段落，还会带上书的编号，方便以后到数据库里把别的信息一起查出来。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

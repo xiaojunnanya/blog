@@ -3,6 +3,7 @@ id: nestseries22
 slug: /nestseries22
 title: 22-两种登录状态保存方式：JWT和Session
 date: 2002-09-26
+summary: HTTP 不记得上一次是谁。一种是服务器记住会话，浏览器只带一个 cookie。另一种是把信息签进 token，放在客户端。两种都能保持登录，也都有自己的麻烦，比如跨域、注销不了、分布式不好共享。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

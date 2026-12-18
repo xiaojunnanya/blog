@@ -3,6 +3,7 @@ id: nestuse
 slug: /nestuse
 title: Nest使用纪录
 date: 2002-09-26
+summary: 项目里用过的几段写法。全局异常过滤要把校验失败收成统一的返回，拦截器用来改返回结构，另外还有给所有接口加一个共同前缀。
 authors: 鲸落
 tags: [Nod, Nest]
 keywords: [Node, Nest]

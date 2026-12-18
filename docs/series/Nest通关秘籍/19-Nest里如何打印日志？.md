@@ -3,6 +3,7 @@ id: nestseries19
 slug: /nestseries19
 title: 19-Nest里如何打印日志？
 date: 2002-09-26
+summary: console.log 没有级别，也不能统一关掉。Nest 自己有日志接口，可以分级别打。这节把几种打印方式过了一遍。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

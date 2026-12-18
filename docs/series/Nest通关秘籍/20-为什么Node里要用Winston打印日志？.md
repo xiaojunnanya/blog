@@ -3,6 +3,7 @@ id: nestseries20
 slug: /nestseries20
 title: 20-为什么Node里要用Winston打印日志？
 date: 2002-09-26
+summary: 服务端的日志要留下来查，还要分错误和普通信息，并带上时间。console.log 打完就没了。Winston 可以写到文件，按大小或日期拆开，也能发到别的地方。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

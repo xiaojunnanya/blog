@@ -2,6 +2,7 @@
 slug: /sessionTokenCookie
 title: session、token、cookie的区别
 date: 2023-07-23
+summary: HTTP 不管上一次请求是谁。Cookie 存在浏览器里，Session 把登录态放在服务器，Token 则是把信息签好、每次请求自己带上。文章对比了这三条路怎么验证，以及为什么有了 Cookie 还要用 Token。
 authors: jl
 tags: [知识点, js ]
 keywords: [知识点, js ]

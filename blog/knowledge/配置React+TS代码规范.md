@@ -2,6 +2,7 @@
 slug: /codespecification
 title: 配置React+TS代码规范
 date: 2024-10-21
+summary: 人一多，各写各的格式，后面很难看。用 EditorConfig 把编辑器统一，Prettier 管排版，再加上语法检查和提交说明的约定。这篇讲的是格式和提交，不是目录怎么摆。
 authors: jl
 tags: [知识点, 代码规范 ]
 keywords: [知识点, 代码规范 ]

@@ -3,6 +3,7 @@ id: nestseries23
 slug: /nestseries23
 title: 23-Nest里实现Session和JWT
 date: 2002-09-26
+summary: 上一节是两种登录态的思路，这节在 Nest 里真正做出来。一份用 session 加 cookie，一份用 JWT，登录之后再请求还能认出你。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

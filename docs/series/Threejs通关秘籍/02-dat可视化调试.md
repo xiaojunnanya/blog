@@ -3,6 +3,7 @@ id: threejs02
 slug: /threejs02
 title: 02-dat可视化调试
 date: 2002-09-26
+summary: 上节的数字都写在代码里。这节用 dat.gui 在页面上拉滑杆，改物体和灯光，不用改完再刷新。还提到了别的控件类型。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

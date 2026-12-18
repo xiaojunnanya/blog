@@ -3,6 +3,7 @@ id: aiagent30
 slug: /aiagent30
 title: 30-DeepAgents：开箱即用的 skill、上下文压缩等 middleware
 date: 2002-09-26
+summary: LangChain 是积木，LangGraph 是自己画流程图，DeepAgents 是已经搭了一半的房子。任务规划、子 Agent、长期记忆、文件系统和上下文压缩，它都做成了调用前后能插进去的逻辑，拿来改业务就行。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

@@ -3,6 +3,7 @@ id: nextjs03
 slug: /nextjs03
 title: NextJS学习笔记 - 数据获取篇
 date: 2002-09-26
+summary: Next 更推荐用它扩展过的 fetch，因为请求可以缓存、到期再要一次。服务端和客户端拿数据的方式不一样，第三方库也不会自动带上这套缓存。笔记把几种写法和什么时候该关掉缓存记下来了。
 authors: 鲸落
 tags: [React, NextJs]
 keywords: [React, NextJs]

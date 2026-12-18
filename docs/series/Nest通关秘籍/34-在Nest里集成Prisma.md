@@ -3,6 +3,7 @@ id: nestseries34
 slug: /nestseries34
 title: 34-在Nest里集成Prisma
 date: 2002-09-26
+summary: 和 Nest 接在一起，仍然是先按 schema 生成客户端，再在服务里调用。这节新建项目，配上数据库，建了一对多的两张表，并把客户端放进 Nest 里用。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

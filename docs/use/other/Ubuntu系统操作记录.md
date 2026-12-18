@@ -3,6 +3,7 @@ id: useubuntu
 slug: /other/useubuntu
 title: Ubuntu系统操作记录
 date: 2002-09-26
+summary: 用 Ubuntu 时顺手记下的几件小事：字体太大、编辑器装不上、装旧版 Python 和 Maven、解压，以及命令行连不上 GitHub 时怎么处理。
 authors: 鲸落
 tags: [tool, Ubuntu]
 keywords: [tool, Ubuntu]

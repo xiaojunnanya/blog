@@ -3,6 +3,7 @@ id: nestseries13
 slug: /nestseries13
 title: 13-Nest的Middleware
 date: 2002-09-26
+summary: Nest 的中间件和 Express 的很像，但做成了类，这样才能注入别的对象。这节讲怎么用、为什么是类，以及 next 和装饰器上的 Next 不是一回事。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

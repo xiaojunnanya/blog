@@ -3,6 +3,7 @@ id: frontenddebug10
 slug: /frontenddebug10
 title: 10-跑npm scripts有更香的方式
 date: 2002-09-26
+summary: 打包、检查这些命令背后都是一个个命令行工具。想知道它们怎么实现，就要能调试 npm scripts。这节从命令怎么找到可执行文件，讲到用 VSCode 把调试挂上去。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

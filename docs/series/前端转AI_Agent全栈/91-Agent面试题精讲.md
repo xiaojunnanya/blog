@@ -3,6 +3,7 @@ id: aiagent91
 slug: /aiagent91
 title: 91-Agent面试题精讲
 date: 2002-09-26
+summary: 这一组题围绕效果。怎么定义任务算完成、测试用例怎么设计、成功率掉了怎么查、改完怎么回归。其中「成功率下降了怎么定位」最偏工程，值得单独准备。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

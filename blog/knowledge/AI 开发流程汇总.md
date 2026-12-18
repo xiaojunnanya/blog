@@ -2,6 +2,7 @@
 slug: /ai_develop
 title: AI 开发流程汇总
 date: 2026-12-02
+summary: 帮 AI 看懂已有项目，这篇记了两样东西。CodeGraph 用来理清代码结构和调用关系。OpenSpec 则是让它按步骤去探索、提方案、再改代码，后面把常见用法记了一遍。
 authors: jl
 tags: [知识点, js ]
 keywords: [知识点, js ]

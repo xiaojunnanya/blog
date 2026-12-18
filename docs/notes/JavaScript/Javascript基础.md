@@ -3,6 +3,7 @@ id: javascript1
 slug: /javascript/base
 title: Javascript基础
 date: 2002-09-26
+summary: 一份入门向的长笔记。JS 可以写在标签里、脚本里或外部文件里，接着是函数、this、数字这些基础，再往下是数组。适合当基础手册，而不是只讲一个点。
 authors: 鲸落
 tags: [JavaScript]
 keywords: [JavaScript]

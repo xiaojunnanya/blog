@@ -3,6 +3,7 @@ id: typescript
 slug: /ts/typescript
 title: TypeScript 学习笔记
 date: 2002-09-26
+summary: 从装编译器、配置文件写起，再进入类型：变量怎么声明、能推断出什么、和 JS 原有类型哪里不一样。这是一份很长的基础笔记，后面还有更多类型写法。
 authors: 鲸落
 tags: [TypeScript]
 keywords: [TypeScript]

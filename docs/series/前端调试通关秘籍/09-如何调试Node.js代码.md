@@ -3,6 +3,7 @@ id: frontenddebug09
 slug: /frontenddebug09
 title: 09-如何调试Node.js代码
 date: 2002-09-26
+summary: Node 加上调试参数启动后，会给出一个地址。Chrome 或 VSCode 连上去，就能像调网页一样看变量和调用过程。文章也顺带说了 Node 调试方式是怎么变过来的。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

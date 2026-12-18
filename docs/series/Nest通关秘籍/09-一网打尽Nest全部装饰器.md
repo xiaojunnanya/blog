@@ -3,6 +3,7 @@ id: nestseries09
 slug: /nestseries09
 title: 09-一网打尽Nest全部装饰器
 date: 2002-09-26
+summary: 路由、模块、依赖注入、异常、守卫，大多是靠装饰器打开的。这节新开一个项目，把常用装饰器过了一遍，知道每个挂在类上、方法上还是参数上。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

@@ -3,6 +3,7 @@ id: noconsole
 slug: /javascript/noconsole
 title: 你所不知道的console
 date: 2002-09-26
+summary: 除了 log，控制台还能按次数计数，把对象的属性摊开，或者用表格看一组数据。这篇把这些不太常用的方法过了一遍。
 authors: 鲸落
 tags: [Javascript]
 keywords: [Javascript]

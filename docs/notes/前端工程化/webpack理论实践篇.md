@@ -3,6 +3,7 @@ id: webpack
 slug: /webpack
 title: webpack理论实践
 date: 2002-09-26
+summary: 入口、出口、用 loader 转换文件、用插件做额外的事，这是 webpack 的骨架。笔记先把这些概念复习一遍，再进入实际怎么配。
 authors: 鲸落
 tags: [前端工程化, webpack]
 keywords: [前端工程化, webpack]

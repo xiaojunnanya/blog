@@ -3,6 +3,7 @@ id: aiagent38
 slug: /aiagent38
 title: 38-RabbitMQ：Agent中异步处理的标配方案
 date: 2002-09-26
+summary: 文档解析完还要切块、写向量库、写搜索库，不用堵在接口里干等。丢一条消息进队列，让不同的消费者各自去做。这节过了 RabbitMQ 的连接、通道、交换机和队列，消息可以指定给一个队列，也可以按规则分发。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

@@ -3,6 +3,7 @@ id: aiagent18
 slug: /aiagent18
 title: 18-Nest + LangChain 实现基于 SSE 的流式 ai 接口
 date: 2002-09-26
+summary: 前面都是在脚本里跑。真用的时候，回答要在后端一点点推给页面。这节用 Nest 写了接口，一次问完用普通调用，边生成边返回用流。服务端按 SSE 往外推，页面听着收。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

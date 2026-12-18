@@ -3,6 +3,7 @@ id: aiagent26
 slug: /aiagent26
 title: 26-ElasticSearch 全文检索：倒排索引表 + IK 分词器 + BM25 算法
 date: 2002-09-26
+summary: 按意思找资料，遇到专有名词容易找偏，这种更适合按关键词找。ElasticSearch 入库时把文字切开，做成从词到文档的索引，查询时同样切开再合并，并用打分排顺序。中文要专门分词，入库切细一点，查询切得利落一点。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

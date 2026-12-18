@@ -3,6 +3,7 @@ id: qiankun
 slug: /technology/qiankun
 title: qiankun的使用
 date: 2002-09-26
+summary: 把 qiankun 接到 React 和 Vue 上的步骤。主应用负责注册和启动，子应用导出自己的生命周期，两边分别配好就能嵌在一起跑。
 authors: 鲸落
 tags: [tool, qiankun]
 keywords: [tool, qiankun]

@@ -3,6 +3,7 @@ id: nestseries29
 slug: /nestseries29
 title: 29-Nest记录请求日志
 date: 2002-09-26
+summary: 每次请求的方法、路径、用了哪个处理函数、花了多久、返回了什么，可以用拦截器统一记下来。这节写了一个拦截器，并在全局打开。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

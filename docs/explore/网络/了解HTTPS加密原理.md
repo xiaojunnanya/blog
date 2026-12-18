@@ -3,6 +3,7 @@ id: httpsencryption
 slug: /network/httpsencryption
 title: 了解HTTPS加密原理
 date: 2002-09-26
+summary: 只靠对称加密，密钥传过去会被偷看。只靠非对称，又慢，公钥还可能被中间人换掉。所以先用证书证明公钥是这个网站的，再用它安全地交换一把对称密钥，后面的内容走对称加密。
 authors: 鲸落
 tags: [网络, HTTP]
 keywords: [网络, HTTP]

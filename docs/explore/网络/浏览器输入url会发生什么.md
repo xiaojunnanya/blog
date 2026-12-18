@@ -3,6 +3,7 @@ id: inputUrlHappen
 slug: /network/inputUrlHappen
 title: 浏览器输入url会发生什么
 date: 2002-09-26
+summary: 地址栏回车之后，先把地址解析出来，再连上服务器把文件拿回来，浏览器接着解析、拉资源、画到页面上，最后把连接断开。文章按这个顺序，把拿文件和渲染两大段拆开了。
 authors: 鲸落
 tags: [网络]
 keywords: [网络]

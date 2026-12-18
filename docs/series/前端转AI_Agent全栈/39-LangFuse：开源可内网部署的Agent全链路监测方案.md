@@ -3,6 +3,7 @@ id: aiagent39
 slug: /aiagent39
 title: 39-LangFuse：开源可内网部署的Agent全链路监测方案
 date: 2002-09-26
+summary: LangSmith 本地调试方便，但线上按量收费，自己部署也贵。LangFuse 开源，可以用云，也能自己跑，还不绑死某个框架。调用记录、数据集和效果评估它都有。本地可以继续用原来的，要上线就换它。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

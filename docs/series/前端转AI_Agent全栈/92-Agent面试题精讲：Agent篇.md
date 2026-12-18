@@ -3,6 +3,7 @@ id: aiagent92
 slug: /aiagent92
 title: 92-Agent面试题精讲：Agent篇
 date: 2002-09-26
+summary: Agent 和一问一答的模型不一样，它会自己拆目标、调工具、翻记忆，直到做完。这篇把架构、和固定流程的差别、几种推理方式，以及长短记忆怎么存、怎么用，按面试题答了一遍。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

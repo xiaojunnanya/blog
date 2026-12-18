@@ -3,6 +3,7 @@ id: aiagent11
 slug: /aiagent11
 title: 11-Memory 管理的三大策略：截断、总结、检索
 date: 2002-09-26
+summary: 大模型自己不记事，能接着聊是因为我们把之前的消息又发给了它。消息一直堆会把上下文撑满，所以有三种办法：超了就丢掉前面的，先总结再删原文，或者存进向量库，用的时候再搜回来。Cursor 聊长了会自动总结，就是这个思路。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

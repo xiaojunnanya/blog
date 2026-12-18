@@ -3,6 +3,7 @@ id: nestseries26
 slug: /nestseries26
 title: 26-基于access_token和refresh_token实现无感刷新登录状态
 date: 2002-09-26
+summary: 为了安全，访问用的 token 会设得很短，过期就得重新登录，体验很差。所以再给一个刷新用的 token，过期时用它换一对新的，用户不用被踢去登录页。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]

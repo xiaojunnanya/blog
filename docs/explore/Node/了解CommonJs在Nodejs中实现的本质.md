@@ -3,6 +3,7 @@ id: commonjsnode
 slug: /node/commonjsnode
 title: 了解CommonJs在Nodejs中实现的本质
 date: 2002-09-26
+summary: Node 里用 exports 往外挂属性，require 拿到的是这个对象的引用，不是拷贝。所以导出方后来改了上面的值，引入方那边也能看见。文章用这个引用关系把导入导出讲透。
 authors: 鲸落
 tags: [Node]
 keywords: [Node]

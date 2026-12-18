@@ -3,6 +3,7 @@ id: aiagent28
 slug: /aiagent28
 title: 28-Neo4j 知识图谱和 Graph RAG
 date: 2002-09-26
+summary: 向量和关键词都是单点找资料，看不出事物之间的关系。图数据库存的是点和连线，可以顺着关系多跳着查。这节建了一张奶茶图谱再接到检索里：先生成查询，顺着图找，最后组织成回答。三种找法刚好互补。
 authors: 鲸落
 tags: [AI]
 keywords: [AI]

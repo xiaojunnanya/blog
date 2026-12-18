@@ -3,6 +3,7 @@ id: googletoolsipload
 slug: /other/googletoolsipload
 title: 如何下载Google扩展插件
 date: 2002-09-26
+summary: 商店里的插件可以按它的编号拼出下载地址，把安装包下到本地再装。适合打不开商店，或者想留一份备份的时候。
 authors: 鲸落
 tags: [tool, google]
 keywords: [tool, google]

@@ -3,6 +3,7 @@ id: dependencies
 slug: /engineering/dependencies
 title: 你真的理解 devDependencies 和 dependencies 的区别吗？
 date: 2002-09-26
+summary: 做业务项目时，依赖放哪边，打包往往都会带上。差别出在你自己发 npm 包的时候：一边会被装进别人的项目，另一边只在你开发这个包时用。dev 指的是包自己的开发，不是你的业务开发环境。
 authors: 鲸落
 tags: [前端工程化, Webpack]
 keywords: [前端工程化, Webpack]

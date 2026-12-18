@@ -3,6 +3,7 @@ id: nextjs02
 slug: /nextjs02
 title: NextJS学习笔记 - 渲染篇
 date: 2002-09-26
+summary: 页面可以在浏览器里画，也可以在服务器上每次请求时拼，还可以提前生成好。笔记从传统的客户端渲染慢在哪里讲起，再写 Next 里这几种渲染分别怎么配、适合什么页面。
 authors: 鲸落
 tags: [React, NextJs]
 keywords: [React, NextJs]

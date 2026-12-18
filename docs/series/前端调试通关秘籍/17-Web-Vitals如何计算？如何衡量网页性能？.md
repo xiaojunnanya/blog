@@ -3,6 +3,7 @@ id: frontenddebug17
 slug: /frontenddebug17
 title: 17-Web Vitals如何计算？如何衡量网页性能？
 date: 2002-09-26
+summary: Performance 里那些 FP、FCP、LCP，是在衡量页面什么时候开始有东西、什么时候主要内容出来、什么时候能点。这节把这些指标分别是什么、怎么看讲了一遍。
 authors: 鲸落
 tags: [前端调试]
 keywords: [前端调试]

@@ -3,6 +3,7 @@ id: nextjs05
 slug: /nextjs05
 title: NextJS学习笔记 - 样式篇
 date: 2002-09-26
+summary: 样式可以写在标签上，可以做成只在这个组件里生效的模块，也可以放成全局，或者引外部样式表。这篇就是把这几种在 Next 里怎么写记下来。
 authors: 鲸落
 tags: [React, NextJs]
 keywords: [React, NextJs]

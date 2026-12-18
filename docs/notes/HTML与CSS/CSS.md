@@ -3,6 +3,7 @@ id: css
 slug: /htmlAndCss/css
 title: CSS
 date: 2002-09-26
+summary: 一份从写法到常见效果的 CSS 笔记。样式可以写在标签上、写在页面里，或放到独立文件。后面记了文字、字体、伪类、动画和盒子模型，查具体属性时可以直接翻。
 authors: 鲸落
 tags: [HTML, CSS]
 keywords: [HTML, CSS]

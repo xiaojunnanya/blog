@@ -3,6 +3,7 @@ id: threejs04
 slug: /threejs04
 title: 04-BufferGeometry顶点生成各种几何体
 date: 2002-09-26
+summary: 自带的几何体很多，这节不用现成的，自己用顶点来拼。从顶点是什么讲起，再做出一个平面，说明那些形状本质上都是一组点。
 authors: 鲸落
 tags: [Nest]
 keywords: [Nest]
