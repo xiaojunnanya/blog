@@ -407,7 +407,7 @@ html[data-theme='dark'] .blog__latest {
     transform: translateY(-3px);
   }
 
-  &:focus-within {
+  &:has(.post__list-link:focus-visible) {
     outline: 2px solid var(--latest-accent);
     outline-offset: 3px;
   }
@@ -460,7 +460,7 @@ html[data-theme='dark'] .blog__latest {
 }
 
 .post__list-item:hover .post__list-arrow,
-.post__list-item:focus-within .post__list-arrow {
+.post__list-item:has(.post__list-link:focus-visible) .post__list-arrow {
   color: var(--latest-accent);
   transform: translateX(3px);
 }
@@ -527,7 +527,7 @@ html[data-theme='dark'] .blog__latest {
   .post__list-item:hover,
   .post__list-arrow,
   .post__list-item:hover .post__list-arrow,
-  .post__list-item:focus-within .post__list-arrow {
+  .post__list-item:has(.post__list-link:focus-visible) .post__list-arrow {
     transition: none;
     transform: none;
   }

@@ -9,12 +9,6 @@
  */
 export const Friends: Friend[] = [
   {
-    title: '峰华前端工程师',
-    description: '致力于帮助你以最直观、最快速的方式学会前端开发',
-    website: 'https://zxuqian.cn',
-    avatar: 'https://zxuqian.cn/img/logo.webp',
-  },
-  {
     title: '愧怍的小站',
     description: '道阻且长，行则将至',
     website: 'https://kuizuo.cn/',
