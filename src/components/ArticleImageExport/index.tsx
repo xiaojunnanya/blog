@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Icon } from '@iconify/react'
-import { toPng } from 'html-to-image'
+import { toCanvas } from 'html-to-image'
 import styles from './styles.module.css'
 
 type Props = {
@@ -61,15 +61,27 @@ export default function ArticleImageExport({
           ? bodyBackground
           : articleStyle.backgroundColor
 
-      const dataUrl = await toPng(article, {
+      const pixelRatio = 2
+      const padding = 32 * pixelRatio
+      const articleCanvas = await toCanvas(article, {
         cacheBust: true,
-        pixelRatio: 2,
+        pixelRatio,
         backgroundColor,
       })
+      const canvas = document.createElement('canvas')
+      canvas.width = articleCanvas.width + padding * 2
+      canvas.height = articleCanvas.height + padding * 2
+
+      const context = canvas.getContext('2d')
+      if (!context) throw new Error('Unable to create image canvas')
+
+      context.fillStyle = backgroundColor
+      context.fillRect(0, 0, canvas.width, canvas.height)
+      context.drawImage(articleCanvas, padding, padding)
 
       const link = document.createElement('a')
       link.download = getSafeFilename(title)
-      link.href = dataUrl
+      link.href = canvas.toDataURL('image/png')
       link.click()
     } catch (error) {
       console.error('Failed to export article as image:', error)
