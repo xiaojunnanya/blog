@@ -11,7 +11,7 @@ keywords: [AI, MCP]
 
 ## 在线代码
 
-> https://github.com/lucianoayres/mcp-server-node
+<GitHub repo="lucianoayres/mcp-server-node" />
 
 ```sh
 git clone https://github.com/lucianoayres/mcp-server-node.git

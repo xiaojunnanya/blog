@@ -153,6 +153,20 @@ keywords: [tool, markdown]
 
 ## 其他
 
+### GitHub 仓库卡片
+
+在 `.md` 或 `.mdx` 文章中，将下面的组件单独放在一段，前后各留一个空行，无需 import：
+
+```mdx
+<GitHub repo="xiaojunnanya/blog" />
+```
+
+<GitHub repo="xiaojunnanya/blog" />
+
+将 `repo` 替换为 `用户名/仓库名` 即可。卡片会显示头像、简介、Star 和 Fork 数，点击可打开仓库。数据在浏览器中从 GitHub 公开接口读取；加载失败时仍可点击卡片访问仓库。
+
+### 提示
+
 :::success 成功
 :::
 

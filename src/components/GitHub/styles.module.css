@@ -1,0 +1,144 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0.875rem 1rem;
+  overflow: hidden;
+  color: var(--ifm-font-color-base);
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 14px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 3%), 0 8px 24px rgb(0 0 0 / 5%);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  color: var(--ifm-font-color-base);
+  text-decoration: none;
+  border-color: var(--ifm-color-emphasis-400);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 4%), 0 12px 30px rgb(0 0 0 / 8%);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 4px;
+}
+
+.header,
+.title,
+.stats,
+.stats > span {
+  display: flex;
+  align-items: center;
+}
+
+.header {
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.avatar {
+  display: inline-flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 0.25rem;
+  overflow: hidden;
+  font-size: 1rem;
+  color: var(--ifm-color-emphasis-700);
+  background: var(--ifm-color-emphasis-200);
+  border-radius: 50%;
+}
+
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.owner,
+.description {
+  color: var(--ifm-color-emphasis-700);
+}
+
+.owner,
+.name,
+.description {
+  overflow-wrap: anywhere;
+}
+
+.separator {
+  color: var(--ifm-color-emphasis-300);
+}
+
+.mark {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.description {
+  line-height: 1.6;
+}
+
+.stats {
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: var(--ifm-color-emphasis-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.stats > span {
+  gap: 0.4rem;
+}
+
+.stats svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.error {
+  color: var(--ifm-color-danger);
+}
+
+@media (width <= 480px) {
+  .card {
+    padding: 0.75rem 0.875rem;
+    border-radius: 12px;
+  }
+
+  .title {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

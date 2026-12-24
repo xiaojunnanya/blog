@@ -7,8 +7,7 @@ authors: 鲸落
 keywords: [tool, release]
 ---
 
-> [release-it(github.com)](https://github.com/release-it/release-it)
-
+<GitHub repo="release-it/release-it" />
 
 
 ## 前言

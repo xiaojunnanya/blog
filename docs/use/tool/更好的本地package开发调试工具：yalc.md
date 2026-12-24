@@ -176,8 +176,8 @@ yarn global add yalc
 
 4. 更新和推送（yalc push）：如果在你修改了`good-ui`里的一些代码，你只需要执行`yalc publish --push`/`yalc push`
    - 你的最新的包，直接在`admin-management`中生效了
-5. 其他的用法可以前往github上查看：[yalc (github.com)](https://github.com/wclr/yalc)
-
+5. 其他的用法可以前往github上查看:
+<GitHub repo="wclr/yalc" />
 
 
 ### 自动化

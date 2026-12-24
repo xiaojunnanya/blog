@@ -506,7 +506,7 @@ const sidebars = {
       link: {
         type: 'generated-index',
       },
-      items: ['summarize/2026/坎坷的2026'],
+      items: ['summarize/2026/坎坷的本命年'],
     },
   ],
 }

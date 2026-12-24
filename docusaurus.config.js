@@ -17,7 +17,7 @@ const config = {
     },
   },
   markdown: {
-    // Keep Markdown articles as CommonMark; reserve JSX syntax for .mdx files.
+    // Keep Markdown articles as CommonMark; specific card tags use remark plugins.
     format: 'detect',
     mermaid: true,
   },
@@ -203,7 +203,7 @@ const config = {
       maxHeadingLevel: 4,
     },
     zoom: {
-      selector: '.markdown :not(em) > img',
+      selector: '.markdown :not(em) > img:not([data-no-zoom])',
       background: {
         light: 'rgb(255, 255, 255)',
         dark: 'rgb(50, 50, 50)',
@@ -255,8 +255,12 @@ const config = {
           path: 'docs',
           sidebarPath: 'sidebars.js',
           remarkPlugins: [require('./src/plugin/remark-article-summary')],
+          beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
         },
         blog: false,
+        pages: {
+          beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
+        },
         theme: {
           customCss: [require.resolve('./src/css/custom.scss')],
         },
@@ -310,6 +314,7 @@ const config = {
       path.resolve(__dirname, './src/plugin/plugin-content-blog'),
       {
         path: 'blog',
+        beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
         routeBasePath: '/',
         editUrl: ({ locale, blogDirPath, blogPath, permalink }) =>
           `https://github.com/xiaojunnanya/blog`,
