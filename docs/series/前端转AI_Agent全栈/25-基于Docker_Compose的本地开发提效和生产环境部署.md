@@ -1,11 +1,9 @@
 ---
-id: aiagent25
 slug: /aiagent25
 title: 25-基于 Docker Compose 的本地开发提效和生产环境部署
 date: 2002-09-26
 summary: Agent 跑在后端，数据、检索、缓存、排队得分开放。数据库存不能丢的原始数据，其他组件各管一件事，业务代码负责调度。这节用 Docker 写镜像、把镜像做小，本地一条命令拉起一组服务，上线也用同一套。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

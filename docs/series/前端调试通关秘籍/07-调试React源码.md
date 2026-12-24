@@ -1,11 +1,9 @@
 ---
-id: frontenddebug07
 slug: /frontenddebug07
 title: 07-调试React源码
 date: 2002-09-26
 summary: 直接调 react-dom，看到的是打包后的一个大文件，对不上仓库里拆开的那些包。这节用 sourcemap 把断点映射回最初的源码，再和源码项目连上。
 authors: 鲸落
-tags: [前端调试]
 keywords: [前端调试]
 ---
 

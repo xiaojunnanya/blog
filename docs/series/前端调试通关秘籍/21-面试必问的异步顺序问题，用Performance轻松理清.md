@@ -1,11 +1,9 @@
 ---
-id: frontenddebug21
 slug: /frontenddebug21
 title: 21-面试必问的异步顺序问题，用Performance轻松理清
 date: 2002-09-26
 summary: Promise 和定时器混在一起，执行顺序容易想岔。与其只在脑子里推，不如用 Performance 把每个宏任务、微任务的先后录下来。这节用一段常见代码对着工具看了一遍。
 authors: 鲸落
-tags: [前端调试]
 keywords: [前端调试]
 ---
 

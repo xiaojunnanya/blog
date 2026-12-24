@@ -1,11 +1,9 @@
 ---
-id: nestseries14
 slug: /nestseries14
 title: 14-内置Pipe和自定义Pipe
 date: 2002-09-26
 summary: 参数进到处理方法之前，可以先校验、先转换。内置的能把字符串转成数字、布尔、数组，也能给默认值。不够用时自己实现一个转换接口就行。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

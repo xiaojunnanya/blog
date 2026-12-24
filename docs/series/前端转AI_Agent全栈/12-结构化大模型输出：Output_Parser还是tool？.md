@@ -1,11 +1,9 @@
 ---
-id: aiagent12
 slug: /aiagent12
 title: 12-结构化大模型输出：Output Parser 还是 tool？
 date: 2002-09-26
 summary: 很多时候不想要一段话，而要一份格式固定的数据。可以在提示词里写好格式再解析，也可以走工具调用，后者更稳。一般直接用 withStructuredOutput，它会自己选。边生成边显示，以及不是 JSON 的格式，还是得单独解析。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

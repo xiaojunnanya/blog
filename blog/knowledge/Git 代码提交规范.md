@@ -4,7 +4,6 @@ title: Git 代码提交与分支命名规范
 date: 2024-09-10
 summary: 提交说明写成类型加一句人话，比如 feat 是新功能，fix 是修 bug，文档、格式、重构各有各的类型。分支也分开：主分支放稳定代码，开发、功能和紧急修复不要混在一条线上。
 authors: jl
-tags: [知识点, Git ]
 keywords: [知识点, Git ]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: aiagent40
 slug: /aiagent40
 title: 40-图解Transformer架构：大模型底层原理
 date: 2002-09-26
 summary: 大模型其实是看着上文猜下一个词，Agent 则是不断往上文里补内容，让它继续写。负责生成的只能看前文，一个词一个词往外吐。负责理解和检索的能看全句。我们做的都是推理，参数冻住了，只能改送给它的上文。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

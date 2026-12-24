@@ -1,11 +1,9 @@
 ---
-id: nestseries10
 slug: /nestseries10
 title: 10-ExecutionContext：切换不同上下文
 date: 2002-09-26
 summary: HTTP、WebSocket、微服务都能用守卫和拦截器，但拿得到的对象不一样。Nest 用一层统一的上下文包起来，需要 HTTP 的请求时再切过去。这样同一套逻辑可以跨不同服务用。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: gitgithub
 slug: /gitgithub
 title: Git 如何与 Github 连接
 date: 2002-09-26
 summary: 从安装、写下名字和邮箱，到用 HTTPS 或 SSH 连上 GitHub。后面是常用命令、怎么把代码推上去，以及一份自动部署的脚本。
 authors: 鲸落
-tags: [前端工程化, git, github]
 keywords: [前端工程化, git, github]
 ---
 

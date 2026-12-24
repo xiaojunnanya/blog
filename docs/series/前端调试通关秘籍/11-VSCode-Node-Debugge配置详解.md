@@ -1,11 +1,9 @@
 ---
-id: frontenddebug11
 slug: /frontenddebug11
 title: 11-VSCode Node Debugge配置详解
 date: 2002-09-26
 summary: Node 的调试配置分两大类，连上已经跑着的进程，或者由 VSCode 自己启动。这节把入口文件、参数、跳过哪些文件、要不要一进来就停住这些常用项过了一遍。
 authors: 鲸落
-tags: [前端调试]
 keywords: [前端调试]
 ---
 

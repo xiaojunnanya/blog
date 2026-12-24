@@ -1,11 +1,9 @@
 ---
-id: aiagent17
 slug: /aiagent17
 title: 17-LangChain 整体总结：AI Agent 第一阶段学习完成
 date: 2002-09-26
 summary: 各家模型的接口细节不一样，直接对接的话，换模型就得改代码。LangChain 用统一写法把这些差异挡住。这一阶段把提示词、工具、输出、记忆、检索这些零件过完了，再用链串起来。零件像工具箱，串起来才像一条能干活的流水线。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

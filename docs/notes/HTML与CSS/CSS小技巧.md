@@ -1,11 +1,9 @@
 ---
-id: skill
 slug: /htmlAndCss/skill
 title: CSS小技巧
 date: 2002-09-26
 summary: 几条会反复用到的写法：一行和多行超出省略，表格边框并成一条，用边框画三角形，图片中间始终留在窗口中间，以及行内元素之间那条缝怎么去掉。
 authors: 鲸落
-tags: [HTML, CSS]
 keywords: [HTML, CSS]
 ---
 

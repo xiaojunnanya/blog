@@ -1,5 +1,4 @@
 ---
-id: introduction
 slug: /series
 title: 系列
 ---

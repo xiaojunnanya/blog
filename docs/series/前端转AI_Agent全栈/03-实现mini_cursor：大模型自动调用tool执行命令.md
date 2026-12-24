@@ -1,11 +1,9 @@
 ---
-id: aiagent03
 slug: /aiagent03
 title: 03-实现 mini_cursor：大模型自动调用tool执行命令
 date: 2002-09-26
 summary: 上节能读文件了，这节再补上写文件、建目录和执行命令。你说做个项目，它会自己决定什么时候建目录、写代码、装依赖、把项目跑起来。虽然没 Cursor 那么完整，但已经能看出它大概是怎么干活的。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

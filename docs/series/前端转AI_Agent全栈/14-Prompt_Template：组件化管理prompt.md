@@ -1,11 +1,9 @@
 ---
-id: aiagent14
 slug: /aiagent14
 title: 14-Prompt Template：组件化管理 prompt
 date: 2002-09-26
 summary: 提示词很关键，但这节不讲怎么写，讲怎么管。模版可以留空以后填，几段能拼成一段，对话形式和带例子的都有现成写法。例子还能按长度，或者按意思相不相近来挑。这样提示词就成了能拆开再组合的零件。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: ubuntusetvue
 slug: /other/ubuntusetvue
 title: Ubuntu配置的服务器部署Vue项目
 date: 2002-09-26
 summary: 服务器买来还要配才能用。文章从登录、传文件，到把打包好的 Vue 项目放到 Nginx 指着的目录里。
 authors: 鲸落
-tags: [tool, Ubuntu]
 keywords: [tool, Ubuntu]
 ---
 

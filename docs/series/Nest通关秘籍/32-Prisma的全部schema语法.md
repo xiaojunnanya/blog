@@ -1,11 +1,9 @@
 ---
-id: nestseries32
 slug: /nestseries32
 title: 32-Prisma的全部schema语法
 date: 2002-09-26
 summary: 表、字段、连到哪个数据库，都写在 schema 里。这节把这个文件里的生成器、数据源、模型这些语法过了一遍。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

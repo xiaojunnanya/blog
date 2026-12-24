@@ -1,11 +1,9 @@
 ---
-id: setreact
 slug: /react/setreact
 title: React设计哲学
 date: 2002-09-26
 summary: 做界面先从原型拆成组件，再用 React 搭一个还没有交互的静态版本，然后找出真正该放进 state 的那一点点数据，最后决定放在哪一层。文章用一个可搜索的产品表格把这四步走完。
 authors: 鲸落
-tags: [React]
 keywords: [React]
 ---
 

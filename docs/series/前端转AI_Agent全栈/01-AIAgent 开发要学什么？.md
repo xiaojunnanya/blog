@@ -1,11 +1,9 @@
 ---
-id: aiagent01
 slug: /aiagent01
 title: 01-AI Agent 开发要学什么？
 date: 2002-09-26
 summary: 调一下大模型还算不上 Agent。它记不住上周的对话，也没法自己改文件、跑命令，公司内部的文档它同样不知道。补上记忆和工具，再让它自己决定怎么用，这才是 Agent。Cursor 改代码、理财助手查基金，靠的都是这个。单个用 LangChain，多个一起配合再用 LangGraph。前端别只学调用，连着 Node 和 Nest 把后端补上，产品才能真正跑起来。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

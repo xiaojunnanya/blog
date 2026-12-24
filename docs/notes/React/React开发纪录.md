@@ -1,11 +1,9 @@
 ---
-id: reactuse
 slug: /reactuse
 title: React开发纪录
 date: 2002-09-26
 summary: 开发时碰到的几件具体事：开发工具里看状态仓库、进新页面时滚到顶部、用代理解决跨域、路由守卫，以及 Effect 里异步设置数据容易踩的坑。
 authors: 鲸落
-tags: [React]
 keywords: [React]
 ---
 

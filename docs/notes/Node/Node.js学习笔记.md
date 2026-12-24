@@ -1,11 +1,9 @@
 ---
-id: node
 slug: /node
 title: NodeJs学习笔记
 date: 2002-09-26
 summary: 从文件模块开始，读、写、建目录、改名，再到路径模块怎么拼、怎么解析。这是一份按模块记的 Node 笔记，后面还会有别的内置模块。
 authors: 鲸落
-tags: [Node]
 keywords: [Node]
 ---
 

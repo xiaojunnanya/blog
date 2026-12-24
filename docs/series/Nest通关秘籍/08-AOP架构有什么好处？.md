@@ -1,11 +1,9 @@
 ---
-id: nestseries08
 slug: /nestseries08
 title: 08-AOP架构有什么好处？
 date: 2002-09-26
 summary: 日志、权限、异常如果写进每个接口里，业务代码会被占满。可以在请求进来前后单独加一段。Nest 里中间件、守卫、拦截器、管道、异常过滤器就是干这个的，而且有固定的先后顺序。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

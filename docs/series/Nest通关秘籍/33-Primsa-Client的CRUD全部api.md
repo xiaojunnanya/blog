@@ -1,11 +1,9 @@
 ---
-id: nestseries33
 slug: /nestseries33
 title: 33-Primsa-Client的CRUD全部api
 date: 2002-09-26
 summary: 描述文件生成客户端之后，增删改查都是在调它的方法。这节从按唯一条件找、找很多条、创建、更新、没有就插入、删除和计数，把单表操作过了一遍。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

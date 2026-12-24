@@ -1,11 +1,9 @@
 ---
-id: nextjs06
 slug: /nextjs06
 title: NextJS学习笔记 - 配置篇
 date: 2002-09-26
 summary: 环境变量可以放在本地文件里，想让浏览器也能读到，名字要带规定的前缀。笔记还记了路径别名，以及页面上那些控制动态参数、重新生成、缓存和运行环境的配置。
 authors: 鲸落
-tags: [React, NextJs]
 keywords: [React, NextJs]
 ---
 

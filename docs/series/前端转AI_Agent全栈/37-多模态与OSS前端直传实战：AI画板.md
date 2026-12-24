@@ -1,11 +1,9 @@
 ---
-id: aiagent37
 slug: /aiagent37
 title: 37-多模态与OSS前端直传实战：AI画板
 date: 2002-09-26
 summary: 很多 Agent 还能看图、出图。图片先上传拿到地址再交给模型，生成结果在临时地址上，过期前要转到自己的存储。这节做了前端直接上传，服务端只发临时凭证，并做成一个 AI 画板。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

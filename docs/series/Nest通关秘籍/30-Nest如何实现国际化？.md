@@ -1,11 +1,9 @@
 ---
-id: nestseries30
 slug: /nestseries30
 title: 30-Nest如何实现国际化？
 date: 2002-09-26
 summary: 页面是英文，接口却返回一句中文，会很突兀。后端也要按用户的语言返回文案。这节用 nestjs-i18n，从查询参数里读语言，错误信息和带参数的句子都能换成对应语言。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

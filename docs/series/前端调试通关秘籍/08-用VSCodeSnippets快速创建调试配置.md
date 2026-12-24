@@ -1,11 +1,9 @@
 ---
-id: frontenddebug08
 slug: /frontenddebug08
 title: 08-用VSCode Snippets快速创建调试配置
 date: 2002-09-26
 summary: 默认生成的调试配置经常得改一遍。可以写成自己的代码片段，输入前缀就把常用的那份配置填进去，Vue 项目就不用每次手改。
 authors: 鲸落
-tags: [前端调试]
 keywords: [前端调试]
 ---
 

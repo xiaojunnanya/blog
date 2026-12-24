@@ -1,11 +1,9 @@
 ---
-id: sessionStorage
 slug: /javascript/sessionStorage
 title: 关于sessionStorage的共享问题
 date: 2002-09-26
 summary: localStorage 同一网站的标签页能共用，关掉也还在。sessionStorage 只跟当前这个标签的一次访问走，另外打开的标签是另一份，关掉就没了。从链接新开标签时，会把原来的复制一份过去。
 authors: 鲸落
-tags: [Javascript]
 keywords: [Javascript]
 ---
 

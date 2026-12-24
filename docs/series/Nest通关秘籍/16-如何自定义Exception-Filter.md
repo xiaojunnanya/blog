@@ -1,11 +1,9 @@
 ---
-id: nestseries16
 slug: /nestseries16
 title: 16-如何自定义Exception-Filter
 date: 2002-09-26
 summary: 路由没有、服务器出错、参数不对，返回的状态码不一样，都是异常过滤器在接。这节讲框架自带的异常，怎么写自己的异常，以及校验失败时怎么改成自己想要的返回。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

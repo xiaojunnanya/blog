@@ -1,11 +1,9 @@
 ---
-id: nestseries31
 slug: /nestseries31
 title: 31-Prisma的全部命令
 date: 2002-09-26
 summary: Prisma 的命令其实就几类：初始化、按描述生成客户端、把结构和数据库同步、做迁移、打开一个能改数据的界面。这节把这些命令各自干什么过了一遍。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

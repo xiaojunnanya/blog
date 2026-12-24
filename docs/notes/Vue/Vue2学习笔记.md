@@ -1,11 +1,9 @@
 ---
-id: vue2
 slug: /vue/vue2
 title: Vue2
 date: 2002-09-26
 summary: Vue 2 的入门笔记。数据会挂到实例上，模板里能直接用。响应式靠拦截属性的读写。后面是事件、计算属性和监听，改数据时页面怎么跟着变。
 authors: 鲸落
-tags: [Vue2]
 keywords: [Vue2]
 ---
 

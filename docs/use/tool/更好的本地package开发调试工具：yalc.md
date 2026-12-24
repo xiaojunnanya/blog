@@ -1,11 +1,9 @@
 ---
-id: yalc
 slug: /tool/yalc
 title: 更好的本地package开发调试工具：yalc
 date: 2002-09-26
 summary: 一个包还在本地改，另一个项目就要用。直接写路径、先发到 npm，或者用 npm link，都各有别扭。yalc 是发到本机的一个小仓库再装进去，更接近真实安装。
 authors: 鲸落
-tags: [tool, yalc]
 keywords: [tool, yalc]
 ---
 

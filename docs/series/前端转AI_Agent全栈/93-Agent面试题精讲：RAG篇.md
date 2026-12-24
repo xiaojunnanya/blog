@@ -1,11 +1,9 @@
 ---
-id: aiagent93
 slug: /aiagent93
 title: 93-Agent面试题精讲：RAG篇
 date: 2002-09-26
 summary: 检索增强是为了让模型按你的资料回答，而不是瞎编。题从完整流程、和微调的差别，写到文档切多大、怎么避免一句话被切断、向量是什么、向量库怎么选。可以先自己答，再看参考。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: xswitch
 slug: /tool/xswitch
 title: XSwitch-请求转发插件
 date: 2002-09-26
 summary: 这个浏览器插件能把线上页面的脚本、样式或接口转到你本机。改完不用发版，就能在真实页面里看效果。
 authors: 鲸落
-tags: [tool, XSwitch]
 keywords: [tool, XSwitch]
 ---
 

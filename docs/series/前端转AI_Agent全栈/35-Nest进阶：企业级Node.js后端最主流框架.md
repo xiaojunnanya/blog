@@ -1,11 +1,9 @@
 ---
-id: aiagent35
 slug: /aiagent35
 title: 35-Nest进阶：企业级Node.js后端最主流框架
 date: 2002-09-26
 summary: Express 更像收发请求的库，没有模块划分和依赖注入。企业级服务用 Nest，底层仍是它，但补上了这些结构。通用逻辑可以抽出来，用到再挂上。这节也过了登录令牌怎么签发和校验。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: frontenddebug02
 slug: /frontenddebug02
 title: 02-如何调试网页的JS（以React为例）
 date: 2002-09-26
 summary: 在浏览器里打开源码打断点，刷新后会停住，能看当前变量和是谁调用过来的，也能一步步往下走。VSCode 也能调试同一段网页里的 JS，文章觉得这种方式更好用。
 authors: 鲸落
-tags: [前端调试]
 keywords: [前端调试]
 ---
 

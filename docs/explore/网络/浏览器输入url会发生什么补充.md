@@ -1,11 +1,9 @@
 ---
-id: inputUrlHappenAdd
 slug: /network/inputUrlHappenAdd
 title: 浏览器输入url会发生什么 — 补充
 date: 2002-09-26
 summary: 上一篇没展开的缓存补在这里。没过期就直接用本地的，过期了再拿着标识去问服务器有没有变，还有一种靠猜测的缓存。你是普通刷新还是强制刷新，走的路也不一样。
 authors: 鲸落
-tags: [网络]
 keywords: [网络]
 ---
 

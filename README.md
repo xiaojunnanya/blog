@@ -36,27 +36,25 @@
 
 ```yaml
 ---
-id: aiagent01
 slug: /aiagent01
 title: 01-AI Agent 开发要学什么？
 date: 2002-09-26
 summary: summary123
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 ```
 
 | 字段 | 用途 |
 | --- | --- |
-| `id` | 文档标识。`sidebars.js` 用文档目录和这个标识引用文章，例如 `series/前端转AI_Agent全栈/aiagent01`。 |
 | `slug` | 自定义文章的访问路径。这里的 `/aiagent01` 对应站内地址 `/docs/aiagent01`。 |
 | `title` | 文档标题，用于页面标题，也是侧边栏条目的默认名称。 |
 | `date` | 记录文章的发布日期，使用 `YYYY-MM-DD` 格式。 |
 | `summary` | 文章总结，用几句话概括正文要点。 |
 | `authors` | 记录文章署名，例如 `鲸落`。 |
-| `tags` | 文章的主题标签，用于站内分类和标签页浏览，可以填写多个。 |
 | `keywords` | 写入网页 `<meta name="keywords">` 的关键词列表。 |
+
+文章不再填写 `id` 和 `tags`。文档 ID 根据目录和文件名自动生成（去掉扩展名及数字排序前缀），`sidebars.js` 使用该 ID 引用文章。例如，`docs/series/前端转AI_Agent全栈/01-AIAgent 开发要学什么？.md` 的文档 ID 是 `series/前端转AI_Agent全栈/AIAgent 开发要学什么？`。`slug` 单独控制访问路径。
 
 ## 找到我
 

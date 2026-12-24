@@ -1,11 +1,9 @@
 ---
-id: nestseries06
 slug: /nestseries06
 title: 06-使用多种Provider，灵活注入对象
 date: 2002-09-26
 summary: 能被注入的不只有一个类。可以用字符串当名字，放一个固定值，用函数现做，或者指向另一个已经有的对象。这节把这几种 Provider 写法分别试了一遍。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

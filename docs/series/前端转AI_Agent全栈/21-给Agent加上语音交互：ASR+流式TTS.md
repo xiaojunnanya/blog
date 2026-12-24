@@ -1,11 +1,9 @@
 ---
-id: aiagent21
 slug: /aiagent21
 title: 21-给 Agent 加上语音交互：ASR + 流式TTS
 date: 2002-09-26
 summary: 这节做成了豆包那样的语音：说完先转成文字，再要一段边生成边返回的回答，同时把文字读出来。录音可以等说完再传。朗读得跟着文字走，所以文字用 SSE，语音另开一条连接推数据，页面边收边播。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

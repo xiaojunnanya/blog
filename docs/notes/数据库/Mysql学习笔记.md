@@ -1,11 +1,9 @@
 ---
-id: nodesql
 slug: /nodesql
 title: Mysql学习笔记
 date: 2002-09-26
 summary: 从最常用的增删改查写起，关键字和表名、字段怎么写。后面是求和、计数这类聚合，以及按组统计、几张表连在一起查。
 authors: 鲸落
-tags: [Node, mysql]
 keywords: [Node, mysql]
 ---
 

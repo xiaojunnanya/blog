@@ -1,11 +1,9 @@
 ---
-id: frontenddebug15
 slug: /frontenddebug15
 title: 15-会用Performance工具，就能深入理解Event Loop
 date: 2002-09-26
 summary: 事件循环如果只记概念，看不到它真的长什么样。Performance 里主线程那一条，就是页面在一轮轮做事。这节录一段页面运行，对着那些任务看事件循环。
 authors: 鲸落
-tags: [前端调试]
 keywords: [前端调试]
 ---
 

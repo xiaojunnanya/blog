@@ -1,11 +1,9 @@
 ---
-id: aiagent15
 slug: /aiagent15
 title: 15-Runnable：把写逻辑变成组装 chain
 date: 2002-09-26
 summary: LangChain 里很多东西都能当成同一种可执行的小单元。提示词、模型、解析器可以串成一条链，按顺序跑、并行跑，也能按条件分支，再加上历史消息。写好后还能边出边返回、一次跑多条，不用再自己堆调用代码。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

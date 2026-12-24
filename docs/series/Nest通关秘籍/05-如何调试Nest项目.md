@@ -1,11 +1,9 @@
 ---
-id: nestseries05
 slug: /nestseries05
 title: 05-如何调试Nest项目
 date: 2002-09-26
 summary: 只打日志只能看到某个点的值，看不到代码是怎么走过来的。这节讲怎么给 Nest 打断点，既能在 Node 里停住，也能配合网页调试，一步步看变量和调用过程。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

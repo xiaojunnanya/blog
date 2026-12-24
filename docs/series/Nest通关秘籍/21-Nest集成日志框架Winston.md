@@ -1,11 +1,9 @@
 ---
-id: nestseries21
 slug: /nestseries21
 title: 21-Nest集成日志框架Winston
 date: 2002-09-26
 summary: Nest 可以换掉默认的日志实现。这节把 Winston 接进去，让框架打出来的日志走 Winston 的那一套。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

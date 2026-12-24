@@ -1,11 +1,9 @@
 ---
-id: nestseries04
 slug: /nestseries04
 title: 04-IOC解决了什么痛点问题？
 date: 2002-09-26
 summary: Controller 依赖 Service，Service 又依赖查数据库的对象，创建顺序一多就容易乱，而且还想全程只用一份。IoC 就是把这些对象交给框架去创建和塞进来，你不用自己一层层 new。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

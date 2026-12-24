@@ -1,11 +1,9 @@
 ---
-id: nestseries02
 slug: /nestseries02
 title: 02-快速掌握NestCLI
 date: 2002-09-26
 summary: 建项目、生成代码、编译、开发时自动重启，都有现成的 nest 命令。可以临时用 npx，也可以装到全局，不过全局的要记得升级，不然创建出来的不是新版本。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

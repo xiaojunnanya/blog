@@ -1,11 +1,9 @@
 ---
-id: aiagent24
 slug: /aiagent24
 title: 24-Agentic RAG：基于 LangGraph 实现大模型自主决策的 RAG 闭环系统
 date: 2002-09-26
 summary: 普通检索流程是死的：问题变向量，找相似文档，拼进提示词再回答。简单问题也要查，查不够也不会补，资料里没有还容易瞎编。Agentic RAG 是让模型自己决定查不查、怎么查、够不够、要不要再查。这节用多个角色把这个循环做了出来。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

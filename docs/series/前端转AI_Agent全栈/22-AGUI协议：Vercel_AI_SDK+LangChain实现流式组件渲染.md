@@ -1,11 +1,9 @@
 ---
-id: aiagent22
 slug: /aiagent22
 title: 22-AGUI 协议：Vercel AI SDK + LangChain 实现流式组件渲染
 date: 2002-09-26
 summary: 之前页面上只有往外冒的字。Cursor 那种体验，是不同的工具调用配不同的界面。这就要在流里标明，这段是文字还是工具参数。前端按类型来画：文字解析成表格和代码，工具调用用自己的组件。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

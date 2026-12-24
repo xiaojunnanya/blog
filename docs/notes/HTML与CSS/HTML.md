@@ -1,11 +1,9 @@
 ---
-id: html
 slug: /htmlAndCss/html
 title: HTML
 date: 2002-09-26
 summary: 从文档声明写起，告诉浏览器用哪一套标准来读页面。后面是头部和常见标签，标题、图片、链接、内嵌页面这些，每个记了它是干什么的、有哪些要注意的地方。
 authors: 鲸落
-tags: [HTML, CSS]
 keywords: [HTML, CSS]
 ---
 

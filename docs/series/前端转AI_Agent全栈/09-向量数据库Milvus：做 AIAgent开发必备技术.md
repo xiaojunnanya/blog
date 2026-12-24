@@ -1,11 +1,9 @@
 ---
-id: aiagent09
 slug: /aiagent09
 title: 09-向量数据库Milvus：做 AI Agent开发必备技术
 date: 2002-09-26
 summary: 前面的向量库存内存里，一停就没了。真正做产品会用 Milvus，按意思来查，不像普通数据库只能对编号和关键词。这节把它跑起来做了增删改查，还接进一个日记本：列表走普通查询，问哪几天心情好就按语义去搜。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: nextjs04
 slug: /nextjs04
 title: NextJS学习笔记 - 缓存篇
 date: 2002-09-26
 summary: Next 的缓存很强，数据不更新也常常是它造成的。同一次请求里重复的获取会被记住，跨请求还有一层数据缓存。笔记讲这些缓存活多久、怎么失效，以及不想要时怎么退出。
 authors: 鲸落
-tags: [React, NextJs]
 keywords: [React, NextJs]
 ---
 

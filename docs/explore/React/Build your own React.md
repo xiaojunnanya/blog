@@ -1,11 +1,9 @@
 ---
-id: build-your-own-react
 slug: /react/build-your-own-react
 title: Build your own React
 date: 2002-09-26
 summary: 跟着一步步写一个很小的 React。先做创建元素和渲染，再引入 Fiber，把一次更新分成渲染和提交，然后做新旧对比、函数组件和 Hooks。看完会对它背后在干什么有个具体印象。
 authors: 鲸落
-tags: [React]
 keywords: [React]
 ---
 

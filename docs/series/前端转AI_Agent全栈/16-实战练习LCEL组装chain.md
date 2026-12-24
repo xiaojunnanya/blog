@@ -1,11 +1,9 @@
 ---
-id: aiagent16
 slug: /aiagent16
 title: 16-实战练习 LCEL 组装 chain
 date: 2002-09-26
 summary: 这节把之前的高德加浏览器，还有电子书检索，用链的写法重做了一遍。先把步骤拆开，再按先后和分支组装。链写好后还能加重试、失败时换备用方案。后面的流程图和运行观测，也是长在这个写法上的。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

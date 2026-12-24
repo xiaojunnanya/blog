@@ -1,11 +1,9 @@
 ---
-id: aiagent23
 slug: /aiagent23
 title: 23-图编排引擎：LangGraph和多Agent架构
 date: 2002-09-26
 summary: 一个 Agent 把所有提示词和工具都塞在一起，又费又容易被无关内容带偏。拆开之后，每个只带自己要用的，还能同时干活、互相挑错。LangGraph 就是用来画这张流程图的，有节点、分支、循环，也能中途停下再继续。常见是一个主管带着几个工人。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

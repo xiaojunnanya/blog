@@ -1,11 +1,9 @@
 ---
-id: aiagent97
 slug: /aiagent97
 title: 97-Agent面试题精讲：评测篇
 date: 2002-09-26
 summary: 先说清楚什么叫完成，再拿一批任务跑一遍，看完成了多少。不能只看最终答案，还要看工具和参数有没有用对、花了多少时间和 Token。结果明确的用程序判，开放的可以让另一个模型打分，改完再跑，防止把原来对的改坏。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

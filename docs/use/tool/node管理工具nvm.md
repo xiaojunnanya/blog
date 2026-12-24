@@ -1,11 +1,9 @@
 ---
-id: mvn
 slug: /tool/mvn
 title: node管理工具nvm
 date: 2002-09-26
 summary: 装 nvm 之前先卸掉原来的 Node，免得环境变量打架。配好之后就能装多个版本，随时切换。文里记了常用命令。
 authors: 鲸落
-tags: [tool, mvn]
 keywords: [tool, mvn]
 ---
 

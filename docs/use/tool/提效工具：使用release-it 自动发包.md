@@ -1,11 +1,9 @@
 ---
-id: release-it
 slug: /tool/release-it
 title: 提效工具：使用release-it 自动发包
 date: 2002-09-26
 summary: 发包时改版本、打标签、写更新说明、发到 npm，手动能漏。release-it 把这些串起来。文章从换镜像、登录、安装，写到配置和生成更新日志。
 authors: 鲸落
-tags: [tool, release]
 keywords: [tool, release]
 ---
 

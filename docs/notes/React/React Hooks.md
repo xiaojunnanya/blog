@@ -1,11 +1,9 @@
 ---
-id: reacthooks
 slug: /reacthooks
 title: React Hooks
 date: 2002-09-26
 summary: 以 use 开头、只能在组件顶层调用的那些函数。笔记从 useState 开始，接着是跨组件传值、把函数和计算结果记住，篇幅很长，后面还有更多内置 Hook 和自己组合的写法。
 authors: 鲸落
-tags: [React]
 keywords: [React]
 ---
 

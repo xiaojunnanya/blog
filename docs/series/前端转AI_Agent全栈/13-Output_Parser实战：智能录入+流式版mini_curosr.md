@@ -1,11 +1,9 @@
 ---
-id: aiagent13
 slug: /aiagent13
 title: 13-Output Parser 实战：智能录入 + 流式版 mini curosr
 date: 2002-09-26
 summary: 拿输出格式做了两个小练习。一个是智能录入，丢进一段文字，解析成固定结构再存起来。另一个是流式的小 Cursor，要边生成边把工具参数打出来，得把一块块结果拼上再解析。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

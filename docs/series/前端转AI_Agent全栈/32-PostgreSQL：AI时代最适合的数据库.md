@@ -1,11 +1,9 @@
 ---
-id: aiagent32
 slug: /aiagent32
 title: 32-PostgreSQL：AI时代最适合的数据库
 date: 2002-09-26
 summary: 会话和聊天记录要关联着查，适合放关系库。PostgreSQL 装上向量插件后，一条查询里既能联表，又能按意思搜，不用再拆成普通数据库加一个向量库。这节用它做了增删改和一对多查询。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

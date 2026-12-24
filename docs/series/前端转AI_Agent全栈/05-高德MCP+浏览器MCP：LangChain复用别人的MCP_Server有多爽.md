@@ -1,11 +1,9 @@
 ---
-id: aiagent05
 slug: /aiagent05
 title: 05-高德 MCP + 浏览器 MCP：LangChain 复用别人的 MCP_Server 有多爽
 date: 2002-09-26
 summary: 有了这层协议，别人做好的工具可以直接拿来用。这节接了高德查地点和路线、浏览器打开页面点元素，还有读写文件。你不用自己学这些接口，把工具交给大模型，它看描述就会自己去调用。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

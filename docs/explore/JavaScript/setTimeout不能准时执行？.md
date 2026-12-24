@@ -1,11 +1,9 @@
 ---
-id: setTimeout
 slug: /javascript/setTimeout
 title: setTimeout不能准时执行？
 date: 2002-09-26
 summary: 定时器到点不一定马上执行，得等主线程有空，放在后台的页面还会被拉得更慢，延时也有上限。文章从一段代码的真实耗时讲起，还说了 this、额外参数，以及什么时候可以换别的办法。
 authors: 鲸落
-tags: [Javascript]
 keywords: [Javascript]
 ---
 

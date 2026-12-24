@@ -1,11 +1,9 @@
 ---
-id: reactstate
 slug: /react/reactstate
 title: React中如同一张快照的State
 date: 2002-09-26
 summary: state 不像普通变量，设置它不会改掉这一轮渲染里的值，而是等下一次渲染拿一张新的快照。同一次事件里连续设置，React 会攒到一起。先替换还是先按旧值更新，结果也不一样。
 authors: 鲸落
-tags: [React]
 keywords: [React]
 ---
 

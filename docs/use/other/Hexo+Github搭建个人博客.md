@@ -1,11 +1,9 @@
 ---
-id: hexo
 slug: /other/hexo
 title: Hexo+github搭建个人博客
 date: 2002-09-26
 summary: 从准备环境、建仓库，到用 Hexo 生成页面并推上 GitHub，再改文章重新发布。按步骤做，就能有一个自己的博客。
 authors: 鲸落
-tags: [tool, Hexo]
 keywords: [tool, Hexo]
 ---
 

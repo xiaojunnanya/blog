@@ -1,11 +1,9 @@
 ---
-id: console
 slug: /javascript/console
 title: console.log是异步还是同步？为什么console.log有时候不准？
 date: 2002-09-26
 summary: 浏览器里的 console.log 多半是走到那一行就打出来。Node 里它要写到磁盘，就变成异步的。对象打出去的是引用，你后来改了它，控制台里看到的可能已经不是当时的值。
 authors: 鲸落
-tags: [Javascript]
 keywords: [Javascript]
 ---
 

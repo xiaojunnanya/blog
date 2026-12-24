@@ -4,7 +4,6 @@ title: Observer API
 date: 2025-06-13
 summary: 浏览器有几类观察者。一个看 DOM 有没有被改，一个看元素尺寸，一个看进没进视口，适合懒加载和曝光统计，还有一个专门听性能数据。笔记把它们怎么用过了一遍。
 authors: jl
-tags: [知识点, js ]
 keywords: [知识点, js ]
 ---
 

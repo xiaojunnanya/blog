@@ -1,11 +1,9 @@
 ---
-id: nestjs
 slug: /nestjs
 title: Nestjs学习笔记
 date: 2002-09-26
 summary: 自己上手 Nest 的记录。从一个项目的目录看起，模块、控制器、服务各放什么，再记生成新模块的命令。控制器负责入口，服务里写具体怎么查、怎么处理。
 authors: 鲸落
-tags: [Node, NestJs]
 keywords: [Node, NestJs]
 ---
 

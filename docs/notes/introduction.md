@@ -1,5 +1,4 @@
 ---
-id: introduction
 slug: /notes
 title: 学习笔记简介
 keywords:

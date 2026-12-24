@@ -1,11 +1,9 @@
 ---
-id: nestseries24
 slug: /nestseries24
 title: 24-基于ACL实现权限控制
 date: 2002-09-26
 summary: 登录只能证明你是谁，有的接口还要看你有没有这项权限。最直接的做法是给每个用户记下他有哪些权限，这就是访问控制表。这节用数据库把用户和权限的关系存下来，并在守卫里检查。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

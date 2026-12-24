@@ -1,11 +1,9 @@
 ---
-id: nestseries11
 slug: /nestseries11
 title: 11-Nest如何自定义装饰器
 date: 2002-09-26
 summary: 内置装饰器不够用时可以自己写。多个装饰器也能合成一个，参数装饰器也能做。这节从给接口加额外标记开始，把几种自定义方式写出来。
 authors: 鲸落
-tags: [Nest]
 keywords: [Nest]
 ---
 

@@ -1,11 +1,9 @@
 ---
-id: aiagent07
 slug: /aiagent07
 title: 07-知识库的loader和splitter：从各种来源加载文档并分割成小块
 date: 2002-09-26
 summary: 上节的文档是手写的。真正的资料可能是网页、PDF、Word，甚至视频，得先转成文档。一篇东西往往很长，不能整篇丢进去，还要切成小块再做向量。这节用网页文章把这条路跑通了。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

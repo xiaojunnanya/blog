@@ -1,11 +1,9 @@
 ---
-id: uniapp
 slug: /uniapp/uniappstudy
 title: uniapp
 date: 2002-09-26
 summary: 用一套代码做多端。笔记从它是什么、怎么跑起来，写到目录里每个文件干什么，再进入基础语法。适合刚开始做 uni-app 时对着看。
 authors: 鲸落
-tags: [uniapp]
 keywords: [uniapp]
 ---
 

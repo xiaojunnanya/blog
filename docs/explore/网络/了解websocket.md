@@ -1,11 +1,9 @@
 ---
-id: websocket
 slug: /network/websocket
 title: 了解Websocket
 date: 2002-09-26
 summary: 普通请求是一问一答，服务器不能主动找你。WebSocket 握一次手就保持连接，两边都能随时发。文章把建立、传输、保活、关闭，以及握手里那个 Key 是干什么的讲了一遍。
 authors: 鲸落
-tags: [网络, websocket]
 keywords: [网络, websocket]
 ---
 

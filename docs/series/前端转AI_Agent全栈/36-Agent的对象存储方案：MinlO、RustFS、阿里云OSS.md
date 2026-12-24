@@ -1,11 +1,9 @@
 ---
-id: aiagent36
 slug: /aiagent36
 title: 36-Agent的对象存储方案：MinlO、RustFS、阿里云OSS
 date: 2002-09-26
 summary: Agent 要存上传的文档、生成的图表和音视频，本地文件夹扛不住，数据库也放不了大文件。阿里云不用自己管机器，MinIO 适合本地和小项目，RustFS 更适合自己部署、文件量大的场景。三者接口一样，换个包就能对接。
 authors: 鲸落
-tags: [AI]
 keywords: [AI]
 ---
 

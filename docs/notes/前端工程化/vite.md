@@ -1,11 +1,9 @@
 ---
-id: vite
 slug: /vite
 title: vite
 date: 2002-09-26
 summary: 开发时它直接用浏览器的模块能力，改完马上能热更新。真正打包则交给 Rollup。笔记除了这个差别，还写了图片是怎么被处理的，以及用插件把产物按文件拆开。
 authors: 鲸落
-tags: [前端工程化, vite]
 keywords: [前端工程化, vite]
 ---
 
