@@ -254,6 +254,8 @@ const config = {
         docs: {
           path: 'docs',
           sidebarPath: 'sidebars.js',
+          editUrl: ({ docPath }) =>
+            `https://github.com/xiaojunnanya/blog/blob/main/docs/${docPath}`,
           remarkPlugins: [require('./src/plugin/remark-article-summary')],
           beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
         },
@@ -316,8 +318,8 @@ const config = {
         path: 'blog',
         beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
         routeBasePath: '/',
-        editUrl: ({ locale, blogDirPath, blogPath, permalink }) =>
-          `https://github.com/xiaojunnanya/blog`,
+        editUrl: ({ blogPath }) =>
+          `https://github.com/xiaojunnanya/blog/blob/main/blog/${blogPath}`,
         editLocalizedFiles: false,
         blogDescription: '鲸落的个人博客',
         blogSidebarCount: 10,

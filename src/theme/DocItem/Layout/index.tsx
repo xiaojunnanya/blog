@@ -11,7 +11,7 @@ import DocItemTOCDesktop from '@theme/DocItem/TOC/Desktop'
 import DocItemContent from '@theme/DocItem/Content'
 import DocBreadcrumbs from '@theme/DocBreadcrumbs'
 import ContentVisibility from '@theme/ContentVisibility'
-import ArticleImageExport from '@site/src/components/ArticleImageExport'
+import ArticleActions from '@site/src/components/ArticleActions'
 import type { Props } from '@theme/DocItem/Layout'
 import styles from './styles.module.css'
 
@@ -44,7 +44,7 @@ export default function DocItemLayout({ children }: Props): ReactNode {
               <DocBreadcrumbs />
               <DocVersionBadge />
               {docTOC.mobile}
-              <ArticleImageExport title={metadata.title} />
+              <ArticleActions title={metadata.title} editUrl={metadata.editUrl} />
               <div data-article-export>
                 <DocItemContent>{children}</DocItemContent>
               </div>

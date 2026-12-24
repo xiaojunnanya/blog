@@ -85,7 +85,7 @@ export default function ArticleImageExport({
       onClick={exportArticle}
       disabled={isExporting}
       aria-label={isExporting ? '正在生成文章图片' : '生成文章图片'}
-      title={isExporting ? '正在生成图片…' : '生成文章图片'}
+      data-tooltip={isExporting ? '正在生成图片…' : '生成文章图片'}
     >
       <Icon
         icon={isExporting ? 'ri:loader-4-line' : 'ri:image-line'}

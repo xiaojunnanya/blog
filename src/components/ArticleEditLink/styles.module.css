@@ -1,0 +1,51 @@
+.editButton {
+  position: relative;
+  display: inline-flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  color: var(--ifm-color-primary);
+  text-decoration: none;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}
+
+.editButton:hover {
+  color: var(--ifm-color-primary-dark);
+  text-decoration: none;
+  background: var(--ifm-color-emphasis-100);
+  border-color: var(--ifm-color-primary);
+}
+
+.editButton:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+
+.editButton::after {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 10;
+  padding: 5px 8px;
+  color: var(--ifm-color-content-inverse);
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  content: attr(data-tooltip);
+  background: var(--ifm-color-emphasis-900);
+  border-radius: 6px;
+  opacity: 0;
+  transform: translate(-50%, -3px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.editButton:hover::after,
+.editButton:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

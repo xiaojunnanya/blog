@@ -18,7 +18,7 @@ import TOC from '@theme/TOC'
 import type { Props } from '@theme/BlogPostPage'
 import type { BlogSidebar } from '@docusaurus/plugin-content-blog'
 import Comment from '@site/src/components/Comment'
-import ArticleImageExport from '@site/src/components/ArticleImageExport'
+import ArticleActions from '@site/src/components/ArticleActions'
 import styles from './styles.module.css'
 
 function BlogPostPageContent({
@@ -51,7 +51,7 @@ function BlogPostPageContent({
       }
     >
       <div className={styles.articleExportArea}>
-        <ArticleImageExport title={metadata.title} />
+        <ArticleActions title={metadata.title} editUrl={metadata.editUrl} />
         <BlogPostItem>{children}</BlogPostItem>
       </div>
 
