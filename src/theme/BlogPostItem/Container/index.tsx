@@ -12,6 +12,7 @@ export default function BlogPostItemContainer({
   const image = assets.image ?? frontMatter.image
   return (
     <article
+      data-article-export
       className={className}
       itemProp="blogPost"
       itemScope

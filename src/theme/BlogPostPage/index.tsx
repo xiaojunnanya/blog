@@ -18,6 +18,8 @@ import TOC from '@theme/TOC'
 import type { Props } from '@theme/BlogPostPage'
 import type { BlogSidebar } from '@docusaurus/plugin-content-blog'
 import Comment from '@site/src/components/Comment'
+import ArticleImageExport from '@site/src/components/ArticleImageExport'
+import styles from './styles.module.css'
 
 function BlogPostPageContent({
   sidebar,
@@ -48,7 +50,10 @@ function BlogPostPageContent({
         ) : undefined
       }
     >
-      <BlogPostItem>{children}</BlogPostItem>
+      <div className={styles.articleExportArea}>
+        <ArticleImageExport title={metadata.title} />
+        <BlogPostItem>{children}</BlogPostItem>
+      </div>
 
       {(nextItem || prevItem) && (
         <BlogPostPaginator nextItem={nextItem} prevItem={prevItem} />
