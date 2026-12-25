@@ -101,8 +101,8 @@ export default function ArticleImageExport({
     >
       <Icon
         icon={isExporting ? 'ri:loader-4-line' : 'ri:image-line'}
-        width="20"
-        height="20"
+        width="16"
+        height="16"
         className={isExporting ? styles.loadingIcon : undefined}
       />
     </button>
