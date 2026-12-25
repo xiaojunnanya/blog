@@ -92,13 +92,13 @@ const config = {
           position: 'right',
           items: [
             {
+              label: '爱好',
+              to: 'docs/hobby',
+            },
+            {
               label: '总结',
               to: 'docs/summarize',
             },
-            // {
-            //   label: 'vercel',
-            //   to: 'https://vercel.com/',
-            // },
           ],
         },
         {
