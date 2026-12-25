@@ -170,8 +170,8 @@ export function SocialLinks({ ...prop }) {
       <a href={socials.qq} target="_blank">
         <Icon icon="ri:qq-line" />
       </a>
-      <a href={socials.twitter} target="_blank">
-        <Icon icon="ri:twitter-line" />
+      <a href={socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="X">
+        <Icon icon="ri:twitter-x-line" />
       </a>
       <a href={socials.zhihu} target="_blank">
         <Icon icon="ri:zhihu-line" />
