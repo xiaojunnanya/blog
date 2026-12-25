@@ -1,5 +1,6 @@
 const path = require('path')
 const { themes: prismThemes } = require('prism-react-renderer')
+const contact = require('./data/contact.json')
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -232,8 +233,7 @@ const config = {
       juejin: 'https://juejin.cn/user/3633256370537165',
       twitter: 'https://x.com/jnglu167749',
       // csdn: 'https://blog.csdn.net',
-      // qq: 'https://wpa.qq.com/msgrd?v=3&amp;uin=911993023&amp;site=qq',
-      // zhihu: 'https://www.zhihu.com/people',
+      qq: `https://wpa.qq.com/msgrd?v=3&uin=${contact.qq}&site=qq&menu=yes`,
       // cloudmusic: 'https://music.163.com/#/user/home?id=1333010742',
     },
   },

@@ -13,6 +13,7 @@ import JuejinIcon from '@site/static/svg/juejin.svg'
 import { Icon } from '@iconify/react'
 
 import styles from './styles.module.scss'
+import contact from '@site/data/contact.json'
 
 import video from '../../../static/video/1.mp4'
 
@@ -146,6 +147,8 @@ function Hero() {
 
 export function SocialLinks({ ...prop }) {
   const themeConfig = useThemeConfig() as ThemeConfig
+  const [showQQ, setShowQQ] = useState(false)
+  const [qqCopied, setQQCopied] = useState(false)
 
   const socials = themeConfig.socials as {
     github: string
@@ -155,8 +158,16 @@ export function SocialLinks({ ...prop }) {
     qq: string
     wx: string
     cloudmusic: string
-    zhihu: string
     emial: string
+  }
+
+  const copyQQ = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.qq)
+      setQQCopied(true)
+    } catch {
+      window.prompt('请手动复制 QQ 号', contact.qq)
+    }
   }
 
   return (
@@ -167,14 +178,37 @@ export function SocialLinks({ ...prop }) {
       <a href={socials.juejin} target="_blank">
         <JuejinIcon />
       </a>
-      <a href={socials.qq} target="_blank">
-        <Icon icon="ri:qq-line" />
-      </a>
+      <span className={styles.qqContact} onKeyDown={event => {
+        if (event.key === 'Escape') setShowQQ(false)
+      }}>
+        <a
+          href={socials.qq}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`QQ ${contact.qq}`}
+          title={`QQ：${contact.qq}`}
+          onClick={() => {
+            setQQCopied(false)
+            setShowQQ(true)
+          }}
+        >
+          <Icon icon="ri:qq-line" />
+        </a>
+        {showQQ && (
+          <span className={styles.qqPanel}>
+            <span>QQ：{contact.qq}</span>
+            <small>未能打开？复制号码，在 QQ 中搜索添加。</small>
+            <span className={styles.qqActions}>
+              <button type="button" onClick={copyQQ}>
+                <span role="status">{qqCopied ? '已复制' : '复制 QQ 号'}</span>
+              </button>
+              <button type="button" onClick={() => setShowQQ(false)}>关闭</button>
+            </span>
+          </span>
+        )}
+      </span>
       <a href={socials.twitter} target="_blank" rel="noopener noreferrer" aria-label="X">
         <Icon icon="ri:twitter-x-line" />
-      </a>
-      <a href={socials.zhihu} target="_blank">
-        <Icon icon="ri:zhihu-line" />
       </a>
     </animated.div>
   )

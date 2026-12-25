@@ -141,6 +141,53 @@ html[data-theme='dark'] .bloghome__intro > p {
   fill: var(--ifm-color-primary);
 }
 
+.qqContact {
+  position: relative;
+}
+
+.qqPanel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  gap: 0.5rem;
+  width: 260px;
+  max-width: calc(100vw - 2rem);
+  padding: 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  box-shadow: var(--ifm-global-shadow-lw);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  user-select: text;
+
+  small {
+    color: var(--ifm-color-emphasis-700);
+  }
+}
+
+.qqActions {
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 4px;
+    background: var(--ifm-background-surface-color);
+    color: var(--ifm-color-primary);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--ifm-color-emphasis-100);
+    }
+  }
+}
+
 .social__links .dropdown {
   display: flex;
   align-items: center;
