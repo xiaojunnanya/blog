@@ -1,5 +1,5 @@
 ---
-slug: /javascript/jsRunPrinciple
+slug: /javascript/js-run-principle
 title: js运行原理
 date: 2002-09-26
 summary: 代码下载下来不会立刻从头跑到尾。引擎会先准备全局对象和执行上下文，函数被调用时再压进一层新的。文章顺着 V8，把执行前和执行中分别看了一遍。

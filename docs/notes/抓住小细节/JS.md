@@ -418,7 +418,7 @@ for..of是ES6新增的遍历方式，允许遍历一个含有iterator接口的�
 
 ### localStorage、sessionStorage、cookie区别+
 
-[session、token、cookie的区别](/sessionTokenCookie)
+[session、token、cookie的区别](/session-token-cookie)
 
 
 
@@ -582,7 +582,7 @@ for..of是ES6新增的遍历方式，允许遍历一个含有iterator接口的�
 
 ### 执行上下文
 
-[js运行原理](/docs/javascript/jsRunPrinciple)
+[js运行原理](/docs/javascript/js-run-principle)
 
 
 
@@ -706,37 +706,37 @@ async 函数返回一个Promise对象，当函数执行的时候，一旦遇到 
 
 ### 深浅拷贝+
 
-[深拷贝与浅拷贝](/docs/javascript/lightDeppCopy)
+[深拷贝与浅拷贝](/docs/javascript/light-depp-copy)
 
 
 
 ### 回流和重绘+
 
-[浏览器输入url会发生什么](/docs/network/inputUrlHappen#其他相关概念)
+[浏览器输入url会发生什么](/docs/network/input-url-happen#其他相关概念)
 
 
 
 ### js引擎—v8引擎的执行原理+
 
-[js运行原理](/docs/javascript/jsRunPrinciple#v8引擎执行原理)
+[js运行原理](/docs/javascript/js-run-principle#v8引擎执行原理)
 
 
 
 ### js执行原理+
 
-[js运行原理](/docs/javascript/jsRunPrinciple/)
+[js运行原理](/docs/javascript/js-run-principle/)
 
 
 
 ### js循环机制+
 
-[了解宏任务和微任务谁先执行](/docs/javascript/eventLoop)
+[了解宏任务和微任务谁先执行](/docs/javascript/event-loop)
 
 
 
 ### js宏任务和微任务+
 
-[了解宏任务和微任务谁先执行](/docs/javascript/eventLoop)
+[了解宏任务和微任务谁先执行](/docs/javascript/event-loop)
 
 
 

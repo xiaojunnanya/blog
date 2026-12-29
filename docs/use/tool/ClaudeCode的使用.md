@@ -1,5 +1,5 @@
 ---
-slug: /tool/ClaudeCode
+slug: /tool/claude-code
 title: ClaudeCode的使用
 date: 2002-09-26
 authors: 鲸落
