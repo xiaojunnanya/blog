@@ -8,9 +8,8 @@ disable-model-invocation: true
 
 ## 步骤
 
-1. 调用 `changelog` skill 生成条目，确认 `CHANGELOG.md` 已入暂存区
-2. `git diff --cached` + `git diff --cached --stat` 查看暂存区；空 → 告知用户并结束
-3. 按下表分组
+1. `git diff --cached` + `git diff --cached --stat` 查看暂存区；空 → 告知用户并结束
+2. 按下表分组
 
    | 情况 | 规则 |
    |---|---|
@@ -18,17 +17,16 @@ disable-model-invocation: true
    | 同一业务多文件 | 合成一组（type + hook + UI → 一条），配置/文档归入同组 |
    | 无关的非业务改动 | 配置、文档、杂务合并为一条 |
    | 同一文件含多业务 | 不做 hunk 拆分，归入最相关组 |
-   | `CHANGELOG.md` | 归入主要业务组；跨多组时单独 `docs(changelog)` |
 
-4. 单组 → `git commit`，跳第 7 步
-5. 多组 → 先 `git stash --keep-index` 隔离未暂存改动
-6. 逐组提交：
+3. 单组 → `git commit`，跳第 6 步
+4. 多组 → 先 `git stash --keep-index` 隔离未暂存改动
+5. 逐组提交：
    - `git reset HEAD <本组之外的文件>`
    - `git commit`
    - `git add <下一组文件>`
    - 完成后 `git stash pop` 恢复工作区
-7. `git push`（无上游加 `-u origin HEAD`）；被拒于落后 → `git pull --rebase` → `git push`；冲突走 `pause-for-conflict`
-8. 输出每条 commit 的 hash 和 message
+6. `git push`（无上游加 `-u origin HEAD`）；被拒于落后 → `git pull --rebase` → `git push`；冲突走 `pause-for-conflict`
+7. 输出每条 commit 的 hash 和 message
 
 ## Commit 规范
 
