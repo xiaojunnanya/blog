@@ -9,6 +9,7 @@ cloudbaserc.json
 
 # Generated files
 .docusaurus
+.docusaurus-build
 .cache-loader
 *.tsbuildinfo
 
