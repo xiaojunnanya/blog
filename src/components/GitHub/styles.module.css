@@ -101,6 +101,26 @@
   line-height: 1.6;
 }
 
+.personalDescription {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.personalDescriptionLabel {
+  font-weight: 600;
+}
+
+.destination {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.destination > span {
+  font-family: var(--ifm-font-family-monospace);
+}
+
 .stats {
   flex-wrap: wrap;
   gap: 1.25rem;

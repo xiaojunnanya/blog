@@ -3,8 +3,9 @@ import Link from '@docusaurus/Link'
 import Translate from '@docusaurus/Translate'
 import {
   formatCount,
-  isRepositoryName,
+  getRepositoryLink,
   loadRepository,
+  resolveRepositoryName,
   type Repository,
 } from './repository'
 import styles from './styles.module.css'
@@ -17,21 +18,42 @@ function GitHubMark() {
   )
 }
 
-export default function GitHub({ repo }: { repo: string }) {
-  const repository = typeof repo === 'string' ? repo.trim() : ''
-  if (!isRepositoryName(repository)) {
+type GitHubProps = {
+  repo?: string
+  href?: string
+  personalDescription?: string
+}
+
+export default function GitHub({
+  repo,
+  href,
+  personalDescription,
+}: GitHubProps) {
+  const repository = resolveRepositoryName(repo, href)
+  if (!repository) {
     return (
       <p className={styles.error}>
-        <Translate id="github.invalidRepo">
-          GitHub 仓库格式应为 owner/repository。
+        <Translate id="github.invalidSource">
+          请填写有效的 GitHub 仓库名（owner/repository）或仓库链接。
         </Translate>
       </p>
     )
   }
-  return <RepositoryCard key={repository} repo={repository} />
+  return (
+    <RepositoryCard
+      key={repository}
+      repo={repository}
+      href={href}
+      personalDescription={personalDescription}
+    />
+  )
 }
 
-function RepositoryCard({ repo }: { repo: string }) {
+function RepositoryCard({
+  repo,
+  href,
+  personalDescription,
+}: GitHubProps & { repo: string }) {
   const [data, setData] = useState<Repository | null>(null)
   const [failed, setFailed] = useState(false)
   const [avatarFailed, setAvatarFailed] = useState(false)
@@ -53,12 +75,15 @@ function RepositoryCard({ repo }: { repo: string }) {
 
   const [owner, name] = repo.split('/')
   const loading = !data && !failed
+  const destination = getRepositoryLink(repo, href)
+  const personalDescriptionText =
+    typeof personalDescription === 'string' ? personalDescription.trim() : ''
 
   return (
     <div>
       <Link
         className={styles.card}
-        href={`https://github.com/${repo}`}
+        href={destination.href}
         target="_blank"
         rel="noopener noreferrer"
         aria-busy={loading}
@@ -91,6 +116,12 @@ function RepositoryCard({ repo }: { repo: string }) {
             <GitHubMark />
           </span>
         </span>
+        {destination.path && (
+          <span className={styles.destination}>
+            <Translate id="github.targetPath">目标路径：</Translate>
+            <span>{destination.path}</span>
+          </span>
+        )}
         <span className={styles.description}>
           {loading ? (
             <Translate id="github.loading">正在加载仓库信息…</Translate>
@@ -104,6 +135,14 @@ function RepositoryCard({ repo }: { repo: string }) {
             )
           )}
         </span>
+        {personalDescriptionText && (
+          <span className={styles.personalDescription}>
+            <span className={styles.personalDescriptionLabel}>
+              <Translate id="github.personalDescription">个人描述：</Translate>
+            </span>
+            {personalDescriptionText}
+          </span>
+        )}
         <span className={styles.stats}>
           <span
             title={

@@ -155,7 +155,7 @@ keywords: [tool, markdown]
 
 ### GitHub 仓库卡片
 
-在 `.md` 或 `.mdx` 文章中，将下面的组件单独放在一段，前后各留一个空行，无需 import：
+在 `.md` 或 `.mdx` 文章中，将下面的组件独占一行即可，前后无需额外空行，也无需 import：
 
 ```mdx
 <GitHub repo="xiaojunnanya/blog" />
@@ -164,6 +164,21 @@ keywords: [tool, markdown]
 <GitHub repo="xiaojunnanya/blog" />
 
 将 `repo` 替换为 `用户名/仓库名` 即可。卡片会显示头像、简介、Star 和 Fork 数，点击可打开仓库。数据在浏览器中从 GitHub 公开接口读取；加载失败时仍可点击卡片访问仓库。
+
+也可以只填写 GitHub 链接 `href`，组件会自动提取仓库名。链接可直接指向仓库中的目录或文件：
+
+```mdx
+<GitHub
+  href="https://github.com/liuxzzz/skills/tree/main/skills/oss-issue-to-pr"
+  personalDescription="学习从 issue 开始完成一次开源贡献的流程。"
+/>
+```
+
+实际效果：
+<GitHub href="https://github.com/liuxzzz/skills/tree/main/skills/oss-issue-to-pr" personalDescription="学习从 issue 开始完成一次开源贡献的流程。" />
+卡片会额外展示目标路径 `tree/main/skills/oss-issue-to-pr`，点击直接打开 `href`。目标路径保留链接中的分支、标签或 commit 部分，因此也支持其他分支及名称中包含 `/` 的分支。头像、仓库名、简介及 Star、Fork 的展示保持原样。`repo` 和 `href` 同时填写时，优先使用 `repo` 获取仓库信息，使用 `href` 跳转。不填写 `href` 时保持原有行为。
+
+可选的 `personalDescription` 用于填写你自己的理解或备注，会以“个人描述”单独显示，仓库原有简介继续保留。即使仓库信息加载失败，个人描述仍会展示；不填写或只填写空白时不显示这一行。
 
 ### 提示
 

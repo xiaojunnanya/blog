@@ -1,6 +1,7 @@
 const path = require('path')
 const { themes: prismThemes } = require('prism-react-renderer')
 const contact = require('./data/contact.json')
+const remarkGitHubCard = require('./src/plugin/remark-github-card')
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -257,11 +258,11 @@ const config = {
           editUrl: ({ docPath }) =>
             `https://github.com/xiaojunnanya/blog/blob/main/docs/${docPath}`,
           remarkPlugins: [require('./src/plugin/remark-article-summary')],
-          beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
+          beforeDefaultRemarkPlugins: [remarkGitHubCard],
         },
         blog: false,
         pages: {
-          beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
+          beforeDefaultRemarkPlugins: [remarkGitHubCard],
         },
         theme: {
           customCss: [require.resolve('./src/css/custom.scss')],
@@ -316,7 +317,7 @@ const config = {
       path.resolve(__dirname, './src/plugin/plugin-content-blog'),
       {
         path: 'blog',
-        beforeDefaultRemarkPlugins: [require('./src/plugin/remark-github-card')],
+        beforeDefaultRemarkPlugins: [remarkGitHubCard],
         routeBasePath: '/',
         editUrl: ({ blogPath }) =>
           `https://github.com/xiaojunnanya/blog/blob/main/blog/${blogPath}`,
