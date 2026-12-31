@@ -137,6 +137,7 @@ test('fetches current API data on every visit and propagates failures', async t 
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, 'https://api.github.com/repos/owner/repo/pulls/42')
     assert.equal(options.cache, 'no-store')
+    assert.equal(options.headers.Authorization, undefined)
     calls += 1
     if (calls === 3) return new Response(null, { status: 403 })
     if (calls === 4) throw new Error('Offline')
@@ -157,4 +158,15 @@ test('fetches current API data on every visit and propagates failures', async t 
   await assert.rejects(helpers.fetchPullRequest(reference), /Invalid/)
   assert.equal((await helpers.fetchPullRequest(reference)).status, 'merged')
   assert.equal(calls, 6)
+})
+
+test('uses a token only when explicitly supplied by the build plugin', async t => {
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(options.headers.Authorization, 'Bearer build-test-token')
+    return new Response(JSON.stringify(responseData), { status: 200 })
+  })
+  assert.equal(
+    (await helpers.fetchPullRequest(reference, 'build-test-token')).status,
+    'open',
+  )
 })

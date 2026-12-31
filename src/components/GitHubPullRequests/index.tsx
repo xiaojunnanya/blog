@@ -15,6 +15,7 @@ import styles from './styles.module.css'
 
 type GitHubPullRequestsProps = {
   pullRequests: readonly PullRequestProject[]
+  initialData?: readonly PullRequest[]
   defaultExpandedRepo?: string
 }
 
@@ -144,10 +145,12 @@ function PullRequestEntry({
 function RepositoryGroup({
   repo,
   pullRequests,
+  initialData,
   defaultExpanded,
 }: {
   repo: string
   pullRequests: PullRequestReference[]
+  initialData: readonly PullRequest[]
   defaultExpanded: boolean
 }) {
   const [metadata, setMetadata] = useState<Record<number, PullRequest>>({})
@@ -155,7 +158,11 @@ function RepositoryGroup({
   const entries = sortPullRequestsByStatus(
     pullRequests.map(reference => ({
       reference,
-      data: metadata[reference.number],
+      data:
+        metadata[reference.number] ??
+        initialData.find(
+          data => data.url.toLowerCase() === reference.url.toLowerCase(),
+        ),
     })),
   )
   const counts = entries.reduce(
@@ -255,6 +262,7 @@ function RepositoryGroup({
 
 export default function GitHubPullRequests({
   pullRequests,
+  initialData = [],
   defaultExpandedRepo,
 }: GitHubPullRequestsProps) {
   const { groups, invalidUrls } = React.useMemo(
@@ -276,6 +284,7 @@ export default function GitHubPullRequests({
           key={repo}
           repo={repo}
           pullRequests={entries}
+          initialData={initialData}
           defaultExpanded={repo === (defaultExpandedRepo ?? groups[0]?.repo)}
         />
       ))}

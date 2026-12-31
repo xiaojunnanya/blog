@@ -152,12 +152,16 @@ export function normalizePullRequest(
   }
 }
 
-export async function fetchPullRequest(reference: PullRequestReference) {
+export async function fetchPullRequest(
+  reference: PullRequestReference,
+  token?: string,
+) {
   const response = await fetch(
     `https://api.github.com/repos/${reference.repo}/pulls/${reference.number}`,
     {
       headers: {
         Accept: 'application/vnd.github+json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       cache: 'no-store',
       signal: AbortSignal.timeout(10000),
