@@ -1,0 +1,38 @@
+name: Scheduled Vercel deployment
+
+on:
+  schedule:
+    # GitHub cron uses UTC: 19:00 UTC = 03:00 Asia/Shanghai the next day.
+    - cron: '0 19 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: vercel-scheduled-deploy
+  cancel-in-progress: false
+
+jobs:
+  trigger-deployment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger Vercel deployment
+        env:
+          # Repository Settings > Secrets and variables > Actions.
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        shell: bash
+        run: |
+          if [ -z "$VERCEL_DEPLOY_HOOK" ]; then
+            echo "::error::Set the VERCEL_DEPLOY_HOOK repository secret to your Vercel Deploy Hook URL."
+            exit 1
+          fi
+
+          curl --fail --silent --show-error \
+            --request POST \
+            --connect-timeout 10 \
+            --max-time 30 \
+            --output "$RUNNER_TEMP/vercel-deploy-response.json" \
+            "$VERCEL_DEPLOY_HOOK"
+
+          echo "Vercel deployment requested. Check Vercel Deployments for the build result."
