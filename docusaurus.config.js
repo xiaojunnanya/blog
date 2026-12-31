@@ -109,11 +109,6 @@ const config = {
           to: 'project',
         },
         {
-          label: '归档',
-          position: 'right',
-          to: 'archive',
-        },
-        {
           label: '统计',
           position: 'right',
           to: 'statistics',
@@ -130,10 +125,6 @@ const config = {
         {
           title: '学习',
           items: [
-            {
-              label: '归档',
-              to: 'archive',
-            },
             {
               label: '学习笔记',
               to: 'docs/notes',
@@ -172,6 +163,10 @@ const config = {
               label: '友链',
               position: 'right',
               to: 'friends',
+            },
+            {
+              label: '归档',
+              to: 'archive',
             },
             {
               label: 'Docusaurus',
