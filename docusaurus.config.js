@@ -104,7 +104,7 @@ const config = {
           ],
         },
         {
-          label: '项目',
+          label: '项目与开源贡献',
           position: 'right',
           to: 'project',
         },

@@ -11,9 +11,9 @@
     "message": "Tools",
     "description": "Navbar item with label 工具"
   },
-  "item.label.项目": {
-    "message": "Projects",
-    "description": "Navbar item with label 项目"
+  "item.label.项目与开源贡献": {
+    "message": "Projects & Open Source Contributions",
+    "description": "Navbar item with label 项目与开源贡献"
   },
   "item.label.标签": {
     "message": "Tags",
