@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Link from '@docusaurus/Link'
 import Translate from '@docusaurus/Translate'
+import { usePluginData } from '@docusaurus/useGlobalData'
 import {
   formatCount,
   getRepositoryLink,
@@ -54,7 +55,13 @@ function RepositoryCard({
   href,
   personalDescription,
 }: GitHubProps & { repo: string }) {
-  const [data, setData] = useState<Repository | null>(null)
+  const snapshots = usePluginData('github-repositories') as
+    | {
+        repositories: Record<string, Repository>
+      }
+    | undefined
+  const [latest, setLatest] = useState<Repository | null>(null)
+  const data = latest ?? snapshots?.repositories[repo.toLowerCase()] ?? null
   const [failed, setFailed] = useState(false)
   const [avatarFailed, setAvatarFailed] = useState(false)
 
@@ -62,7 +69,7 @@ function RepositoryCard({
     let active = true
     loadRepository(repo).then(
       result => {
-        if (active) setData(result)
+        if (active) setLatest(result)
       },
       () => {
         if (active) setFailed(true)
@@ -131,10 +138,8 @@ function RepositoryCard({
         <span className={styles.description}>
           {loading ? (
             <Translate id="github.loading">正在加载仓库信息…</Translate>
-          ) : failed ? (
-            <Translate id="github.failed">
-              暂时无法加载仓库信息，点击前往 GitHub 查看。
-            </Translate>
+          ) : !data ? (
+            '-'
           ) : (
             data?.description || (
               <Translate id="github.noDescription">暂无仓库简介。</Translate>
@@ -161,7 +166,7 @@ function RepositoryCard({
               <path d="m12 3 2.78 5.63L21 9.54l-4.5 4.38 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.54l6.22-.91L12 3Z" />
             </svg>
             <span className="screen-reader-only">Stars: </span>
-            {data ? formatCount(data.stargazers_count) : '—'}
+            {data ? formatCount(data.stargazers_count) : '-'}
           </span>
           <span
             title={
@@ -177,7 +182,7 @@ function RepositoryCard({
               <path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7m-6 5v5" />
             </svg>
             <span className="screen-reader-only">Forks: </span>
-            {data ? formatCount(data.forks_count) : '—'}
+            {data ? formatCount(data.forks_count) : '-'}
           </span>
         </span>
       </Link>
