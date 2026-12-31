@@ -12,6 +12,12 @@ export const openSourcePullRequests: PullRequestProject[] = [
     ],
   },
   {
+    repo: 'stablyai/orca',
+    pullRequests: [
+      'https://github.com/stablyai/orca/pull/98143',
+    ]
+  },
+  {
     repo: 'NervJS/taro',
     pullRequests: [
       'https://github.com/NervJS/taro/pull/19808',
