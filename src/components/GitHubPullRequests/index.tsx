@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import Link from '@docusaurus/Link'
 import Heading from '@theme/Heading'
 import {
-  loadPullRequest,
+  fetchPullRequest,
   resolvePullRequestProjects,
   sortPullRequestsByStatus,
   type PullRequest,
@@ -15,7 +15,6 @@ import styles from './styles.module.css'
 
 type GitHubPullRequestsProps = {
   pullRequests: readonly PullRequestProject[]
-  initialData?: readonly PullRequest[]
   defaultExpandedRepo?: string
 }
 
@@ -90,7 +89,7 @@ function PullRequestEntry({
           {pullRequest
             ? statusLabels[pullRequest.status]
             : failed
-            ? 'Unavailable'
+            ? '-'
             : 'Loading'}
         </span>
         <Link
@@ -105,23 +104,19 @@ function PullRequestEntry({
       </div>
       <Heading as="h3" className={styles.pullRequestTitle}>
         <Link href={href} target="_blank" rel="noopener noreferrer">
-          {pullRequest?.title ?? `Pull request #${reference.number}`}
+          {pullRequest?.title ??
+            (failed ? '-' : `Pull request #${reference.number}`)}
         </Link>
       </Heading>
       <p className={styles.description}>
         {pullRequest?.description ||
-          (!pullRequest &&
-            (failed
-              ? '暂时无法获取详情，可前往 GitHub 查看。'
-              : '正在获取 PR 信息…'))}
+          (!pullRequest && (failed ? '-' : '正在获取 PR 信息…'))}
       </p>
-      {pullRequest && date && (
+      {pullRequest && date ? (
         <div className={styles.metadata}>
           <span>
             {pullRequest.commits}{' '}
             {pullRequest.commits === 1 ? 'commit' : 'commits'}
-            {pullRequest.checksPassed !== undefined &&
-              ` · ${pullRequest.checksPassed} checks passed`}
           </span>
           <time
             dateTime={date}
@@ -130,7 +125,12 @@ function PullRequestEntry({
             {dateFormat.format(new Date(date))}
           </time>
         </div>
-      )}
+      ) : failed ? (
+        <div className={styles.metadata}>
+          <span>-</span>
+          <span>-</span>
+        </div>
+      ) : null}
       <div className={styles.pullRequestFooter}>
         <Link href={href} target="_blank" rel="noopener noreferrer">
           View PR <ExternalArrow />
@@ -144,12 +144,10 @@ function PullRequestEntry({
 function RepositoryGroup({
   repo,
   pullRequests,
-  initialData,
   defaultExpanded,
 }: {
   repo: string
   pullRequests: PullRequestReference[]
-  initialData: readonly PullRequest[]
   defaultExpanded: boolean
 }) {
   const [metadata, setMetadata] = useState<Record<number, PullRequest>>({})
@@ -157,11 +155,7 @@ function RepositoryGroup({
   const entries = sortPullRequestsByStatus(
     pullRequests.map(reference => ({
       reference,
-      data:
-        metadata[reference.number] ??
-        initialData.find(
-          data => data.url.toLowerCase() === reference.url.toLowerCase(),
-        ),
+      data: metadata[reference.number],
     })),
   )
   const counts = entries.reduce(
@@ -176,15 +170,15 @@ function RepositoryGroup({
       .filter(status => counts[status] > 0)
       .map(status => `${counts[status]} ${statusLabels[status]}`)
       .join(' · ') ||
-    (entries.every(entry => failed[entry.reference.number])
-      ? 'Details unavailable'
-      : 'Loading…')
+    (entries.every(entry => failed[entry.reference.number]) ? '-' : 'Loading…')
   const owner = repo.split('/')[0]!
 
   useEffect(() => {
     let active = true
+    setMetadata({})
+    setFailed({})
     pullRequests.forEach(pullRequest => {
-      loadPullRequest(pullRequest).then(
+      fetchPullRequest(pullRequest).then(
         result => {
           if (active) {
             setMetadata(previous => ({
@@ -261,7 +255,6 @@ function RepositoryGroup({
 
 export default function GitHubPullRequests({
   pullRequests,
-  initialData = [],
   defaultExpandedRepo,
 }: GitHubPullRequestsProps) {
   const { groups, invalidUrls } = React.useMemo(
@@ -283,7 +276,6 @@ export default function GitHubPullRequests({
           key={repo}
           repo={repo}
           pullRequests={entries}
-          initialData={initialData}
           defaultExpanded={repo === (defaultExpandedRepo ?? groups[0]?.repo)}
         />
       ))}

@@ -59,7 +59,6 @@ export type PullRequest = PullRequestReference & {
   mergedAt?: string
   closedAt?: string
   commits: number
-  checksPassed?: number
 }
 
 export function parsePullRequestUrl(
@@ -153,34 +152,17 @@ export function normalizePullRequest(
   }
 }
 
-export async function fetchPullRequest(
-  reference: PullRequestReference,
-  token?: string,
-) {
+export async function fetchPullRequest(reference: PullRequestReference) {
   const response = await fetch(
     `https://api.github.com/repos/${reference.repo}/pulls/${reference.number}`,
     {
       headers: {
         Accept: 'application/vnd.github+json',
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
+      cache: 'no-store',
       signal: AbortSignal.timeout(10000),
     },
   )
   if (!response.ok) throw new Error(`GitHub: ${response.status}`)
   return normalizePullRequest(reference, await response.json())
-}
-
-const requests = new Map<
-  string,
-  { expires: number; promise: Promise<PullRequest> }
->()
-
-export function loadPullRequest(reference: PullRequestReference) {
-  const key = reference.url.toLowerCase()
-  const cached = requests.get(key)
-  if (cached && cached.expires > Date.now()) return cached.promise
-  const promise = fetchPullRequest(reference)
-  requests.set(key, { expires: Date.now() + 5 * 60 * 1000, promise })
-  return promise
 }

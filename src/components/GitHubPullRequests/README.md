@@ -17,14 +17,12 @@ export const openSourcePullRequests = [
 
 仓库按外层数组顺序展示，移动整个对象即可调整仓库位置。仓库内 PR 自动按 Merged → Open → Draft → Closed 排序，同状态保持 `pullRequests` 数组顺序，尚未获取状态的链接放在最后。链接必须属于所在对象的仓库。
 
-开发启动、链接变更和生产构建时，插件自动从 GitHub 获取详情并按仓库分组。页面默认展开第一个仓库，浏览器会再次尝试刷新详情。
+构建时仅保留配置的仓库名和 PR 链接，不请求 GitHub，也不保存 PR 详情或状态。页面默认展开第一个仓库，每次进入项目页后，浏览器直接请求 GitHub API 获取各 PR 的最新详情。
 
-简介自动摘取 PR 正文，保留原文语言。数据缓存自动生成在 `.cache/github-pull-requests.json`，无需编辑或提交。API 限流时，构建插件会尝试读取公开 PR 页面；网络不可用时保留缓存。首次获取失败时，组件仍保留 PR 跳转链接，不显示未经确认的状态。
-
-可选：在构建环境中设置 `GITHUB_TOKEN` 以提高 API 配额，令牌仅用于构建端，不发送给浏览器。
+简介自动摘取 PR 正文，保留原文语言。请求不使用应用缓存或浏览器 HTTP 缓存，超时时间为 10 秒。加载时显示 Loading；请求成功后展示详情和状态；网络不可用、API 限流或响应无效时，详情字段显示 `-`，保留 PR 编号和跳转链接。重新进入项目页会重新请求，不沿用上次的成功或失败结果。
 
 运行数据获取相关测试：
 
 ```sh
-node --test src/plugin/plugin-github-pull-requests/github.test.mjs
+node --test src/components/GitHubPullRequests/pullRequest.test.mjs
 ```

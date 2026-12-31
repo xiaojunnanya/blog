@@ -4,8 +4,6 @@ import Heading from '@theme/Heading'
 import Link from '@docusaurus/Link'
 import clsx from 'clsx'
 import Translate, { translate } from '@docusaurus/Translate'
-import { usePluginData } from '@docusaurus/useGlobalData'
-import type { PullRequest } from '@site/src/components/GitHubPullRequests/pullRequest'
 
 import ShowcaseCard from './_components/ShowcaseCard'
 import { projects, groupByProjects } from '@site/data/project'
@@ -61,9 +59,6 @@ function ShowcaseHeader() {
 }
 
 function ShowcaseCards() {
-  const contributionData = usePluginData('github-pull-requests') as {
-    pullRequests: PullRequest[]
-  }
   const projectGroups = new Map([
     ['开源贡献', []],
     ...Object.entries(groupByProjects),
@@ -103,7 +98,6 @@ function ShowcaseCards() {
                 {key === '开源贡献' && (
                   <GitHubPullRequests
                     pullRequests={openSourcePullRequests}
-                    initialData={contributionData?.pullRequests}
                   />
                 )}
                 {value.length > 0 && (

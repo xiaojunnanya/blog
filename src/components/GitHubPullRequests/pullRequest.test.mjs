@@ -1,27 +1,11 @@
 import assert from 'node:assert/strict'
-import {
-  mkdtemp,
-  mkdir,
-  readFile,
-  writeFile,
-  rm,
-  copyFile,
-} from 'node:fs/promises'
-import path from 'node:path'
-import os from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { loadFreshModule } from '@docusaurus/utils'
-import githubPullRequests from './index.mjs'
-import { parsePullRequestPage } from './github.js'
 
-const helpersPath = fileURLToPath(
-  new URL(
-    '../../components/GitHubPullRequests/pullRequest.ts',
-    import.meta.url,
-  ),
+const helpers = await loadFreshModule(
+  fileURLToPath(new URL('./pullRequest.ts', import.meta.url)),
 )
-const helpers = await loadFreshModule(helpersPath)
 const reference = helpers.parsePullRequestUrl(
   'https://github.com/owner/repo/pull/42',
 )
@@ -148,89 +132,29 @@ test('derives metadata and status without manually configured fields', () => {
   )
 })
 
-test('parses a public PR page as data when the API is unavailable', async () => {
-  const payload = {
-    payload: {
-      pullRequestsLayoutRoute: {
-        pullRequest: {
-          number: 42,
-          title: 'Merged contribution',
-          state: 'MERGED',
-          createdTime: responseData.created_at,
-          mergedTime: '2026-12-31T00:00:00Z',
-          commitsCount: 3,
-        },
-      },
-    },
-  }
-  const html = `<script type="application/json">${JSON.stringify(
-    payload,
-  )}</script><div class="comment-body"><p>name: pull request</p><h2>Summary</h2><p>The useful description should be extracted automatically.</p></div><div class="Details-content--shown">37 checks passed</div>`
-  const data = await parsePullRequestPage(html, reference, helpers)
-  assert.equal(data.status, 'merged')
-  assert.equal(data.checksPassed, 37)
-  assert.equal(
-    data.description,
-    'The useful description should be extracted automatically.',
-  )
-  await assert.rejects(
-    parsePullRequestPage('<html>Unavailable</html>', reference, helpers),
-    /metadata/,
-  )
-})
+test('fetches current API data on every visit and propagates failures', async t => {
+  let calls = 0
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, 'https://api.github.com/repos/owner/repo/pulls/42')
+    assert.equal(options.cache, 'no-store')
+    calls += 1
+    if (calls === 3) return new Response(null, { status: 403 })
+    if (calls === 4) throw new Error('Offline')
+    if (calls === 5) return new Response('{}', { status: 200 })
+    return new Response(
+      JSON.stringify({
+        ...responseData,
+        ...(calls > 1 ? { state: 'closed', merged: true } : {}),
+      }),
+      { status: 200 },
+    )
+  })
 
-test('build loads URLs, deduplicates, caches, and retains data during an outage', async () => {
-  const siteDir = await mkdtemp(path.join(os.tmpdir(), 'blog-pull-requests-'))
-  const originalFetch = globalThis.fetch
-  const originalWarn = console.warn
-  try {
-    const targetHelper = path.join(
-      siteDir,
-      'src/components/GitHubPullRequests/pullRequest.ts',
-    )
-    await mkdir(path.dirname(targetHelper), { recursive: true })
-    await mkdir(path.join(siteDir, 'data'))
-    await copyFile(helpersPath, targetHelper)
-    await writeFile(
-      path.join(siteDir, 'data/pullRequests.ts'),
-      `export const openSourcePullRequests = ${JSON.stringify([
-        {
-          repo: reference.repo,
-          pullRequests: [reference.url, `${reference.url}/files`],
-        },
-      ])}`,
-    )
-    let calls = 0
-    globalThis.fetch = async () => {
-      calls += 1
-      return new Response(JSON.stringify(responseData), { status: 200 })
-    }
-    const plugin = githubPullRequests({ siteDir })
-    const initial = await plugin.loadContent()
-    assert.equal(initial.pullRequests.length, 1)
-    assert.equal(calls, 1)
-    assert.equal(
-      (await plugin.loadContent()).pullRequests[0].title,
-      responseData.title,
-    )
-    assert.equal(calls, 1)
-    const cachePath = path.join(siteDir, '.cache/github-pull-requests.json')
-    const cache = JSON.parse(await readFile(cachePath, 'utf8'))
-    for (const value of Object.values(cache)) value.expires = 0
-    await writeFile(cachePath, JSON.stringify(cache))
-    globalThis.fetch = async () => {
-      throw new Error('Offline')
-    }
-    console.warn = () => {}
-    assert.deepEqual(
-      (await plugin.loadContent()).pullRequests,
-      JSON.parse(JSON.stringify(initial.pullRequests)),
-    )
-    await rm(cachePath)
-    assert.deepEqual((await plugin.loadContent()).pullRequests, [])
-  } finally {
-    globalThis.fetch = originalFetch
-    console.warn = originalWarn
-    await rm(siteDir, { recursive: true, force: true })
-  }
+  assert.equal((await helpers.fetchPullRequest(reference)).status, 'open')
+  assert.equal((await helpers.fetchPullRequest(reference)).status, 'merged')
+  await assert.rejects(helpers.fetchPullRequest(reference), /GitHub: 403/)
+  await assert.rejects(helpers.fetchPullRequest(reference), /Offline/)
+  await assert.rejects(helpers.fetchPullRequest(reference), /Invalid/)
+  assert.equal((await helpers.fetchPullRequest(reference)).status, 'merged')
+  assert.equal(calls, 6)
 })
