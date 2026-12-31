@@ -22,6 +22,7 @@ export const openSourcePullRequests: PullRequestProject[] = [
     pullRequests: [
       'https://github.com/NervJS/taro/pull/19808',
       'https://github.com/NervJS/taro/pull/19806',
+      'https://github.com/NervJS/taro/pull/19813'
     ],
   },
   {
