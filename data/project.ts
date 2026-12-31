@@ -9,12 +9,21 @@
  */
 export const projects: Project[] = [
   {
+    title: '精灵开发低代码平台',
+    description: '低代码产品',
+    preview: 'https://img.xiaojunnan.cn/whaledev.png',
+    website: 'http://whaledev.xiaojunnan.cn/',
+    source: 'https://github.com/xiaojunnanya',
+    tags: ['opensource', 'personal', 'fullstack'],
+    type: '开源贡献',
+  },
+  {
     title: '鲸落',
     description: '基于 Docusaurus 静态网站生成器实现个人博客',
     preview: 'https://img.xiaojunnan.cn/blog.png',
     website: 'http://www.xiaojunnan.cn/',
     source: 'https://github.com/xiaojunnanya/blog',
-    tags: ['personal', 'opensource', 'design'],
+    tags: ['personal', 'opensource'],
     type: '博客',
   },
   {
@@ -23,7 +32,7 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/hexoGithub.png',
     website: 'https://xiaojunnanya.github.io/',
     source: 'https://github.com/xiaojunnanya/xiaojunnanya.github.io',
-    tags: ['opensource', 'design', 'personal'],
+    tags: ['opensource', 'personal'],
     type: '博客',
   },
   {
@@ -32,8 +41,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/whaledev.png',
     website: 'http://whaledev.xiaojunnan.cn/',
     source: 'https://github.com/xiaojunnanya',
-    tags: ['opensource', 'personal'],
-    type: '全栈项目',
+    tags: ['opensource', 'personal', 'fullstack'],
+    type: '个人项目',
   },
   {
     title: '实时聊天前端',
@@ -41,8 +50,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/chatFrontEnd.png',
     website: 'https://github.com/xiaojunnanya/chat-frontEnd',
     source: 'https://github.com/xiaojunnanya/chat-frontEnd',
-    tags: ['opensource', 'personal'],
-    type: '全栈项目',
+    tags: ['opensource', 'personal', 'fullstack'],
+    type: '个人项目',
   },
   {
     title: '实时聊天后端',
@@ -50,8 +59,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/null.png',
     website: 'https://github.com/xiaojunnanya/chat-backEnd',
     source: 'https://github.com/xiaojunnanya/chat-backEnd',
-    tags: ['opensource', 'personal'],
-    type: '全栈项目',
+    tags: ['opensource', 'personal', 'fullstack'],
+    type: '个人项目',
   },
   {
     title: '网易云音乐',
@@ -59,8 +68,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/wyyyy.png',
     website: 'https://github.com/xiaojunnanya/cloud_music',
     source: 'https://github.com/xiaojunnanya/cloud_music',
-    tags: ['opensource', 'personal'],
-    type: '前端项目',
+    tags: ['opensource', 'personal', 'frontend'],
+    type: '个人项目',
   },
   {
     title: 'Easy云盘',
@@ -68,8 +77,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/easy.png',
     website: 'https://github.com/xiaojunnanya/easy_pan',
     source: 'https://github.com/xiaojunnanya/easy_pan',
-    tags: ['opensource', 'personal'],
-    type: '前端项目',
+    tags: ['opensource', 'personal', 'frontend'],
+    type: '个人项目',
   },
   {
     title: '仿爱彼迎页面',
@@ -77,8 +86,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/airbnbReact.png',
     website: 'https://github.com/xiaojunnanya/airbnbReact',
     source: 'https://github.com/xiaojunnanya/airbnbReact',
-    tags: ['opensource', 'personal'],
-    type: '前端项目',
+    tags: ['opensource', 'personal', 'frontend'],
+    type: '个人项目',
   },
   {
     title: 'whale-design',
@@ -86,8 +95,8 @@ export const projects: Project[] = [
     preview: 'https://img.xiaojunnan.cn/whale-design.png',
     website: 'https://github.com/xiaojunnanya/whale-design',
     source: 'https://github.com/xiaojunnanya/whale-design',
-    tags: ['opensource', 'personal'],
-    type: '前端项目',
+    tags: ['opensource', 'personal', 'frontend'],
+    type: '个人项目',
   },
 ]
 
@@ -98,16 +107,10 @@ export type Tag = {
 }
 
 // tags的类型
-export type TagType =
-  | 'favorite'
-  | 'opensource'
-  | 'product'
-  | 'design'
-  | 'large'
-  | 'personal'
+export type TagType = 'opensource' | 'personal' | 'fullstack' | 'frontend'
 
-  // 添加个人项目的类型
-export type ProjectType = '博客' | '前端项目' | '个人项目' | '全栈项目'
+// 项目分类
+export type ProjectType = '博客' | '个人项目' | '开源贡献'
 
 export type Project = {
   title: string
@@ -120,35 +123,25 @@ export type Project = {
 }
 
 export const Tags: Record<TagType, Tag> = {
-  favorite: {
-    label: '喜爱',
-    description: '我最喜欢的网站，一定要去看看!',
-    color: '#e9669e',
-  },
   opensource: {
     label: '开源',
     description: '开源项目',
     color: '#39ca30',
   },
-  product: {
-    label: '产品',
-    description: '与产品相关的项目!',
-    color: '#dfd545',
-  },
-  design: {
-    label: '设计',
-    description: '设计漂亮的网站!',
-    color: '#a44fb7',
-  },
-  large: {
-    label: '大型',
-    description: '大型项目，原多于平均数的页面',
-    color: '#8c2f00',
-  },
   personal: {
     label: '个人',
     description: '个人项目',
     color: '#12affa',
+  },
+  fullstack: {
+    label: '全栈',
+    description: '全栈项目',
+    color: '#a44fb7',
+  },
+  frontend: {
+    label: '前端',
+    description: '前端项目',
+    color: '#df9b24',
   },
 }
 

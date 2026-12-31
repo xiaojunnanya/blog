@@ -6,7 +6,6 @@ import Translate from '@docusaurus/Translate'
 import { useSpring, animated, to } from '@react-spring/web'
 
 import styles from './styles.module.css'
-import FavoriteIcon from '@site/src/components/svgIcons/FavoriteIcon'
 import Tooltip from '../ShowcaseTooltip'
 import {
   Tags,
@@ -101,9 +100,6 @@ const ShowcaseCard = memo(({ project }: { project: Project }) => {
               {project.title}
             </Link>
           </h4>
-          {project.tags.includes('favorite') && (
-            <FavoriteIcon svgClass={styles.svgIconFavorite} size="small" />
-          )}
           {project.source && (
             <Link
               href={project.source}

@@ -16,7 +16,7 @@ const TITLE = translate({
 })
 const DESCRIPTION = translate({
   id: 'theme.project.description',
-  message: '以下项目有本人在学习过程的练习项目，也有自己捣鼓创作的，均可自由使用，开源。',
+  message: '这里展示了我参与贡献的开源项目，以及学习实践与个人创作的成果。',
 })
 
 const GITHUB_URL = 'https://github.com/xiaojunnanya'
