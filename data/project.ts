@@ -9,15 +9,6 @@
  */
 export const projects: Project[] = [
   {
-    title: '精灵开发低代码平台',
-    description: '低代码产品',
-    preview: 'https://img.xiaojunnan.cn/whaledev.png',
-    website: 'http://whaledev.xiaojunnan.cn/',
-    source: 'https://github.com/xiaojunnanya',
-    tags: ['opensource', 'personal', 'fullstack'],
-    type: '开源贡献',
-  },
-  {
     title: '鲸落',
     description: '基于 Docusaurus 静态网站生成器实现个人博客',
     preview: 'https://img.xiaojunnan.cn/blog.png',

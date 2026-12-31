@@ -1,10 +1,16 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import Layout from '@theme/Layout'
+import Heading from '@theme/Heading'
+import Link from '@docusaurus/Link'
 import clsx from 'clsx'
 import Translate, { translate } from '@docusaurus/Translate'
+import { usePluginData } from '@docusaurus/useGlobalData'
+import type { PullRequest } from '@site/src/components/GitHubPullRequests/pullRequest'
 
 import ShowcaseCard from './_components/ShowcaseCard'
 import { projects, groupByProjects } from '@site/data/project'
+import GitHubPullRequests from '@site/src/components/GitHubPullRequests'
+import { openSourcePullRequests } from '@site/data/pullRequests'
 
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment'
 
@@ -37,37 +43,37 @@ export function prepareUserState(): ProjectState | undefined {
   return undefined
 }
 
-const SearchNameQueryKey = 'name'
-
-function readSearchName(search: string) {
-  return new URLSearchParams(search).get(SearchNameQueryKey)
-}
-
 function ShowcaseHeader() {
   return (
     <section className="margin-top--lg margin-bottom--lg text--center">
-      <h1>{TITLE}</h1>
+      <Heading as="h1">{TITLE}</Heading>
       <p>{DESCRIPTION}</p>
-      <a
+      <Link
         className="button button--primary"
         href={GITHUB_URL}
         target="_blank"
         rel="noreferrer"
       >
-        <Translate id="showcase.header.button">
-          前往 Github 克隆项目
-        </Translate>
-      </a>
+        <Translate id="showcase.header.button">前往 Github 克隆项目</Translate>
+      </Link>
     </section>
   )
 }
 
 function ShowcaseCards() {
-  if (projects.length === 0) {
+  const contributionData = usePluginData('github-pull-requests') as {
+    pullRequests: PullRequest[]
+  }
+  const projectGroups = new Map([
+    ['开源贡献', []],
+    ...Object.entries(groupByProjects),
+  ])
+
+  if (projects.length === 0 && openSourcePullRequests.length === 0) {
     return (
       <section className="margin-top--lg margin-bottom--xl">
         <div className="container padding-vert--md text--center">
-          <h2>No result</h2>
+          <Heading as="h2">No result</Heading>
         </div>
       </section>
     )
@@ -81,7 +87,7 @@ function ShowcaseCards() {
             className={clsx('margin-bottom--md', styles.showcaseFavoriteHeader)}
           ></div>
 
-          {Object.entries(groupByProjects).map(([key, value]) => {
+          {Array.from(projectGroups).map(([key, value]) => {
             return (
               <div key={key}>
                 <div
@@ -90,13 +96,23 @@ function ShowcaseCards() {
                     styles.showcaseFavoriteHeader,
                   )}
                 >
-                  <h2>{key.charAt(0).toUpperCase() + key.slice(1)}</h2>
+                  <Heading as="h2">
+                    {key.charAt(0).toUpperCase() + key.slice(1)}
+                  </Heading>
                 </div>
-                <ul className={styles.showcaseList}>
-                  {value.map(project => (
-                    <ShowcaseCard key={project.title} project={project} />
-                  ))}
-                </ul>
+                {key === '开源贡献' && (
+                  <GitHubPullRequests
+                    pullRequests={openSourcePullRequests}
+                    initialData={contributionData?.pullRequests}
+                  />
+                )}
+                {value.length > 0 && (
+                  <ul className={styles.showcaseList}>
+                    {value.map(project => (
+                      <ShowcaseCard key={project.website} project={project} />
+                    ))}
+                  </ul>
+                )}
               </div>
             )
           })}

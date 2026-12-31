@@ -296,6 +296,7 @@ const config = {
     ],
   ],
   plugins: [
+    path.resolve(__dirname, './src/plugin/plugin-github-pull-requests/index.mjs'),
     path.resolve(__dirname, './src/plugin/plugin-content-statistics'),
     'docusaurus-plugin-matomo',
     'docusaurus-plugin-image-zoom',

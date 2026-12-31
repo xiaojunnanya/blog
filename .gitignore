@@ -11,6 +11,7 @@ cloudbaserc.json
 .docusaurus
 .docusaurus-build
 .cache-loader
+/.cache/
 *.tsbuildinfo
 
 # Misc
