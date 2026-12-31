@@ -26,6 +26,7 @@
 }
 
 .header,
+.identity,
 .title,
 .stats,
 .stats > span {
@@ -36,6 +37,15 @@
 .header {
   justify-content: space-between;
   gap: 1rem;
+}
+
+.identity {
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.heading {
+  min-width: 0;
 }
 
 .title {
@@ -112,13 +122,11 @@
 }
 
 .destination {
+  display: block;
   color: var(--ifm-color-emphasis-700);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-.destination > span {
-  font-family: var(--ifm-font-family-monospace);
 }
 
 .stats {

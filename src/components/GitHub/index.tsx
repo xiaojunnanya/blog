@@ -89,7 +89,7 @@ function RepositoryCard({
         aria-busy={loading}
       >
         <span className={styles.header}>
-          <span className={styles.title}>
+          <span className={styles.identity}>
             <span className={styles.avatar} aria-hidden="true">
               {data && !avatarFailed ? (
                 <img
@@ -106,22 +106,28 @@ function RepositoryCard({
                 owner?.charAt(0).toUpperCase()
               )}
             </span>
-            <span className={styles.owner}>{data?.owner.login ?? owner}</span>
-            <span className={styles.separator} aria-hidden="true">
-              /
+            <span className={styles.heading}>
+              <span className={styles.title}>
+                <span className={styles.owner}>
+                  {data?.owner.login ?? owner}
+                </span>
+                <span className={styles.separator} aria-hidden="true">
+                  /
+                </span>
+                <strong className={styles.name}>{data?.name ?? name}</strong>
+              </span>
+              {destination.path && (
+                <span className={styles.destination}>
+                  <Translate id="github.targetPath">目标路径：</Translate>
+                  <span>{destination.path}</span>
+                </span>
+              )}
             </span>
-            <strong className={styles.name}>{data?.name ?? name}</strong>
           </span>
           <span className={styles.mark}>
             <GitHubMark />
           </span>
         </span>
-        {destination.path && (
-          <span className={styles.destination}>
-            <Translate id="github.targetPath">目标路径：</Translate>
-            <span>{destination.path}</span>
-          </span>
-        )}
         <span className={styles.description}>
           {loading ? (
             <Translate id="github.loading">正在加载仓库信息…</Translate>
