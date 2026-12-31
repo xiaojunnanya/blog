@@ -8,11 +8,18 @@ const statusOrder: Record<PullRequestStatus, number> = {
 }
 
 export function sortPullRequestsByStatus<
-  T extends { data?: { status: PullRequestStatus } },
+  T extends {
+    reference: { number: number }
+    data?: { status: PullRequestStatus }
+  },
 >(entries: readonly T[]): T[] {
   const priority = (entry: T) =>
     entry.data ? statusOrder[entry.data.status] : 4
-  return [...entries].sort((left, right) => priority(left) - priority(right))
+  return [...entries].sort(
+    (left, right) =>
+      priority(left) - priority(right) ||
+      right.reference.number - left.reference.number,
+  )
 }
 
 export type PullRequestReference = {

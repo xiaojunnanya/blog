@@ -70,29 +70,49 @@ test('repository objects and PRs retain array order, including after reordering'
   )
 })
 
-test('sorts PRs by status, preserving ties and placing unloaded entries last', () => {
+test('sorts PRs by status then descending number, placing unloaded entries last', () => {
   const entries = [
-    { id: 'closed', data: { status: 'closed' } },
-    { id: 'unloaded' },
-    { id: 'open-first', data: { status: 'open' } },
-    { id: 'merged-first', data: { status: 'merged' } },
-    { id: 'draft', data: { status: 'draft' } },
-    { id: 'open-second', data: { status: 'open' } },
-    { id: 'merged-second', data: { status: 'merged' } },
-    { id: 'unavailable' },
+    { id: 'closed', reference: { number: 20000 }, data: { status: 'closed' } },
+    { id: 'unloaded', reference: { number: 30000 } },
+    { id: 'open-first', reference: { number: 99 }, data: { status: 'open' } },
+    {
+      id: 'merged-first',
+      reference: { number: 19806 },
+      data: { status: 'merged' },
+    },
+    { id: 'draft', reference: { number: 19999 }, data: { status: 'draft' } },
+    { id: 'open-second', reference: { number: 100 }, data: { status: 'open' } },
+    {
+      id: 'merged-second',
+      reference: { number: 19808 },
+      data: { status: 'merged' },
+    },
+    { id: 'unavailable', reference: { number: 40000 } },
+    {
+      id: 'closed-second',
+      reference: { number: 20001 },
+      data: { status: 'closed' },
+    },
+    {
+      id: 'draft-second',
+      reference: { number: 20002 },
+      data: { status: 'draft' },
+    },
   ]
   const originalOrder = entries.map(entry => entry.id)
   assert.deepEqual(
     helpers.sortPullRequestsByStatus(entries).map(entry => entry.id),
     [
-      'merged-first',
       'merged-second',
-      'open-first',
+      'merged-first',
       'open-second',
+      'open-first',
+      'draft-second',
       'draft',
+      'closed-second',
       'closed',
-      'unloaded',
       'unavailable',
+      'unloaded',
     ],
   )
   assert.deepEqual(
