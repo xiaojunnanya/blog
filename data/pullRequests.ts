@@ -9,6 +9,7 @@ export const openSourcePullRequests: PullRequestProject[] = [
       'https://github.com/pingdotgg/t3code/pull/69061',
       'https://github.com/pingdotgg/t3code/pull/69116',
       'https://github.com/pingdotgg/t3code/pull/69790',
+      'https://github.com/pingdotgg/t3code/pull/71388'
     ],
   },
   {
